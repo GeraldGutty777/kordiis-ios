@@ -1,0 +1,14 @@
+/* 
+  Localizable.strings
+  Keeper
+
+  Created by Matias Castillo on 25/01/2025.
+  
+*/
+
+///MARK: General
+APP_NAME = "Keeper";
+
+///MARK: Authorization
+SIGN_UP = "Sign Up";
+LOG_IN = "Log in";
