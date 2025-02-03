@@ -18,6 +18,32 @@
 		E0404B192D453A8000FE35D2 /* NavigationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B182D453A8000FE35D2 /* NavigationHelper.swift */; };
 		E0404B1D2D453CB400FE35D2 /* AuthorizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B1C2D453CB400FE35D2 /* AuthorizationView.swift */; };
 		E0404B212D453CC800FE35D2 /* AuthorizationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B202D453CC800FE35D2 /* AuthorizationViewController.swift */; };
+		E0404B252D4C3C4C00FE35D2 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B242D4C3C4C00FE35D2 /* RegisterView.swift */; };
+		E0404B272D4C3C5A00FE35D2 /* RegisterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B262D4C3C5A00FE35D2 /* RegisterViewController.swift */; };
+		E0404B292D4C51ED00FE35D2 /* FontNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B282D4C51ED00FE35D2 /* FontNames.swift */; };
+		E0404B3C2D4C524700FE35D2 /* Urbanist-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B302D4C524700FE35D2 /* Urbanist-ExtraLight.ttf */; };
+		E0404B3D2D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B312D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf */; };
+		E0404B3E2D4C524700FE35D2 /* Urbanist-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B352D4C524700FE35D2 /* Urbanist-Medium.ttf */; };
+		E0404B3F2D4C524700FE35D2 /* Urbanist-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B372D4C524700FE35D2 /* Urbanist-Regular.ttf */; };
+		E0404B402D4C524700FE35D2 /* Urbanist-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B332D4C524700FE35D2 /* Urbanist-Light.ttf */; };
+		E0404B412D4C524700FE35D2 /* Urbanist-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B3A2D4C524700FE35D2 /* Urbanist-Thin.ttf */; };
+		E0404B422D4C524700FE35D2 /* Urbanist-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B2F2D4C524700FE35D2 /* Urbanist-ExtraBoldItalic.ttf */; };
+		E0404B432D4C524700FE35D2 /* Urbanist-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B3B2D4C524700FE35D2 /* Urbanist-ThinItalic.ttf */; };
+		E0404B442D4C524700FE35D2 /* Urbanist-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B2D2D4C524700FE35D2 /* Urbanist-BoldItalic.ttf */; };
+		E0404B452D4C524700FE35D2 /* Urbanist-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B342D4C524700FE35D2 /* Urbanist-LightItalic.ttf */; };
+		E0404B462D4C524700FE35D2 /* Urbanist-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B2C2D4C524700FE35D2 /* Urbanist-Bold.ttf */; };
+		E0404B472D4C524700FE35D2 /* Urbanist-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B2E2D4C524700FE35D2 /* Urbanist-ExtraBold.ttf */; };
+		E0404B482D4C524700FE35D2 /* Urbanist-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B362D4C524700FE35D2 /* Urbanist-MediumItalic.ttf */; };
+		E0404B492D4C524700FE35D2 /* Urbanist-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B382D4C524700FE35D2 /* Urbanist-SemiBold.ttf */; };
+		E0404B4A2D4C524700FE35D2 /* Urbanist-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B322D4C524700FE35D2 /* Urbanist-Italic.ttf */; };
+		E0404B4B2D4C524700FE35D2 /* Urbanist-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B392D4C524700FE35D2 /* Urbanist-SemiBoldItalic.ttf */; };
+		E0404B4C2D4C524700FE35D2 /* Urbanist-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B2A2D4C524700FE35D2 /* Urbanist-Black.ttf */; };
+		E0404B4D2D4C524700FE35D2 /* Urbanist-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0404B2B2D4C524700FE35D2 /* Urbanist-BlackItalic.ttf */; };
+		E0404B5E2D4D8AE900FE35D2 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B5D2D4D8AE900FE35D2 /* LoginView.swift */; };
+		E0404B602D4D8B0100FE35D2 /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B5F2D4D8B0100FE35D2 /* LoginViewController.swift */; };
+		E0404B642D4E90C400FE35D2 /* RegisterPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B632D4E90C400FE35D2 /* RegisterPresenter.swift */; };
+		E0404B672D4E964700FE35D2 /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = E0404B662D4E964700FE35D2 /* IQKeyboardManagerSwift */; };
+		E0404B692D50DBAA00FE35D2 /* LoginViewPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0404B682D50DBAA00FE35D2 /* LoginViewPresenter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -34,6 +60,31 @@
 		E0404B182D453A8000FE35D2 /* NavigationHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationHelper.swift; sourceTree = "<group>"; };
 		E0404B1C2D453CB400FE35D2 /* AuthorizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationView.swift; sourceTree = "<group>"; };
 		E0404B202D453CC800FE35D2 /* AuthorizationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationViewController.swift; sourceTree = "<group>"; };
+		E0404B242D4C3C4C00FE35D2 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		E0404B262D4C3C5A00FE35D2 /* RegisterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterViewController.swift; sourceTree = "<group>"; };
+		E0404B282D4C51ED00FE35D2 /* FontNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontNames.swift; sourceTree = "<group>"; };
+		E0404B2A2D4C524700FE35D2 /* Urbanist-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Black.ttf"; sourceTree = "<group>"; };
+		E0404B2B2D4C524700FE35D2 /* Urbanist-BlackItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-BlackItalic.ttf"; sourceTree = "<group>"; };
+		E0404B2C2D4C524700FE35D2 /* Urbanist-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Bold.ttf"; sourceTree = "<group>"; };
+		E0404B2D2D4C524700FE35D2 /* Urbanist-BoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-BoldItalic.ttf"; sourceTree = "<group>"; };
+		E0404B2E2D4C524700FE35D2 /* Urbanist-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-ExtraBold.ttf"; sourceTree = "<group>"; };
+		E0404B2F2D4C524700FE35D2 /* Urbanist-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		E0404B302D4C524700FE35D2 /* Urbanist-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-ExtraLight.ttf"; sourceTree = "<group>"; };
+		E0404B312D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
+		E0404B322D4C524700FE35D2 /* Urbanist-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Italic.ttf"; sourceTree = "<group>"; };
+		E0404B332D4C524700FE35D2 /* Urbanist-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Light.ttf"; sourceTree = "<group>"; };
+		E0404B342D4C524700FE35D2 /* Urbanist-LightItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-LightItalic.ttf"; sourceTree = "<group>"; };
+		E0404B352D4C524700FE35D2 /* Urbanist-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Medium.ttf"; sourceTree = "<group>"; };
+		E0404B362D4C524700FE35D2 /* Urbanist-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-MediumItalic.ttf"; sourceTree = "<group>"; };
+		E0404B372D4C524700FE35D2 /* Urbanist-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Regular.ttf"; sourceTree = "<group>"; };
+		E0404B382D4C524700FE35D2 /* Urbanist-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-SemiBold.ttf"; sourceTree = "<group>"; };
+		E0404B392D4C524700FE35D2 /* Urbanist-SemiBoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		E0404B3A2D4C524700FE35D2 /* Urbanist-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Thin.ttf"; sourceTree = "<group>"; };
+		E0404B3B2D4C524700FE35D2 /* Urbanist-ThinItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-ThinItalic.ttf"; sourceTree = "<group>"; };
+		E0404B5D2D4D8AE900FE35D2 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		E0404B5F2D4D8B0100FE35D2 /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		E0404B632D4E90C400FE35D2 /* RegisterPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterPresenter.swift; sourceTree = "<group>"; };
+		E0404B682D50DBAA00FE35D2 /* LoginViewPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewPresenter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +92,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E0404B672D4E964700FE35D2 /* IQKeyboardManagerSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -150,6 +202,7 @@
 				E0404B142D452E2C00FE35D2 /* String+Localized.swift */,
 				E0404B162D45316E00FE35D2 /* UIView+Extensions.swift */,
 				E0404B182D453A8000FE35D2 /* NavigationHelper.swift */,
+				E0404B282D4C51ED00FE35D2 /* FontNames.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -157,6 +210,8 @@
 		E0404B1B2D453AC200FE35D2 /* Authorization */ = {
 			isa = PBXGroup;
 			children = (
+				E0404B232D4C3C3D00FE35D2 /* Register */,
+				E0404B5A2D4D8ACF00FE35D2 /* Login */,
 				E0404B1C2D453CB400FE35D2 /* AuthorizationView.swift */,
 				E0404B202D453CC800FE35D2 /* AuthorizationViewController.swift */,
 			);
@@ -166,8 +221,46 @@
 		E0404B222D4540BD00FE35D2 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
+				E0404B2A2D4C524700FE35D2 /* Urbanist-Black.ttf */,
+				E0404B2B2D4C524700FE35D2 /* Urbanist-BlackItalic.ttf */,
+				E0404B2C2D4C524700FE35D2 /* Urbanist-Bold.ttf */,
+				E0404B2D2D4C524700FE35D2 /* Urbanist-BoldItalic.ttf */,
+				E0404B2E2D4C524700FE35D2 /* Urbanist-ExtraBold.ttf */,
+				E0404B2F2D4C524700FE35D2 /* Urbanist-ExtraBoldItalic.ttf */,
+				E0404B302D4C524700FE35D2 /* Urbanist-ExtraLight.ttf */,
+				E0404B312D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf */,
+				E0404B322D4C524700FE35D2 /* Urbanist-Italic.ttf */,
+				E0404B332D4C524700FE35D2 /* Urbanist-Light.ttf */,
+				E0404B342D4C524700FE35D2 /* Urbanist-LightItalic.ttf */,
+				E0404B352D4C524700FE35D2 /* Urbanist-Medium.ttf */,
+				E0404B362D4C524700FE35D2 /* Urbanist-MediumItalic.ttf */,
+				E0404B372D4C524700FE35D2 /* Urbanist-Regular.ttf */,
+				E0404B382D4C524700FE35D2 /* Urbanist-SemiBold.ttf */,
+				E0404B392D4C524700FE35D2 /* Urbanist-SemiBoldItalic.ttf */,
+				E0404B3A2D4C524700FE35D2 /* Urbanist-Thin.ttf */,
+				E0404B3B2D4C524700FE35D2 /* Urbanist-ThinItalic.ttf */,
 			);
 			path = Fonts;
+			sourceTree = "<group>";
+		};
+		E0404B232D4C3C3D00FE35D2 /* Register */ = {
+			isa = PBXGroup;
+			children = (
+				E0404B242D4C3C4C00FE35D2 /* RegisterView.swift */,
+				E0404B262D4C3C5A00FE35D2 /* RegisterViewController.swift */,
+				E0404B632D4E90C400FE35D2 /* RegisterPresenter.swift */,
+			);
+			path = Register;
+			sourceTree = "<group>";
+		};
+		E0404B5A2D4D8ACF00FE35D2 /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				E0404B5D2D4D8AE900FE35D2 /* LoginView.swift */,
+				E0404B5F2D4D8B0100FE35D2 /* LoginViewController.swift */,
+				E0404B682D50DBAA00FE35D2 /* LoginViewPresenter.swift */,
+			);
+			path = Login;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -187,6 +280,7 @@
 			);
 			name = Keeper;
 			packageProductDependencies = (
+				E0404B662D4E964700FE35D2 /* IQKeyboardManagerSwift */,
 			);
 			productName = Keeper;
 			productReference = E0404ACE2D45218600FE35D2 /* Keeper.app */;
@@ -216,6 +310,9 @@
 			);
 			mainGroup = E0404AC52D45218600FE35D2;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E0404B652D4E964700FE35D2 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E0404ACF2D45218600FE35D2 /* Products */;
 			projectDirPath = "";
@@ -233,6 +330,24 @@
 			files = (
 				E0404B002D45252000FE35D2 /* Assets.xcassets in Resources */,
 				E0404B122D452DD300FE35D2 /* Localizable.strings in Resources */,
+				E0404B3C2D4C524700FE35D2 /* Urbanist-ExtraLight.ttf in Resources */,
+				E0404B3D2D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf in Resources */,
+				E0404B3E2D4C524700FE35D2 /* Urbanist-Medium.ttf in Resources */,
+				E0404B3F2D4C524700FE35D2 /* Urbanist-Regular.ttf in Resources */,
+				E0404B402D4C524700FE35D2 /* Urbanist-Light.ttf in Resources */,
+				E0404B412D4C524700FE35D2 /* Urbanist-Thin.ttf in Resources */,
+				E0404B422D4C524700FE35D2 /* Urbanist-ExtraBoldItalic.ttf in Resources */,
+				E0404B432D4C524700FE35D2 /* Urbanist-ThinItalic.ttf in Resources */,
+				E0404B442D4C524700FE35D2 /* Urbanist-BoldItalic.ttf in Resources */,
+				E0404B452D4C524700FE35D2 /* Urbanist-LightItalic.ttf in Resources */,
+				E0404B462D4C524700FE35D2 /* Urbanist-Bold.ttf in Resources */,
+				E0404B472D4C524700FE35D2 /* Urbanist-ExtraBold.ttf in Resources */,
+				E0404B482D4C524700FE35D2 /* Urbanist-MediumItalic.ttf in Resources */,
+				E0404B492D4C524700FE35D2 /* Urbanist-SemiBold.ttf in Resources */,
+				E0404B4A2D4C524700FE35D2 /* Urbanist-Italic.ttf in Resources */,
+				E0404B4B2D4C524700FE35D2 /* Urbanist-SemiBoldItalic.ttf in Resources */,
+				E0404B4C2D4C524700FE35D2 /* Urbanist-Black.ttf in Resources */,
+				E0404B4D2D4C524700FE35D2 /* Urbanist-BlackItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -243,15 +358,22 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E0404B602D4D8B0100FE35D2 /* LoginViewController.swift in Sources */,
 				E0404B212D453CC800FE35D2 /* AuthorizationViewController.swift in Sources */,
+				E0404B272D4C3C5A00FE35D2 /* RegisterViewController.swift in Sources */,
+				E0404B252D4C3C4C00FE35D2 /* RegisterView.swift in Sources */,
 				E0404B172D45316E00FE35D2 /* UIView+Extensions.swift in Sources */,
 				E0404B152D452E2C00FE35D2 /* String+Localized.swift in Sources */,
+				E0404B292D4C51ED00FE35D2 /* FontNames.swift in Sources */,
 				E0404B192D453A8000FE35D2 /* NavigationHelper.swift in Sources */,
 				E0404AFD2D45252000FE35D2 /* BaseViewController.swift in Sources */,
 				E0404AFE2D45252000FE35D2 /* AppDelegate.swift in Sources */,
+				E0404B642D4E90C400FE35D2 /* RegisterPresenter.swift in Sources */,
 				E0404B0B2D45279000FE35D2 /* SplashView.swift in Sources */,
+				E0404B5E2D4D8AE900FE35D2 /* LoginView.swift in Sources */,
 				E0404B1D2D453CB400FE35D2 /* AuthorizationView.swift in Sources */,
 				E0404B092D45276500FE35D2 /* SplashViewController.swift in Sources */,
+				E0404B692D50DBAA00FE35D2 /* LoginViewPresenter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -281,7 +403,7 @@
 				INFOPLIST_FILE = Keeper/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 15;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -309,7 +431,7 @@
 				INFOPLIST_FILE = Keeper/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 15;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -466,6 +588,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E0404B652D4E964700FE35D2 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hackiftekhar/IQKeyboardManager.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E0404B662D4E964700FE35D2 /* IQKeyboardManagerSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0404B652D4E964700FE35D2 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */;
+			productName = IQKeyboardManagerSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E0404AC62D45218600FE35D2 /* Project object */;
 }

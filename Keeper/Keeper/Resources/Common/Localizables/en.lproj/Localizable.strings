@@ -12,3 +12,25 @@ APP_NAME = "Keeper";
 ///MARK: Authorization
 SIGN_UP = "Sign Up";
 LOG_IN = "Log in";
+
+///MARK: Register
+FREE_TRIAL = "Start your 30-day free trial.";
+TITLE_NAME = "Name*";
+TITLE_EMAIL = "Email*";
+TITLE_PASSWORD = "Password*";
+ENTER_NAME = "Enter your name";
+ENTER_EMAIL = "Enter your email";
+CREATE_PASSWORD = "Create a password";
+RESTRICTION_PASSWORD = "Must be at least 8 characters.";
+CREATE_ACCOUNT_BUTTON = "Create Account";
+CREATE_ACCOUNT_GOOGLE = "Sign up with Google";
+ALREADY_AN_ACCOUNT = "Already have an account?";
+
+///MARK: Log in
+WELCOME_BACK_TITLE = "Welcome back! Please enter your details.";
+TITLE_EMAIL_LOGIN = "Email";
+TITLE_PASSWORD_LOGIN = "Password";
+REMEBEMBER_LOGIN = "Remember for 30 days";
+FORGOT_PASSWORD = "Forgot password";
+NOT_AN_ACCOUNT = "Don’t have an account?";
+LOGIN_ACCOUNT_GOOGLE = "Log in with Google";

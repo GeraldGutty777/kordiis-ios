@@ -30,12 +30,10 @@ class AuthorizationView: UIView {
         return stackView
     }()
     
-    lazy private var titleLabel: UILabel = {
-        let label = UILabel(frame: .zero)
-        label.text = "APP_NAME".localized
-        label.font = UIFont.boldSystemFont(ofSize: 48)
-        label.textColor = .white
-        return label
+    lazy private var keeperImage: UIImageView = {
+        let imageView = UIImageView(frame: .zero)
+        imageView.image = UIImage(named: "splashTitleApp_ic")
+        return imageView
     }()
     
     lazy private var appImageView: UIImageView = {
@@ -50,6 +48,7 @@ class AuthorizationView: UIView {
         button.setTitleColor(.black, for: .normal)
         button.backgroundColor = .white
         button.setTitle("SIGN_UP".localized, for: .normal)
+        button.titleLabel?.font = UIFont(fontName: .UrbanistSemiBold, size: 16)
         return button
     }()
     
@@ -60,6 +59,7 @@ class AuthorizationView: UIView {
         button.layer.borderColor = UIColor.grey90.cgColor
         button.setTitleColor(.white, for: .normal)
         button.setTitle("LOG_IN".localized, for: .normal)
+        button.titleLabel?.font = UIFont(fontName: .UrbanistSemiBold, size: 16)
         return button
     }()
     
@@ -75,13 +75,13 @@ class AuthorizationView: UIView {
     
     private func setupView() {
         containerView.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+        keeperImage.translatesAutoresizingMaskIntoConstraints = false
         appImageView.translatesAutoresizingMaskIntoConstraints = false
         buttonsStackView.translatesAutoresizingMaskIntoConstraints = false
         signUpButton.translatesAutoresizingMaskIntoConstraints = false
         
         self.addSubview(containerView)
-        containerView.addSubviews([appImageView,titleLabel, buttonsStackView])
+        containerView.addSubviews([appImageView, keeperImage, buttonsStackView])
         buttonsStackView.addArrangeSubviews([signUpButton, loginButton])
         
         NSLayoutConstraint.activate([
@@ -92,12 +92,12 @@ class AuthorizationView: UIView {
         ])
         
         NSLayoutConstraint.activate([
-            titleLabel.centerXAnchor.constraint(equalTo: centerXAnchor, constant: 30),
-            titleLabel.centerYAnchor.constraint(equalTo: appImageView.centerYAnchor)
+            keeperImage.centerXAnchor.constraint(equalTo: centerXAnchor, constant: 30),
+            keeperImage.centerYAnchor.constraint(equalTo: appImageView.centerYAnchor)
         ])
         
         NSLayoutConstraint.activate([
-            appImageView.trailingAnchor.constraint(equalTo: titleLabel.leadingAnchor, constant: -12.5),
+            appImageView.trailingAnchor.constraint(equalTo: keeperImage.leadingAnchor, constant: -12.5),
             appImageView.topAnchor.constraint(equalTo: containerView.topAnchor, constant: 80),
             appImageView.widthAnchor.constraint(equalToConstant: 54),
             appImageView.heightAnchor.constraint(equalToConstant: 54)

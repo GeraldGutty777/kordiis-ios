@@ -24,11 +24,22 @@ class AuthorizationViewController: BaseViewController {
 
 extension AuthorizationViewController: AuthorizationViewDelegate {
     func signUpTapped() {
-        print("Sign up tapped")
+        let vc = RegisterViewController()
+        vc.onLoginTapped = { [weak self] in
+            self?.navigationController?.popViewController(animated: true)
+            
+            self?.loginTapped()
+        }
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     func loginTapped() {
-        print("Log in tapped")
+        let vc = LoginViewController()
+        vc.onSignUpTapped = { [weak self] in
+            self?.navigationController?.popViewController(animated: true)
+            
+            self?.signUpTapped()
+        }
+        navigationController?.pushViewController(vc, animated: true)
     }
-    
 }

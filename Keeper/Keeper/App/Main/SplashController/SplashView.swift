@@ -9,12 +9,10 @@ import UIKit
 
 class SplashView: UIView {
     
-    lazy private var titleLabel: UILabel = {
-        let label = UILabel(frame: .zero)
-        label.text = "APP_NAME".localized
-        label.font = UIFont.boldSystemFont(ofSize: 48)
-        label.textColor = .white
-        return label
+    lazy private var keeperImage: UIImageView = {
+        let imageView = UIImageView(frame: .zero)
+        imageView.image = UIImage(named: "splashTitleApp_ic")
+        return imageView
     }()
     
     lazy private var appImageView: UIImageView = {
@@ -36,18 +34,18 @@ class SplashView: UIView {
     private func setupView() {
         backgroundColor = .black
         
-        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+        keeperImage.translatesAutoresizingMaskIntoConstraints = false
         appImageView.translatesAutoresizingMaskIntoConstraints = false
         
-        self.addSubviews([appImageView,titleLabel])
+        self.addSubviews([appImageView, keeperImage])
         
         NSLayoutConstraint.activate([
-            titleLabel.centerXAnchor.constraint(equalTo: centerXAnchor, constant: 30),
-            titleLabel.centerYAnchor.constraint(equalTo: appImageView.centerYAnchor)
+            keeperImage.centerXAnchor.constraint(equalTo: centerXAnchor, constant: 30),
+            keeperImage.centerYAnchor.constraint(equalTo: appImageView.centerYAnchor)
         ])
         
         NSLayoutConstraint.activate([
-            appImageView.trailingAnchor.constraint(equalTo: titleLabel.leadingAnchor, constant: -12.5),
+            appImageView.trailingAnchor.constraint(equalTo: keeperImage.leadingAnchor, constant: -12.5),
             appImageView.centerYAnchor.constraint(equalTo: centerYAnchor),
             appImageView.widthAnchor.constraint(equalToConstant: 54),
             appImageView.heightAnchor.constraint(equalToConstant: 54)

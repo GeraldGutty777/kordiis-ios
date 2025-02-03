@@ -1,0 +1,45 @@
+//
+//  LoginViewController.swift
+//  Keeper
+//
+//  Created by Matias Castillo on 31/01/2025.
+//
+
+import UIKit
+
+final class LoginViewController: BaseViewController {
+    
+    private lazy var loginView: LoginView = LoginView()
+    private let presenter = LoginViewPresenter()
+
+    var onSignUpTapped: ( () -> () )?
+    
+    override func loadView() {
+        view = loginView
+        loginView.delegate = self
+        loginView.setupPresenter(presenter)
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+    }
+    
+}
+
+extension LoginViewController: LoginViewDelegate {
+    func loginTapped() {
+        print("Login")
+    }
+    
+    func loginGoogleTapped() {
+        print("Login Google")
+    }
+    
+    func forgotPasswordTapped() {
+        print("Forgot Password")
+    }
+    
+    func signUpTapped() {
+        onSignUpTapped?()
+    }
+}
