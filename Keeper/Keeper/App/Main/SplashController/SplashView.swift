@@ -21,6 +21,13 @@ class SplashView: UIView {
         return imageView
     }()
     
+    lazy private var backgroundImageView: UIImageView = {
+        let imageView = UIImageView(frame: .zero)
+        imageView.image = UIImage(named: "background_ic")
+        imageView.contentMode = .scaleAspectFill
+        return imageView
+    }()
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
@@ -31,13 +38,19 @@ class SplashView: UIView {
         setupView()
     }
     
-    private func setupView() {
-        backgroundColor = .black
-        
+    private func setupView() {        
         keeperImage.translatesAutoresizingMaskIntoConstraints = false
         appImageView.translatesAutoresizingMaskIntoConstraints = false
+        backgroundImageView.translatesAutoresizingMaskIntoConstraints = false
         
-        self.addSubviews([appImageView, keeperImage])
+        self.addSubviews([backgroundImageView, appImageView, keeperImage])
+        
+        NSLayoutConstraint.activate([
+            backgroundImageView.leadingAnchor.constraint(equalTo: self.leadingAnchor),
+            backgroundImageView.trailingAnchor.constraint(equalTo: self.trailingAnchor),
+            backgroundImageView.topAnchor.constraint(equalTo: self.topAnchor),
+            backgroundImageView.bottomAnchor.constraint(equalTo: self.bottomAnchor)
+        ])
         
         NSLayoutConstraint.activate([
             keeperImage.centerXAnchor.constraint(equalTo: centerXAnchor, constant: 30),

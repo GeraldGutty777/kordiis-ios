@@ -27,7 +27,7 @@ final class RegisterPresenter: RegisterPresenterProtocol {
     private var isFormValidPublisher: AnyPublisher<Bool, Never> {
         return Publishers.CombineLatest3($nameText, $emailText, $passwordText)
             .map { name, email, password in
-                return !name.isEmpty && !email.isEmpty && !password.isEmpty && password.count >= 8
+                return !name.isEmpty && !email.isEmpty && !password.isEmpty && email.isValidEmail && password.count >= 8
             }
             .eraseToAnyPublisher()
     }

@@ -193,6 +193,13 @@ final class RegisterView: UIView, RegisterViewProtocol {
         return imageView
     }()
     
+    lazy private var backgroundImageView: UIImageView = {
+        let imageView = UIImageView(frame: .zero)
+        imageView.image = UIImage(named: "background_ic")
+        imageView.contentMode = .scaleAspectFill
+        return imageView
+    }()
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
@@ -240,8 +247,9 @@ final class RegisterView: UIView, RegisterViewProtocol {
         googleButton.translatesAutoresizingMaskIntoConstraints = false
         accountButton.translatesAutoresizingMaskIntoConstraints = false
         appImageView.translatesAutoresizingMaskIntoConstraints = false
+        backgroundImageView.translatesAutoresizingMaskIntoConstraints = false
         
-        self.addSubview(scrollView)
+        self.addSubviews([backgroundImageView, scrollView])
         scrollView.addSubview(containerView)
         containerView.addSubviews([appImageView, signUpTitleLabel, freeTrialLabel, dataStackView, createAccountButton, googleButton, accountLabel, accountButton])
         dataStackView.addArrangeSubviews([containerDataNameView, containerDataEmailView, containerDataPasswordView])
@@ -253,8 +261,15 @@ final class RegisterView: UIView, RegisterViewProtocol {
         containerPasswordView.addSubview(passwordTextField)
         
         NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: self.topAnchor, constant: 0),
-            scrollView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: 0),
+            backgroundImageView.leadingAnchor.constraint(equalTo: self.leadingAnchor),
+            backgroundImageView.trailingAnchor.constraint(equalTo: self.trailingAnchor),
+            backgroundImageView.topAnchor.constraint(equalTo: self.topAnchor),
+            backgroundImageView.bottomAnchor.constraint(equalTo: self.bottomAnchor)
+        ])
+        
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: self.safeAreaLayoutGuide.topAnchor, constant: 0),
+            scrollView.bottomAnchor.constraint(equalTo: self.safeAreaLayoutGuide.bottomAnchor, constant: 0),
             scrollView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 0),
             scrollView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: 0),
         ])

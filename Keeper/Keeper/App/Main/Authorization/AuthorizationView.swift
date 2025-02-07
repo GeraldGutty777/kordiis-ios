@@ -18,7 +18,6 @@ class AuthorizationView: UIView {
     
     lazy private var containerView: UIView = {
         let view = UIView(frame: .zero)
-        view.backgroundColor = .black
         return view
     }()
     
@@ -39,6 +38,13 @@ class AuthorizationView: UIView {
     lazy private var appImageView: UIImageView = {
         let imageView = UIImageView(frame: .zero)
         imageView.image = UIImage(named: "splashApp_ic")
+        return imageView
+    }()
+    
+    lazy private var backgroundImageView: UIImageView = {
+        let imageView = UIImageView(frame: .zero)
+        imageView.image = UIImage(named: "background_ic")
+        imageView.contentMode = .scaleAspectFill
         return imageView
     }()
     
@@ -79,8 +85,9 @@ class AuthorizationView: UIView {
         appImageView.translatesAutoresizingMaskIntoConstraints = false
         buttonsStackView.translatesAutoresizingMaskIntoConstraints = false
         signUpButton.translatesAutoresizingMaskIntoConstraints = false
+        backgroundImageView.translatesAutoresizingMaskIntoConstraints = false
         
-        self.addSubview(containerView)
+        self.addSubviews([backgroundImageView, containerView])
         containerView.addSubviews([appImageView, keeperImage, buttonsStackView])
         buttonsStackView.addArrangeSubviews([signUpButton, loginButton])
         
@@ -89,6 +96,13 @@ class AuthorizationView: UIView {
             containerView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: 0),
             containerView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 0),
             containerView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: 0)
+        ])
+        
+        NSLayoutConstraint.activate([
+            backgroundImageView.leadingAnchor.constraint(equalTo: self.leadingAnchor),
+            backgroundImageView.trailingAnchor.constraint(equalTo: self.trailingAnchor),
+            backgroundImageView.topAnchor.constraint(equalTo: self.topAnchor),
+            backgroundImageView.bottomAnchor.constraint(equalTo: self.bottomAnchor)
         ])
         
         NSLayoutConstraint.activate([

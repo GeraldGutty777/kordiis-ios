@@ -24,9 +24,9 @@ class BaseViewController: UIViewController {
     }    
     
     private func setupCustomBack() {
-        navigationController?.navigationBar.isTranslucent = false
-        navigationController?.navigationBar.barTintColor = .black
-        navigationController?.navigationBar.backgroundColor = .black
+        navigationController?.navigationBar.isTranslucent = true
+        navigationController?.navigationBar.barTintColor = .clear
+        navigationController?.navigationBar.backgroundColor = .clear
         
         if let nav = self.navigationController, nav.viewControllers.count > 1 {
             let button = UIButton(frame: CGRect(x: 0, y: 0, width: 32, height: 32))

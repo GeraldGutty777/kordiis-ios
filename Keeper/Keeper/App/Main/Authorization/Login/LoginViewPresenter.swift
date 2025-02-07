@@ -25,7 +25,7 @@ final class LoginViewPresenter: LoginPresenterProtocol {
     private var isFormValidPublisher: AnyPublisher<Bool, Never> {
         return Publishers.CombineLatest($emailText, $passwordText)
             .map { email, password in
-                return !email.isEmpty && !password.isEmpty && password.count >= 8
+                return !email.isEmpty && !password.isEmpty && email.isValidEmail && password.count >= 8
             }
             .eraseToAnyPublisher()
     }
