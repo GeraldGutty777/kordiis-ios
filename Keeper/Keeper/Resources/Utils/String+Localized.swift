@@ -20,3 +20,13 @@ extension String {
         return emailTest.evaluate(with: self) && isEmpty == false
     }
 }
+
+class LocalizedLabel: UILabel {
+    
+    @IBInspectable var uppercased: Bool = false
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        self.text = uppercased ? text?.localized.uppercased() : text?.localized
+    }
+}

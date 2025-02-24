@@ -11,6 +11,7 @@ final class RegisterViewController: BaseViewController {
     
     private lazy var registerView: RegisterView = RegisterView()
     private let presenter = RegisterPresenter()
+    var onboardingCoordinator: OnboardingCoordinator?
 
     var onLoginTapped: ( () -> () )?
     
@@ -28,7 +29,9 @@ final class RegisterViewController: BaseViewController {
 
 extension RegisterViewController: RegisterViewDelegate {
     func createAccountTapped() {
-        print("Create account")
+        guard let self = self.navigationController else { return }
+        onboardingCoordinator = OnboardingCoordinator(navigationController: self)
+        onboardingCoordinator?.start()
     }
     
     func signUpGoogleTapped() {

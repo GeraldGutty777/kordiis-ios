@@ -39,9 +39,9 @@ enum NavigationHelper {
     }
 
     static func toHome() {
-//        let vc = TabBarViewController()
-//        let nav = UINavigationController(rootViewController: vc)
-//        NavigationHelper.setRoot(viewController: nav, animated: true)
+        let vc = CustomTabBarController()
+        let nav = UINavigationController(rootViewController: vc)
+        NavigationHelper.setRoot(viewController: nav, animated: true)
     }
 
     static func toLogin() {

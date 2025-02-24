@@ -28,7 +28,8 @@ final class LoginViewController: BaseViewController {
 
 extension LoginViewController: LoginViewDelegate {
     func loginTapped() {
-        print("Login")
+        let vc = CustomTabBarController()
+        NavigationHelper.setRoot(viewController: vc, animated: true)
     }
     
     func loginGoogleTapped() {
