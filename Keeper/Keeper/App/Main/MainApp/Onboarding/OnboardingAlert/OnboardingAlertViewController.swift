@@ -40,7 +40,6 @@ class OnboardingAlertViewController: BaseViewController {
     private func configureView() {
         titleLabel.font = UIFont(fontName: .UrbanistMedium, size: 30)
         descriptionLabel.font = UIFont(fontName: .UrbanistRegular, size: 16)
-        grantPermissionsButton.titleLabel?.font = UIFont(fontName: .UrbanistSemiBold, size: 16)
         skipPermissionsButton.titleLabel?.font = UIFont(fontName: .UrbanistSemiBold, size: 16)
 
         titleLabel.text = "ALERT_ONBOARDING_TITLE".localized

@@ -23,6 +23,20 @@ class CustomTabBar: UIView {
         return view
     }()
     
+    private let blurEffectSettingsView: UIVisualEffectView = {
+        let blurEffect = UIBlurEffect(style: .dark)
+        let view = UIVisualEffectView(effect: blurEffect)
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
+    private let blurEffectOptionsView: UIVisualEffectView = {
+        let blurEffect = UIBlurEffect(style: .dark)
+        let view = UIVisualEffectView(effect: blurEffect)
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
     private let centerViewButton: UIView = {
         let view = UIView()
         view.layer.borderWidth = 4
@@ -32,15 +46,22 @@ class CustomTabBar: UIView {
         return view
     }()
     
+    private let containerSettingsView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .clear
+        return view
+    }()
+    
+    private let containerOptionsView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .clear
+        return view
+    }()
+    
     private let centerButton: UIButton = {
         let button = UIButton(type: .custom)
-        button.setImage(UIImage(systemName: "record.circle"), for: .normal)
-        button.tintColor = .white
-        button.backgroundColor = .red
+        button.backgroundColor = .red90
         button.layer.cornerRadius = 30
-        button.layer.shadowColor = UIColor.black.cgColor
-        button.layer.shadowOpacity = 0.3
-        button.layer.shadowOffset = CGSize(width: 0, height: 4)
         return button
     }()
     
@@ -54,10 +75,19 @@ class CustomTabBar: UIView {
     private let micLabel: UILabel = {
         let label = UILabel()
         label.text = "iPhone Mic"
-        label.font = .systemFont(ofSize: 14, weight: .regular)
-        label.textColor = .white
+        label.font = UIFont(fontName: .UrbanistSemiBold, size: 12)
+        label.textColor = .darkGrey90
         return label
     }()
+    
+    private let startEventLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Start Event"
+        label.font = UIFont(fontName: .UrbanistSemiBold, size: 12)
+        label.textColor = .white80
+        return label
+    }()
+    
     
     private let micStackView: UIStackView = {
         let stack = UIStackView()
@@ -69,14 +99,14 @@ class CustomTabBar: UIView {
     
     private let settingsButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setImage(UIImage(systemName: "gear"), for: .normal)
+        button.setImage(UIImage(named: "gear_ic"), for: .normal)
         button.tintColor = .white
         return button
     }()
     
     private let menuButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setImage(UIImage(systemName: "line.horizontal.3"), for: .normal)
+        button.setImage(UIImage(named: "list_ic"), for: .normal)
         button.tintColor = .white
         return button
     }()
@@ -89,7 +119,6 @@ class CustomTabBar: UIView {
         label.backgroundColor = .red
         label.textAlignment = .center
         label.layer.cornerRadius = 10
-        label.clipsToBounds = true
         label.isHidden = false
         return label
     }()
@@ -107,17 +136,21 @@ class CustomTabBar: UIView {
     private func setupView() {
         backgroundColor = UIColor.black.withAlphaComponent(0.8)
         layer.cornerRadius = 0
+        containerSettingsView.layer.cornerRadius = 20
+        containerOptionsView.layer.cornerRadius = 20
         
         micStackView.addArrangedSubview(micIcon)
         micStackView.addArrangedSubview(micLabel)
         
         addSubview(blurEffectView)
         addSubview(micStackView)
-        addSubview(settingsButton)
+        addSubviews([containerSettingsView, containerOptionsView])
+        containerSettingsView.addSubviews([blurEffectSettingsView, settingsButton])
+        containerOptionsView.addSubviews([blurEffectOptionsView, menuButton])
         addSubview(centerViewButton)
         centerViewButton.addSubview(centerButton)
-        addSubview(menuButton)
-        menuButton.addSubview(badgeLabel)
+        addSubview(badgeLabel)
+        addSubview(startEventLabel)
         
         centerButton.addTarget(self, action: #selector(centerButtonTapped), for: .touchUpInside)
         settingsButton.addTarget(self, action: #selector(tabTapped(_:)), for: .touchUpInside)
@@ -134,7 +167,19 @@ class CustomTabBar: UIView {
         menuButton.translatesAutoresizingMaskIntoConstraints = false
         badgeLabel.translatesAutoresizingMaskIntoConstraints = false
         centerViewButton.translatesAutoresizingMaskIntoConstraints = false
+        startEventLabel.translatesAutoresizingMaskIntoConstraints = false
+        containerSettingsView.translatesAutoresizingMaskIntoConstraints = false
+        containerOptionsView.translatesAutoresizingMaskIntoConstraints = false
+        blurEffectOptionsView.translatesAutoresizingMaskIntoConstraints = false
+        blurEffectSettingsView.translatesAutoresizingMaskIntoConstraints = false
+        
         centerButton.layer.masksToBounds = true
+        containerSettingsView.layer.masksToBounds = true
+        containerSettingsView.clipsToBounds = true
+        containerOptionsView.layer.masksToBounds = true
+        containerOptionsView.clipsToBounds = true
+        badgeLabel.layer.masksToBounds = true
+        badgeLabel.clipsToBounds = true
         
         NSLayoutConstraint.activate([
             blurEffectView.topAnchor.constraint(equalTo: topAnchor),
@@ -143,7 +188,7 @@ class CustomTabBar: UIView {
             blurEffectView.trailingAnchor.constraint(equalTo: trailingAnchor),
             
             centerViewButton.centerXAnchor.constraint(equalTo: centerXAnchor),
-            centerViewButton.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -25),
+            centerViewButton.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -30),
             centerViewButton.widthAnchor.constraint(equalToConstant: 70),
             centerViewButton.heightAnchor.constraint(equalToConstant: 70),
             
@@ -153,17 +198,40 @@ class CustomTabBar: UIView {
             centerButton.topAnchor.constraint(equalTo: centerViewButton.topAnchor, constant: 6),
             centerButton.bottomAnchor.constraint(equalTo: centerViewButton.bottomAnchor, constant: -6),
             
+            startEventLabel.centerXAnchor.constraint(equalTo: centerViewButton.centerXAnchor),
+            startEventLabel.topAnchor.constraint(equalTo: centerViewButton.bottomAnchor, constant: 8),
+            
             micStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
-            micStackView.bottomAnchor.constraint(equalTo: centerButton.bottomAnchor),
+            micStackView.bottomAnchor.constraint(equalTo: centerButton.bottomAnchor, constant: 15),
             
-            settingsButton.trailingAnchor.constraint(equalTo: menuButton.leadingAnchor, constant: -15),
-            settingsButton.bottomAnchor.constraint(equalTo: centerButton.bottomAnchor),
+            containerSettingsView.trailingAnchor.constraint(equalTo: menuButton.leadingAnchor, constant: -15),
+            containerSettingsView.heightAnchor.constraint(equalToConstant: 40),
+            containerSettingsView.widthAnchor.constraint(equalToConstant: 40),
+            containerSettingsView.bottomAnchor.constraint(equalTo: centerButton.bottomAnchor, constant: 15),
             
-            menuButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -20),
-            menuButton.bottomAnchor.constraint(equalTo: centerButton.bottomAnchor),
+            blurEffectSettingsView.trailingAnchor.constraint(equalTo: containerSettingsView.trailingAnchor, constant:  0),
+            blurEffectSettingsView.leadingAnchor.constraint(equalTo: containerSettingsView.leadingAnchor, constant:  0),
+            blurEffectSettingsView.topAnchor.constraint(equalTo: containerSettingsView.topAnchor, constant:  0),
+            blurEffectSettingsView.bottomAnchor.constraint(equalTo: containerSettingsView.bottomAnchor, constant:  0),
+
+            settingsButton.centerXAnchor.constraint(equalTo: containerSettingsView.centerXAnchor),
+            settingsButton.centerYAnchor.constraint(equalTo: containerSettingsView.centerYAnchor),
             
-            badgeLabel.topAnchor.constraint(equalTo: menuButton.topAnchor, constant: -5),
-            badgeLabel.trailingAnchor.constraint(equalTo: menuButton.trailingAnchor, constant: 5),
+            containerOptionsView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -20),
+            containerOptionsView.heightAnchor.constraint(equalToConstant: 40),
+            containerOptionsView.widthAnchor.constraint(equalToConstant: 40),
+            containerOptionsView.bottomAnchor.constraint(equalTo: centerButton.bottomAnchor, constant: 15),
+            
+            blurEffectOptionsView.trailingAnchor.constraint(equalTo: containerOptionsView.trailingAnchor, constant:  0),
+            blurEffectOptionsView.leadingAnchor.constraint(equalTo: containerOptionsView.leadingAnchor, constant:  0),
+            blurEffectOptionsView.topAnchor.constraint(equalTo: containerOptionsView.topAnchor, constant:  0),
+            blurEffectOptionsView.bottomAnchor.constraint(equalTo: containerOptionsView.bottomAnchor, constant:  0),
+
+            menuButton.centerXAnchor.constraint(equalTo: containerOptionsView.centerXAnchor),
+            menuButton.centerYAnchor.constraint(equalTo: containerOptionsView.centerYAnchor),
+            
+            badgeLabel.topAnchor.constraint(equalTo: containerOptionsView.topAnchor, constant: -5),
+            badgeLabel.trailingAnchor.constraint(equalTo: containerOptionsView.trailingAnchor, constant: 5),
             badgeLabel.widthAnchor.constraint(equalToConstant: 20),
             badgeLabel.heightAnchor.constraint(equalToConstant: 20),
         ])
@@ -175,9 +243,31 @@ class CustomTabBar: UIView {
     
     @objc private func tabTapped(_ sender: UIButton) {
         if sender == settingsButton {
-            delegate?.didSelectTab(1)
+            if settingsButton.currentImage == UIImage(systemName: "xmark") {
+                settingsButton.setImage(UIImage(named: "gear_ic"), for: .normal)
+                delegate?.didSelectTab(0)
+            } else {
+                settingsButton.setImage(UIImage(systemName: "xmark"), for: .normal)
+                menuButton.setImage(UIImage(named: "list_ic"), for: .normal) // Reset menu icon if needed
+                delegate?.didSelectTab(1)
+                
+                if menuButton.currentImage == UIImage(systemName: "xmark") {
+                    menuButton.setImage(UIImage(named: "list_ic"), for: .normal)
+                }
+            }
         } else if sender == menuButton {
-            delegate?.didSelectTab(2)
+            if menuButton.currentImage == UIImage(systemName: "xmark") {
+                menuButton.setImage(UIImage(named: "list_ic"), for: .normal)
+                delegate?.didSelectTab(0)
+            } else {
+                menuButton.setImage(UIImage(systemName: "xmark"), for: .normal)
+                settingsButton.setImage(UIImage(named: "gear_ic"), for: .normal)
+                delegate?.didSelectTab(2)
+                
+                if menuButton.currentImage == UIImage(systemName: "xmark") {
+                    settingsButton.setImage(UIImage(named: "gear_ic"), for: .normal)
+                }
+            }
         }
     }
 }
@@ -186,14 +276,14 @@ class CustomTabBar: UIView {
 
 class CustomTabBarController: UITabBarController, CustomTabBarDelegate {
 
-    private let customTabBar = CustomTabBar()
+    let customTabBar = CustomTabBar()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let profileVC = UIViewController()
-        let someOtherVC = UIViewController()
-        let menuVC = ProfileViewController()
+        let profileVC = UINavigationController(rootViewController: SettingsViewController())
+        let someOtherVC = UINavigationController(rootViewController: UIViewController())
+        let menuVC = UINavigationController(rootViewController: ProfileViewController())
         
         self.viewControllers = [someOtherVC, profileVC, menuVC]
 

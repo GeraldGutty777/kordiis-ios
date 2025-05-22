@@ -30,6 +30,12 @@ class ProfileViewController: BaseViewController {
         configureView()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        (tabBarController as? CustomTabBarController)?.customTabBar.isHidden = false
+        (tabBarController as? CustomTabBarController)?.customTabBar.isUserInteractionEnabled = true
+    }
+    
     private func configureView() {
         containerImageView.layer.cornerRadius = containerImageView.frame.width / 2
         profileImageView.layer.cornerRadius = profileImageView.frame.width / 2
@@ -53,11 +59,13 @@ class ProfileViewController: BaseViewController {
     }
     
     @IBAction private func notificationTapped() {
-        
+        let vc = NotificationsViewController()
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction private func recordingsTapped() {
-        
+        let vc = RecordingsViewController()
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction private func communityVideosTapped() {
@@ -65,11 +73,13 @@ class ProfileViewController: BaseViewController {
     }
     
     @IBAction private func personalDetailsTapped() {
-        
+        let vc = PersonalDetailsViewController()
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction private func emergencyContactsTapped() {
-        
+        let vc = EmergencyContactsViewController()
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction private func supportCenterTapped() {

@@ -57,10 +57,41 @@
 		E070E0CB2D675294005D0A3D /* TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E070E0CA2D675294005D0A3D /* TabBarController.swift */; };
 		E070E0D02D6A2A9A005D0A3D /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E070E0CE2D6A2A9A005D0A3D /* ProfileViewController.swift */; };
 		E070E0D12D6A2A9A005D0A3D /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E070E0CF2D6A2A9A005D0A3D /* ProfileViewController.xib */; };
+		E086A8682D71CF9D0011CF1B /* PermissionsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E086A8672D71CF9D0011CF1B /* PermissionsHelper.swift */; };
+		E086A86C2D71D6880011CF1B /* PermissionsAccessViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E086A86A2D71D6880011CF1B /* PermissionsAccessViewController.swift */; };
+		E086A86D2D71D6880011CF1B /* PermissionsAccessViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E086A86B2D71D6880011CF1B /* PermissionsAccessViewController.xib */; };
+		E091BE7A2D7A071400941DC7 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E091BE792D7A071400941DC7 /* SettingsViewController.xib */; };
+		E091BE7B2D7A071400941DC7 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E091BE782D7A071400941DC7 /* SettingsViewController.swift */; };
+		E091BE7F2D9378F200941DC7 /* UISwitch+Convenience.swift in Sources */ = {isa = PBXBuildFile; fileRef = E091BE7E2D9378F200941DC7 /* UISwitch+Convenience.swift */; };
+		E091BE842D94C8F600941DC7 /* RecordingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E091BE832D94C8F600941DC7 /* RecordingsViewController.xib */; };
+		E091BE852D94C8F600941DC7 /* RecordingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E091BE822D94C8F600941DC7 /* RecordingsViewController.swift */; };
+		E091BE8B2D94CA4100941DC7 /* RecordingsTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = E091BE8A2D94CA4100941DC7 /* RecordingsTableViewCell.xib */; };
+		E091BE8C2D94CA4100941DC7 /* RecordingsTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E091BE892D94CA4100941DC7 /* RecordingsTableViewCell.swift */; };
+		E091BE902D95CD4C00941DC7 /* RecordingDetailViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E091BE8F2D95CD4C00941DC7 /* RecordingDetailViewController.xib */; };
+		E091BE912D95CD4C00941DC7 /* RecordingDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E091BE8E2D95CD4C00941DC7 /* RecordingDetailViewController.swift */; };
+		E0ABAA1F2DBA6583009A81A0 /* DeleteContactAlertViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0ABAA1E2DBA6583009A81A0 /* DeleteContactAlertViewController.xib */; };
+		E0ABAA202DBA6583009A81A0 /* DeleteContactAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0ABAA1D2DBA6583009A81A0 /* DeleteContactAlertViewController.swift */; };
+		E0ABAA242DBA6707009A81A0 /* PersonalDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0ABAA232DBA6707009A81A0 /* PersonalDetailsViewController.xib */; };
+		E0ABAA252DBA6707009A81A0 /* PersonalDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0ABAA222DBA6707009A81A0 /* PersonalDetailsViewController.swift */; };
+		E0ABAA292DBA67C0009A81A0 /* ChangePasswordViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0ABAA282DBA67C0009A81A0 /* ChangePasswordViewController.xib */; };
+		E0ABAA2A2DBA67C0009A81A0 /* ChangePasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0ABAA272DBA67C0009A81A0 /* ChangePasswordViewController.swift */; };
+		E0ABAA2E2DBA68AB009A81A0 /* DeleteAccountViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0ABAA2C2DBA68AB009A81A0 /* DeleteAccountViewController.swift */; };
+		E0ABAA2F2DBA68AB009A81A0 /* DeleteAccountViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0ABAA2D2DBA68AB009A81A0 /* DeleteAccountViewController.xib */; };
+		E0ABAA342DBA6B85009A81A0 /* NotificationsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0ABAA322DBA6B85009A81A0 /* NotificationsViewController.swift */; };
+		E0ABAA352DBA6B85009A81A0 /* NotificationsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0ABAA332DBA6B85009A81A0 /* NotificationsViewController.xib */; };
 		E0C518CA2D5E16F6007B9EFB /* OnboardingContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0C518C92D5E16F6007B9EFB /* OnboardingContactsViewController.xib */; };
 		E0C518CB2D5E16F6007B9EFB /* OnboardingContactsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0C518C82D5E16F6007B9EFB /* OnboardingContactsViewController.swift */; };
 		E0C518CE2D5E19AA007B9EFB /* OnboardingRevenueViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0C518CD2D5E19AA007B9EFB /* OnboardingRevenueViewController.xib */; };
 		E0C518CF2D5E19AA007B9EFB /* OnboardingRevenueViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0C518CC2D5E19AA007B9EFB /* OnboardingRevenueViewController.swift */; };
+		E0DF0C162DA78B4D006F0DEB /* BuildFactoryButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DF0C152DA78B4D006F0DEB /* BuildFactoryButtons.swift */; };
+		E0DF0C1C2DA7F964006F0DEB /* EmergencyContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0DF0C1B2DA7F964006F0DEB /* EmergencyContactsViewController.xib */; };
+		E0DF0C1D2DA7F964006F0DEB /* EmergencyContactsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DF0C1A2DA7F964006F0DEB /* EmergencyContactsViewController.swift */; };
+		E0DF0C212DB2CE29006F0DEB /* EmergencyContactTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0DF0C202DB2CE29006F0DEB /* EmergencyContactTableViewCell.xib */; };
+		E0DF0C222DB2CE29006F0DEB /* EmergencyContactTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DF0C1F2DB2CE29006F0DEB /* EmergencyContactTableViewCell.swift */; };
+		E0DF0C252DB3416C006F0DEB /* AddContactTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0DF0C242DB3416C006F0DEB /* AddContactTableViewCell.xib */; };
+		E0DF0C262DB3416C006F0DEB /* AddContactTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DF0C232DB3416C006F0DEB /* AddContactTableViewCell.swift */; };
+		E0DF0C2A2DB5E8D9006F0DEB /* AddContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E0DF0C292DB5E8D9006F0DEB /* AddContactsViewController.xib */; };
+		E0DF0C2B2DB5E8D9006F0DEB /* AddContactsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DF0C282DB5E8D9006F0DEB /* AddContactsViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -115,10 +146,41 @@
 		E070E0CA2D675294005D0A3D /* TabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
 		E070E0CE2D6A2A9A005D0A3D /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
 		E070E0CF2D6A2A9A005D0A3D /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
+		E086A8672D71CF9D0011CF1B /* PermissionsHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsHelper.swift; sourceTree = "<group>"; };
+		E086A86A2D71D6880011CF1B /* PermissionsAccessViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsAccessViewController.swift; sourceTree = "<group>"; };
+		E086A86B2D71D6880011CF1B /* PermissionsAccessViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PermissionsAccessViewController.xib; sourceTree = "<group>"; };
+		E091BE782D7A071400941DC7 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		E091BE792D7A071400941DC7 /* SettingsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
+		E091BE7E2D9378F200941DC7 /* UISwitch+Convenience.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UISwitch+Convenience.swift"; sourceTree = "<group>"; };
+		E091BE822D94C8F600941DC7 /* RecordingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingsViewController.swift; sourceTree = "<group>"; };
+		E091BE832D94C8F600941DC7 /* RecordingsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecordingsViewController.xib; sourceTree = "<group>"; };
+		E091BE892D94CA4100941DC7 /* RecordingsTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingsTableViewCell.swift; sourceTree = "<group>"; };
+		E091BE8A2D94CA4100941DC7 /* RecordingsTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecordingsTableViewCell.xib; sourceTree = "<group>"; };
+		E091BE8E2D95CD4C00941DC7 /* RecordingDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingDetailViewController.swift; sourceTree = "<group>"; };
+		E091BE8F2D95CD4C00941DC7 /* RecordingDetailViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecordingDetailViewController.xib; sourceTree = "<group>"; };
+		E0ABAA1D2DBA6583009A81A0 /* DeleteContactAlertViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteContactAlertViewController.swift; sourceTree = "<group>"; };
+		E0ABAA1E2DBA6583009A81A0 /* DeleteContactAlertViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeleteContactAlertViewController.xib; sourceTree = "<group>"; };
+		E0ABAA222DBA6707009A81A0 /* PersonalDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalDetailsViewController.swift; sourceTree = "<group>"; };
+		E0ABAA232DBA6707009A81A0 /* PersonalDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PersonalDetailsViewController.xib; sourceTree = "<group>"; };
+		E0ABAA272DBA67C0009A81A0 /* ChangePasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordViewController.swift; sourceTree = "<group>"; };
+		E0ABAA282DBA67C0009A81A0 /* ChangePasswordViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChangePasswordViewController.xib; sourceTree = "<group>"; };
+		E0ABAA2C2DBA68AB009A81A0 /* DeleteAccountViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteAccountViewController.swift; sourceTree = "<group>"; };
+		E0ABAA2D2DBA68AB009A81A0 /* DeleteAccountViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeleteAccountViewController.xib; sourceTree = "<group>"; };
+		E0ABAA322DBA6B85009A81A0 /* NotificationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsViewController.swift; sourceTree = "<group>"; };
+		E0ABAA332DBA6B85009A81A0 /* NotificationsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NotificationsViewController.xib; sourceTree = "<group>"; };
 		E0C518C82D5E16F6007B9EFB /* OnboardingContactsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingContactsViewController.swift; sourceTree = "<group>"; };
 		E0C518C92D5E16F6007B9EFB /* OnboardingContactsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingContactsViewController.xib; sourceTree = "<group>"; };
 		E0C518CC2D5E19AA007B9EFB /* OnboardingRevenueViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingRevenueViewController.swift; sourceTree = "<group>"; };
 		E0C518CD2D5E19AA007B9EFB /* OnboardingRevenueViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingRevenueViewController.xib; sourceTree = "<group>"; };
+		E0DF0C152DA78B4D006F0DEB /* BuildFactoryButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildFactoryButtons.swift; sourceTree = "<group>"; };
+		E0DF0C1A2DA7F964006F0DEB /* EmergencyContactsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyContactsViewController.swift; sourceTree = "<group>"; };
+		E0DF0C1B2DA7F964006F0DEB /* EmergencyContactsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EmergencyContactsViewController.xib; sourceTree = "<group>"; };
+		E0DF0C1F2DB2CE29006F0DEB /* EmergencyContactTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyContactTableViewCell.swift; sourceTree = "<group>"; };
+		E0DF0C202DB2CE29006F0DEB /* EmergencyContactTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EmergencyContactTableViewCell.xib; sourceTree = "<group>"; };
+		E0DF0C232DB3416C006F0DEB /* AddContactTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddContactTableViewCell.swift; sourceTree = "<group>"; };
+		E0DF0C242DB3416C006F0DEB /* AddContactTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddContactTableViewCell.xib; sourceTree = "<group>"; };
+		E0DF0C282DB5E8D9006F0DEB /* AddContactsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddContactsViewController.swift; sourceTree = "<group>"; };
+		E0DF0C292DB5E8D9006F0DEB /* AddContactsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddContactsViewController.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -249,6 +311,9 @@
 				E0404B182D453A8000FE35D2 /* NavigationHelper.swift */,
 				E0404B282D4C51ED00FE35D2 /* FontNames.swift */,
 				E046F2812D57E09400704681 /* Custom+Buttons.swift */,
+				E086A8672D71CF9D0011CF1B /* PermissionsHelper.swift */,
+				E091BE7E2D9378F200941DC7 /* UISwitch+Convenience.swift */,
+				E0DF0C152DA78B4D006F0DEB /* BuildFactoryButtons.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -340,6 +405,8 @@
 		E070E0CC2D6A2A16005D0A3D /* AppFlow */ = {
 			isa = PBXGroup;
 			children = (
+				E086A8692D71D0230011CF1B /* PermissionAccess */,
+				E091BE752D7A06B700941DC7 /* Settings */,
 				E070E0CD2D6A2A73005D0A3D /* Profile */,
 			);
 			path = AppFlow;
@@ -348,10 +415,140 @@
 		E070E0CD2D6A2A73005D0A3D /* Profile */ = {
 			isa = PBXGroup;
 			children = (
+				E0ABAA312DBA6B76009A81A0 /* Notifications */,
+				E0ABAA212DBA66EB009A81A0 /* PersonalDetails */,
+				E0DF0C192DA7F93B006F0DEB /* EmergencyContacts */,
+				E091BE8D2D95CD3800941DC7 /* RecordingDetail */,
+				E091BE812D94C8E800941DC7 /* Recordings */,
 				E070E0CE2D6A2A9A005D0A3D /* ProfileViewController.swift */,
 				E070E0CF2D6A2A9A005D0A3D /* ProfileViewController.xib */,
 			);
 			path = Profile;
+			sourceTree = "<group>";
+		};
+		E086A8692D71D0230011CF1B /* PermissionAccess */ = {
+			isa = PBXGroup;
+			children = (
+				E086A86A2D71D6880011CF1B /* PermissionsAccessViewController.swift */,
+				E086A86B2D71D6880011CF1B /* PermissionsAccessViewController.xib */,
+			);
+			path = PermissionAccess;
+			sourceTree = "<group>";
+		};
+		E091BE752D7A06B700941DC7 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				E091BE782D7A071400941DC7 /* SettingsViewController.swift */,
+				E091BE792D7A071400941DC7 /* SettingsViewController.xib */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E091BE812D94C8E800941DC7 /* Recordings */ = {
+			isa = PBXGroup;
+			children = (
+				E091BE862D94CA2B00941DC7 /* Cell */,
+				E091BE822D94C8F600941DC7 /* RecordingsViewController.swift */,
+				E091BE832D94C8F600941DC7 /* RecordingsViewController.xib */,
+			);
+			path = Recordings;
+			sourceTree = "<group>";
+		};
+		E091BE862D94CA2B00941DC7 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				E091BE892D94CA4100941DC7 /* RecordingsTableViewCell.swift */,
+				E091BE8A2D94CA4100941DC7 /* RecordingsTableViewCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
+		E091BE8D2D95CD3800941DC7 /* RecordingDetail */ = {
+			isa = PBXGroup;
+			children = (
+				E091BE8E2D95CD4C00941DC7 /* RecordingDetailViewController.swift */,
+				E091BE8F2D95CD4C00941DC7 /* RecordingDetailViewController.xib */,
+			);
+			path = RecordingDetail;
+			sourceTree = "<group>";
+		};
+		E0ABAA1C2DBA656D009A81A0 /* DeleteContact */ = {
+			isa = PBXGroup;
+			children = (
+				E0ABAA1D2DBA6583009A81A0 /* DeleteContactAlertViewController.swift */,
+				E0ABAA1E2DBA6583009A81A0 /* DeleteContactAlertViewController.xib */,
+			);
+			path = DeleteContact;
+			sourceTree = "<group>";
+		};
+		E0ABAA212DBA66EB009A81A0 /* PersonalDetails */ = {
+			isa = PBXGroup;
+			children = (
+				E0ABAA2B2DBA6896009A81A0 /* DeletePassword */,
+				E0ABAA262DBA67B1009A81A0 /* ChangePassword */,
+				E0ABAA222DBA6707009A81A0 /* PersonalDetailsViewController.swift */,
+				E0ABAA232DBA6707009A81A0 /* PersonalDetailsViewController.xib */,
+			);
+			path = PersonalDetails;
+			sourceTree = "<group>";
+		};
+		E0ABAA262DBA67B1009A81A0 /* ChangePassword */ = {
+			isa = PBXGroup;
+			children = (
+				E0ABAA272DBA67C0009A81A0 /* ChangePasswordViewController.swift */,
+				E0ABAA282DBA67C0009A81A0 /* ChangePasswordViewController.xib */,
+			);
+			path = ChangePassword;
+			sourceTree = "<group>";
+		};
+		E0ABAA2B2DBA6896009A81A0 /* DeletePassword */ = {
+			isa = PBXGroup;
+			children = (
+				E0ABAA2C2DBA68AB009A81A0 /* DeleteAccountViewController.swift */,
+				E0ABAA2D2DBA68AB009A81A0 /* DeleteAccountViewController.xib */,
+			);
+			path = DeletePassword;
+			sourceTree = "<group>";
+		};
+		E0ABAA312DBA6B76009A81A0 /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				E0ABAA322DBA6B85009A81A0 /* NotificationsViewController.swift */,
+				E0ABAA332DBA6B85009A81A0 /* NotificationsViewController.xib */,
+			);
+			path = Notifications;
+			sourceTree = "<group>";
+		};
+		E0DF0C192DA7F93B006F0DEB /* EmergencyContacts */ = {
+			isa = PBXGroup;
+			children = (
+				E0ABAA1C2DBA656D009A81A0 /* DeleteContact */,
+				E0DF0C272DB5E8AB006F0DEB /* EmergencyContactsAdd */,
+				E0DF0C1E2DB2CDFB006F0DEB /* Cell */,
+				E0DF0C1A2DA7F964006F0DEB /* EmergencyContactsViewController.swift */,
+				E0DF0C1B2DA7F964006F0DEB /* EmergencyContactsViewController.xib */,
+			);
+			path = EmergencyContacts;
+			sourceTree = "<group>";
+		};
+		E0DF0C1E2DB2CDFB006F0DEB /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				E0DF0C1F2DB2CE29006F0DEB /* EmergencyContactTableViewCell.swift */,
+				E0DF0C202DB2CE29006F0DEB /* EmergencyContactTableViewCell.xib */,
+				E0DF0C232DB3416C006F0DEB /* AddContactTableViewCell.swift */,
+				E0DF0C242DB3416C006F0DEB /* AddContactTableViewCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
+		E0DF0C272DB5E8AB006F0DEB /* EmergencyContactsAdd */ = {
+			isa = PBXGroup;
+			children = (
+				E0DF0C282DB5E8D9006F0DEB /* AddContactsViewController.swift */,
+				E0DF0C292DB5E8D9006F0DEB /* AddContactsViewController.xib */,
+			);
+			path = EmergencyContactsAdd;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -420,32 +617,46 @@
 			buildActionMask = 2147483647;
 			files = (
 				E0C518CE2D5E19AA007B9EFB /* OnboardingRevenueViewController.xib in Resources */,
+				E0ABAA292DBA67C0009A81A0 /* ChangePasswordViewController.xib in Resources */,
 				E0404B002D45252000FE35D2 /* Assets.xcassets in Resources */,
+				E0DF0C252DB3416C006F0DEB /* AddContactTableViewCell.xib in Resources */,
 				E0404B122D452DD300FE35D2 /* Localizable.strings in Resources */,
+				E091BE902D95CD4C00941DC7 /* RecordingDetailViewController.xib in Resources */,
+				E0ABAA242DBA6707009A81A0 /* PersonalDetailsViewController.xib in Resources */,
 				E0404B3C2D4C524700FE35D2 /* Urbanist-ExtraLight.ttf in Resources */,
 				E0404B3D2D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf in Resources */,
+				E086A86D2D71D6880011CF1B /* PermissionsAccessViewController.xib in Resources */,
 				E0404B3E2D4C524700FE35D2 /* Urbanist-Medium.ttf in Resources */,
 				E00F9E472D5ECBE7005710A2 /* OnboardingAlertViewController.xib in Resources */,
 				E0404B3F2D4C524700FE35D2 /* Urbanist-Regular.ttf in Resources */,
+				E0DF0C1C2DA7F964006F0DEB /* EmergencyContactsViewController.xib in Resources */,
 				E046F2852D5D63AF00704681 /* OnboardingCameraViewController.xib in Resources */,
 				E070E0D12D6A2A9A005D0A3D /* ProfileViewController.xib in Resources */,
 				E0404B402D4C524700FE35D2 /* Urbanist-Light.ttf in Resources */,
 				E0404B412D4C524700FE35D2 /* Urbanist-Thin.ttf in Resources */,
 				E0404B422D4C524700FE35D2 /* Urbanist-ExtraBoldItalic.ttf in Resources */,
+				E091BE8B2D94CA4100941DC7 /* RecordingsTableViewCell.xib in Resources */,
+				E091BE842D94C8F600941DC7 /* RecordingsViewController.xib in Resources */,
 				E0404B432D4C524700FE35D2 /* Urbanist-ThinItalic.ttf in Resources */,
 				E0404B442D4C524700FE35D2 /* Urbanist-BoldItalic.ttf in Resources */,
+				E0ABAA352DBA6B85009A81A0 /* NotificationsViewController.xib in Resources */,
 				E0404B452D4C524700FE35D2 /* Urbanist-LightItalic.ttf in Resources */,
 				E0404B462D4C524700FE35D2 /* Urbanist-Bold.ttf in Resources */,
+				E0DF0C212DB2CE29006F0DEB /* EmergencyContactTableViewCell.xib in Resources */,
 				E0404B472D4C524700FE35D2 /* Urbanist-ExtraBold.ttf in Resources */,
+				E0DF0C2A2DB5E8D9006F0DEB /* AddContactsViewController.xib in Resources */,
 				E0404B482D4C524700FE35D2 /* Urbanist-MediumItalic.ttf in Resources */,
 				E0404B492D4C524700FE35D2 /* Urbanist-SemiBold.ttf in Resources */,
 				E00F9E4B2D610872005710A2 /* TermsAndPrivacyViewController.xib in Resources */,
+				E0ABAA2F2DBA68AB009A81A0 /* DeleteAccountViewController.xib in Resources */,
 				E0404B4A2D4C524700FE35D2 /* Urbanist-Italic.ttf in Resources */,
 				E0404B4B2D4C524700FE35D2 /* Urbanist-SemiBoldItalic.ttf in Resources */,
 				E0404B4C2D4C524700FE35D2 /* Urbanist-Black.ttf in Resources */,
 				E06FAAFC2D57CD5100D6B4C5 /* OnboardingStartViewController.xib in Resources */,
 				E0C518CA2D5E16F6007B9EFB /* OnboardingContactsViewController.xib in Resources */,
 				E0404B4D2D4C524700FE35D2 /* Urbanist-BlackItalic.ttf in Resources */,
+				E091BE7A2D7A071400941DC7 /* SettingsViewController.xib in Resources */,
+				E0ABAA1F2DBA6583009A81A0 /* DeleteContactAlertViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -467,21 +678,38 @@
 				E0C518CB2D5E16F6007B9EFB /* OnboardingContactsViewController.swift in Sources */,
 				E0404B292D4C51ED00FE35D2 /* FontNames.swift in Sources */,
 				E070E0D02D6A2A9A005D0A3D /* ProfileViewController.swift in Sources */,
+				E0DF0C162DA78B4D006F0DEB /* BuildFactoryButtons.swift in Sources */,
+				E0DF0C222DB2CE29006F0DEB /* EmergencyContactTableViewCell.swift in Sources */,
+				E091BE8C2D94CA4100941DC7 /* RecordingsTableViewCell.swift in Sources */,
 				E00F9E462D5ECBE7005710A2 /* OnboardingAlertViewController.swift in Sources */,
+				E0DF0C2B2DB5E8D9006F0DEB /* AddContactsViewController.swift in Sources */,
 				E0404B192D453A8000FE35D2 /* NavigationHelper.swift in Sources */,
+				E086A8682D71CF9D0011CF1B /* PermissionsHelper.swift in Sources */,
 				E06FAAFD2D57CD5100D6B4C5 /* OnboardingStartViewController.swift in Sources */,
+				E0ABAA202DBA6583009A81A0 /* DeleteContactAlertViewController.swift in Sources */,
 				E046F2862D5D63AF00704681 /* OnboardingCameraViewController.swift in Sources */,
 				E0C518CF2D5E19AA007B9EFB /* OnboardingRevenueViewController.swift in Sources */,
 				E0404AFD2D45252000FE35D2 /* BaseViewController.swift in Sources */,
+				E091BE912D95CD4C00941DC7 /* RecordingDetailViewController.swift in Sources */,
 				E0404AFE2D45252000FE35D2 /* AppDelegate.swift in Sources */,
 				E0404B642D4E90C400FE35D2 /* RegisterPresenter.swift in Sources */,
+				E0ABAA2A2DBA67C0009A81A0 /* ChangePasswordViewController.swift in Sources */,
 				E070E0CB2D675294005D0A3D /* TabBarController.swift in Sources */,
+				E086A86C2D71D6880011CF1B /* PermissionsAccessViewController.swift in Sources */,
+				E0ABAA2E2DBA68AB009A81A0 /* DeleteAccountViewController.swift in Sources */,
+				E091BE852D94C8F600941DC7 /* RecordingsViewController.swift in Sources */,
 				E0404B0B2D45279000FE35D2 /* SplashView.swift in Sources */,
+				E091BE7F2D9378F200941DC7 /* UISwitch+Convenience.swift in Sources */,
+				E0ABAA342DBA6B85009A81A0 /* NotificationsViewController.swift in Sources */,
+				E0ABAA252DBA6707009A81A0 /* PersonalDetailsViewController.swift in Sources */,
+				E091BE7B2D7A071400941DC7 /* SettingsViewController.swift in Sources */,
 				E0404B5E2D4D8AE900FE35D2 /* LoginView.swift in Sources */,
 				E0404B1D2D453CB400FE35D2 /* AuthorizationView.swift in Sources */,
 				E0404B092D45276500FE35D2 /* SplashViewController.swift in Sources */,
+				E0DF0C262DB3416C006F0DEB /* AddContactTableViewCell.swift in Sources */,
 				E0404B692D50DBAA00FE35D2 /* LoginViewPresenter.swift in Sources */,
 				E06FAAF92D57CC4300D6B4C5 /* OnboardingCoordinator.swift in Sources */,
+				E0DF0C1D2DA7F964006F0DEB /* EmergencyContactsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

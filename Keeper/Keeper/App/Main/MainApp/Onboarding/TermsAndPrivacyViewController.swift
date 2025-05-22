@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Combine
 
 class TermsAndPrivacyViewController: BaseViewController {
     
@@ -24,10 +25,14 @@ class TermsAndPrivacyViewController: BaseViewController {
     @IBOutlet private weak var startButton: WhiteButton!
 
     weak var delegate: OnboardingNavigationDelegate?
+        
+    private let firstTermsSelected = PassthroughSubject<Bool, Never>()
+    private let secondTermsSelected = PassthroughSubject<Bool, Never>()
 
     override func viewDidLoad() {
         super.viewDidLoad()
         configureView()
+        setupBindings()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -63,7 +68,19 @@ class TermsAndPrivacyViewController: BaseViewController {
 
         secondTermsButton.setImage(UIImage(systemName: "square"), for: .normal)
         secondTermsButton.setImage(UIImage(systemName: "checkmark.square.fill"), for: .selected)
-
+        
+        startButton.isEnabled = false
+        startButton.alpha = 0.5
+    }
+    
+    private func setupBindings() {
+        Publishers.CombineLatest(firstTermsSelected, secondTermsSelected)
+            .map { $0 && $1 }
+            .sink { [weak self] isEnabled in
+                self?.startButton.isEnabled = isEnabled
+                self?.startButton.alpha = isEnabled ? 1.0 : 0.5
+            }
+            .store(in: &cancellables)
     }
     
     @IBAction private func backTapped() {
@@ -86,10 +103,12 @@ class TermsAndPrivacyViewController: BaseViewController {
     
     @IBAction private func firstTermsTapped() {
         firstTermsButton.isSelected.toggle()
+        firstTermsSelected.send(firstTermsButton.isSelected)
     }
     
     @IBAction private func secondTermsTapped() {
         secondTermsButton.isSelected.toggle()
+        secondTermsSelected.send(secondTermsButton.isSelected)
     }
     
     @IBAction private func startTapped() {

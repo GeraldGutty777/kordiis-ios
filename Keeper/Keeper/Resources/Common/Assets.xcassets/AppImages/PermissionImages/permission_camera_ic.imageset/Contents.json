@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "permission_camera_ic.pdf",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

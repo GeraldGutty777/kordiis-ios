@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="58" id="KGk-i7-Jjw" customClass="AddContactTableViewCell" customModule="Keeper" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="403" height="58"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="403" height="58"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="y2A-mg-Wpp">
+                        <rect key="frame" x="20.666666666666657" y="16" width="382.33333333333337" height="40"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="addContact_ic" translatesAutoresizingMaskIntoConstraints="NO" id="VL6-9N-fGd">
+                                <rect key="frame" x="15.999999999999996" y="10" width="20.000000000000004" height="20"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="20" id="0bb-bM-21M"/>
+                                    <constraint firstAttribute="width" constant="20" id="xVg-m1-PgN"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="EMERGENCY_CONTACTS_ADD_CONTACT" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MEy-GC-nne" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                <rect key="frame" x="40" y="9.6666666666666679" width="326.33333333333331" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8yM-xz-MIp">
+                                <rect key="frame" x="0.0" y="0.0" width="382.33333333333331" height="40"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <connections>
+                                    <action selector="addContactPressed" destination="KGk-i7-Jjw" eventType="touchUpInside" id="06F-9r-b2a"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="VL6-9N-fGd" firstAttribute="leading" secondItem="y2A-mg-Wpp" secondAttribute="leading" constant="16" id="2Nd-7D-6d9"/>
+                            <constraint firstItem="VL6-9N-fGd" firstAttribute="top" secondItem="y2A-mg-Wpp" secondAttribute="top" constant="10" id="4cy-u7-POP"/>
+                            <constraint firstItem="MEy-GC-nne" firstAttribute="leading" secondItem="VL6-9N-fGd" secondAttribute="trailing" constant="4" id="6Wj-XS-zbu"/>
+                            <constraint firstItem="8yM-xz-MIp" firstAttribute="leading" secondItem="y2A-mg-Wpp" secondAttribute="leading" id="KU6-cU-H1S"/>
+                            <constraint firstAttribute="trailing" secondItem="MEy-GC-nne" secondAttribute="trailing" constant="16" id="Xx1-N5-TCe"/>
+                            <constraint firstItem="8yM-xz-MIp" firstAttribute="top" secondItem="y2A-mg-Wpp" secondAttribute="top" id="ZVa-ko-AGx"/>
+                            <constraint firstAttribute="bottom" secondItem="VL6-9N-fGd" secondAttribute="bottom" constant="10" id="eIL-Nd-4xL"/>
+                            <constraint firstAttribute="bottom" secondItem="8yM-xz-MIp" secondAttribute="bottom" id="heX-9S-B5r"/>
+                            <constraint firstItem="MEy-GC-nne" firstAttribute="centerY" secondItem="VL6-9N-fGd" secondAttribute="centerY" id="pm8-Se-3gU"/>
+                            <constraint firstItem="VL6-9N-fGd" firstAttribute="centerY" secondItem="y2A-mg-Wpp" secondAttribute="centerY" id="xUQ-5i-hVF"/>
+                            <constraint firstAttribute="trailing" secondItem="8yM-xz-MIp" secondAttribute="trailing" id="xW8-4m-ymJ"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstItem="y2A-mg-Wpp" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="16" id="0ft-i3-kYL"/>
+                    <constraint firstItem="y2A-mg-Wpp" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="J4b-Zj-o7K"/>
+                    <constraint firstAttribute="trailing" secondItem="y2A-mg-Wpp" secondAttribute="trailing" id="nFs-I3-vvl"/>
+                    <constraint firstAttribute="bottom" secondItem="y2A-mg-Wpp" secondAttribute="bottom" id="yTf-KS-17Z"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="addContactLabel" destination="MEy-GC-nne" id="MrN-vY-QRc"/>
+                <outlet property="containerContactView" destination="y2A-mg-Wpp" id="dQW-je-xl3"/>
+            </connections>
+            <point key="canvasLocation" x="2.2900763358778624" y="24.647887323943664"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="addContact_ic" width="20" height="20"/>
+    </resources>
+</document>

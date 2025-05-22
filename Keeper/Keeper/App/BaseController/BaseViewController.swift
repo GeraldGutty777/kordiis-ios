@@ -29,14 +29,11 @@ class BaseViewController: UIViewController {
         navigationController?.navigationBar.backgroundColor = .clear
         
         if let nav = self.navigationController, nav.viewControllers.count > 1 {
-            let button = UIButton(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
-            button.setImage(UIImage(systemName: "chevron.left"), for: .normal)
+            let button = UIButton(frame: CGRect(x: 0, y: 0, width: 40, height: 40))
+            button.setImage(UIImage(named: "arrow_back_ic"), for: .normal)
             button.addTarget(self, action: #selector(goBackAnimated), for: .touchUpInside)
-            button.tintColor = .white
-            button.backgroundColor = .clear
+            button.backgroundColor = .bgBlack10
             button.layer.cornerRadius = 16
-            button.layer.borderWidth = 1
-            button.layer.borderColor = UIColor.systemGray2.cgColor
             let helperView = UIView()
             button.addSubview(helperView)
             helperView.translatesAutoresizingMaskIntoConstraints = false
@@ -49,9 +46,9 @@ class BaseViewController: UIViewController {
                 button.widthAnchor.constraint(equalToConstant: 32)
             ])
             
+            let backTitle = UIBarButtonItem(customView: BuildFactoryButtons.buildTitle(text: backButtonTitle))
             let barButton = UIBarButtonItem(customView: button)
-            self.navigationItem.leftBarButtonItems = [barButton]
-
+            self.navigationItem.leftBarButtonItems = [barButton, backTitle]
         }
     }
   

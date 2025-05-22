@@ -43,10 +43,4 @@ enum NavigationHelper {
         let nav = UINavigationController(rootViewController: vc)
         NavigationHelper.setRoot(viewController: nav, animated: true)
     }
-
-    static func toLogin() {
-//        let vc = InitialViewController()
-//        let nav = UINavigationController(rootViewController: vc)
-//        NavigationHelper.setRoot(viewController: nav, animated: true)
-   }
 }
