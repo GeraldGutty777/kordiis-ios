@@ -282,7 +282,7 @@ class CustomTabBarController: UITabBarController, CustomTabBarDelegate {
         super.viewDidLoad()
         
         let profileVC = UINavigationController(rootViewController: SettingsViewController())
-        let someOtherVC = UINavigationController(rootViewController: UIViewController())
+        let someOtherVC = UINavigationController(rootViewController: ActiveCameraViewController())
         let menuVC = UINavigationController(rootViewController: ProfileViewController())
         
         self.viewControllers = [someOtherVC, profileVC, menuVC]

@@ -36,6 +36,8 @@ extension LoginViewController: LoginViewDelegate {
     
     func loginGoogleTapped() {
         print("Login Google")
+        let vc = CustomTabBarController()
+        NavigationHelper.setRoot(viewController: vc, animated: true)
     }
     
     func forgotPasswordTapped() {

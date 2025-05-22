@@ -241,7 +241,7 @@ final class LoginView: UIView, LoginViewProtocol {
         forgotPasswordButton.translatesAutoresizingMaskIntoConstraints = false
         rememberAccountLabel.translatesAutoresizingMaskIntoConstraints = false
         backgroundImageView.translatesAutoresizingMaskIntoConstraints = false
-        
+
         self.addSubviews([backgroundImageView, scrollView])
         scrollView.addSubview(containerView)
         containerView.addSubviews([appImageView, loginTitleLabel, welcomeBackLabel, dataStackView, rememberPasswordView, loginButton, googleButton, accountLabel, accountButton])
@@ -251,21 +251,21 @@ final class LoginView: UIView, LoginViewProtocol {
         rememberPasswordView.addSubviews([markButton, rememberAccountLabel, forgotPasswordButton])
         containerEmailView.addSubview(emailTextField)
         containerPasswordView.addSubview(passwordTextField)
-        
+
         NSLayoutConstraint.activate([
             backgroundImageView.leadingAnchor.constraint(equalTo: self.leadingAnchor),
             backgroundImageView.trailingAnchor.constraint(equalTo: self.trailingAnchor),
             backgroundImageView.topAnchor.constraint(equalTo: self.topAnchor),
             backgroundImageView.bottomAnchor.constraint(equalTo: self.bottomAnchor)
         ])
-        
+
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: self.safeAreaLayoutGuide.topAnchor, constant: 0),
             scrollView.bottomAnchor.constraint(equalTo: self.safeAreaLayoutGuide.bottomAnchor, constant: 0),
             scrollView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 0),
             scrollView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: 0),
         ])
-        
+
         NSLayoutConstraint.activate([
             containerView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: 0),
             containerView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: 0),
@@ -273,7 +273,7 @@ final class LoginView: UIView, LoginViewProtocol {
             containerView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: 0),
             containerView.widthAnchor.constraint(equalTo: scrollView.widthAnchor, multiplier: 1)
         ])
-        
+
         NSLayoutConstraint.activate([
             appImageView.topAnchor.constraint(equalTo: containerView.topAnchor, constant: 16),
             appImageView.bottomAnchor.constraint(equalTo: loginTitleLabel.topAnchor, constant: -24),
@@ -281,67 +281,67 @@ final class LoginView: UIView, LoginViewProtocol {
             appImageView.heightAnchor.constraint(equalToConstant: 32),
             appImageView.widthAnchor.constraint(equalToConstant: 32)
         ])
-        
+
         NSLayoutConstraint.activate([
             loginTitleLabel.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
             loginTitleLabel.bottomAnchor.constraint(equalTo: welcomeBackLabel.topAnchor, constant: -8),
         ])
-        
+
         NSLayoutConstraint.activate([
             welcomeBackLabel.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
             welcomeBackLabel.bottomAnchor.constraint(equalTo: dataStackView.topAnchor, constant: -32),
         ])
-        
+
         NSLayoutConstraint.activate([
             dataStackView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
             dataStackView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor, constant: -16),
             dataStackView.bottomAnchor.constraint(equalTo: rememberPasswordView.topAnchor, constant: -20),
         ])
-    
+
         NSLayoutConstraint.activate([
             emailTitleLabel.topAnchor.constraint(equalTo: containerDataEmailView.topAnchor, constant: 0),
             emailTitleLabel.bottomAnchor.constraint(equalTo: containerEmailView.topAnchor, constant: -6),
             emailTitleLabel.leadingAnchor.constraint(equalTo: containerDataEmailView.leadingAnchor, constant: 0)
         ])
-        
+
         NSLayoutConstraint.activate([
             containerEmailView.leadingAnchor.constraint(equalTo: containerDataEmailView.leadingAnchor, constant: 0),
             containerEmailView.trailingAnchor.constraint(equalTo: containerDataEmailView.trailingAnchor, constant: 0),
             containerEmailView.bottomAnchor.constraint(equalTo: containerDataEmailView.bottomAnchor, constant: 0)
         ])
-        
+
         NSLayoutConstraint.activate([
             emailTextField.leadingAnchor.constraint(equalTo: containerEmailView.leadingAnchor, constant: 14),
             emailTextField.trailingAnchor.constraint(equalTo: containerEmailView.trailingAnchor, constant: -14),
             emailTextField.topAnchor.constraint(equalTo: containerEmailView.topAnchor, constant: 10),
             emailTextField.bottomAnchor.constraint(equalTo: containerEmailView.bottomAnchor, constant: -10)
         ])
-        
+
         NSLayoutConstraint.activate([
             passwordTitleLabel.topAnchor.constraint(equalTo: containerDataPasswordView.topAnchor, constant: 0),
             passwordTitleLabel.bottomAnchor.constraint(equalTo: containerPasswordView.topAnchor, constant: -6),
             passwordTitleLabel.leadingAnchor.constraint(equalTo: containerDataPasswordView.leadingAnchor, constant: 0)
         ])
-        
+
         NSLayoutConstraint.activate([
             containerPasswordView.leadingAnchor.constraint(equalTo: containerDataPasswordView.leadingAnchor, constant: 0),
             containerPasswordView.trailingAnchor.constraint(equalTo: containerDataPasswordView.trailingAnchor, constant: 0),
             containerPasswordView.bottomAnchor.constraint(equalTo: containerDataPasswordView.bottomAnchor, constant: 0)
         ])
-        
+
         NSLayoutConstraint.activate([
             passwordTextField.leadingAnchor.constraint(equalTo: containerPasswordView.leadingAnchor, constant: 14),
             passwordTextField.trailingAnchor.constraint(equalTo: containerPasswordView.trailingAnchor, constant: -14),
             passwordTextField.topAnchor.constraint(equalTo: containerPasswordView.topAnchor, constant: 10),
             passwordTextField.bottomAnchor.constraint(equalTo: containerPasswordView.bottomAnchor, constant: -10)
         ])
-        
+
         NSLayoutConstraint.activate([
             rememberPasswordView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
             rememberPasswordView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor, constant: -16),
             rememberPasswordView.bottomAnchor.constraint(equalTo: loginButton.topAnchor, constant: -40)
         ])
-        
+
         NSLayoutConstraint.activate([
             markButton.leadingAnchor.constraint(equalTo: rememberPasswordView.leadingAnchor, constant: 0),
             markButton.topAnchor.constraint(equalTo: rememberPasswordView.topAnchor, constant: 0),
@@ -349,42 +349,42 @@ final class LoginView: UIView, LoginViewProtocol {
             markButton.widthAnchor.constraint(equalToConstant: 20),
             markButton.heightAnchor.constraint(equalToConstant: 20)
         ])
-        
+
         NSLayoutConstraint.activate([
             rememberAccountLabel.leadingAnchor.constraint(equalTo: markButton.trailingAnchor, constant: 8),
             rememberAccountLabel.centerYAnchor.constraint(equalTo: markButton.centerYAnchor)
         ])
-        
+
         NSLayoutConstraint.activate([
             forgotPasswordButton.trailingAnchor.constraint(equalTo: rememberPasswordView.trailingAnchor, constant: 0),
             forgotPasswordButton.centerYAnchor.constraint(equalTo: markButton.centerYAnchor)
         ])
-        
+
         NSLayoutConstraint.activate([
             loginButton.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
             loginButton.trailingAnchor.constraint(equalTo: containerView.trailingAnchor, constant: -16),
             loginButton.bottomAnchor.constraint(equalTo: googleButton.topAnchor, constant: -16),
             loginButton.heightAnchor.constraint(equalToConstant: 48)
         ])
-        
+
         NSLayoutConstraint.activate([
             googleButton.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
             googleButton.trailingAnchor.constraint(equalTo: containerView.trailingAnchor, constant: -16),
             googleButton.bottomAnchor.constraint(equalTo: accountLabel.topAnchor, constant: -32),
             googleButton.heightAnchor.constraint(equalToConstant: 48)
         ])
-        
+
         NSLayoutConstraint.activate([
             accountLabel.centerXAnchor.constraint(equalTo: containerView.centerXAnchor, constant: -20),
             accountLabel.bottomAnchor.constraint(equalTo: containerView.bottomAnchor, constant: -16)
         ])
-        
+
         NSLayoutConstraint.activate([
             accountButton.centerYAnchor.constraint(equalTo: accountLabel.centerYAnchor),
             accountButton.leadingAnchor.constraint(equalTo: accountLabel.trailingAnchor, constant: 4)
         ])
     }
-    
+
     private func setupStyles() {
         scrollView.backgroundColor = .clear
         scrollView.contentInsetAdjustmentBehavior = .never

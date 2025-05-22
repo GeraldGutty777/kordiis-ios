@@ -118,14 +118,16 @@ class OnboardingCameraViewController: BaseViewController {
         guard HKHealthStore.isHealthDataAvailable() else {
             return
         }
-        
+
         let heartRateType = HKObjectType.quantityType(forIdentifier: .heartRate)!
-        
+
         healthStore.requestAuthorization(toShare: [], read: [heartRateType]) { success, error in
             DispatchQueue.main.async {
                 if success {
                     self.delegate?.goToNextStep(from: self)
                 } else {
+                    print(success)
+                    print(error)
                     self.delegate?.openAlertStep(from: self, permissionType: .heartBeat)
                 }
             }
