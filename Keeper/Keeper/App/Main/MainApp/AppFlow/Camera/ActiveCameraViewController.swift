@@ -11,33 +11,32 @@ import AVFoundation
 import Photos
 import ReplayKit
 
-class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSampleBufferDelegate,  AVCaptureAudioDataOutputSampleBufferDelegate, RPPreviewViewControllerDelegate{
-    
-    
+class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSampleBufferDelegate,  AVCaptureAudioDataOutputSampleBufferDelegate, RPPreviewViewControllerDelegate {
+
     var dualVideoSession = AVCaptureMultiCamSession()
     var audioDeviceInput: AVCaptureDeviceInput?
 
     @IBOutlet weak var customTopView: ViewPreview!
-    var backDeviceInput:AVCaptureDeviceInput?
+    var backDeviceInput: AVCaptureDeviceInput?
     var backVideoDataOutput = AVCaptureVideoDataOutput()
-    var backViewLayer:AVCaptureVideoPreviewLayer?
+    var backViewLayer: AVCaptureVideoPreviewLayer?
     var backAudioDataOutput = AVCaptureAudioDataOutput()
 
     @IBOutlet weak var customBottomView: ViewPreview!
-    var frontDeviceInput:AVCaptureDeviceInput?
+    var frontDeviceInput: AVCaptureDeviceInput?
     var frontVideoDataOutput = AVCaptureVideoDataOutput()
-    var frontViewLayer:AVCaptureVideoPreviewLayer?
+    var frontViewLayer: AVCaptureVideoPreviewLayer?
     var frontAudioDataOutput = AVCaptureAudioDataOutput()
 
     let dualVideoSessionQueue = DispatchQueue(label: "dual video session queue")
-     
+
     let dualVideoSessionOutputQueue = DispatchQueue(label: "dual video session data output queue")
 
     let screenRecorder = RPScreenRecorder.shared()
 
     var isRecording = false
 
-//    var assetWriter:AssetWriter?
+    var assetWriter:AssetWriter?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -53,31 +52,31 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
             // The user has previously granted access to the camera.
             configureDualVideo()
             break
-            
+
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video, completionHandler: { granted in
                 if granted{
                     self.configureDualVideo()
                 }
             })
-            
+
             break
-            
+
         default:
             // The user has previously denied access.
             DispatchQueue.main.async {
                 let changePrivacySetting = "Device doesn't have permission to use the camera, please change privacy settings"
                 let message = NSLocalizedString(changePrivacySetting, comment: "Alert message when the user has denied access to the camera")
                 let alertController = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
-                
+
                 alertController.addAction(UIAlertAction(title: "OK", style: .cancel, handler: nil))
-                
+
                 alertController.addAction(UIAlertAction(title: "Settings", style: .`default`,handler: { _ in
                     if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(settingsURL,  options: [:], completionHandler: nil)
                     }
                 }))
-                
+
                 self.present(alertController, animated: true, completion: nil)
             }
         }
@@ -85,9 +84,9 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
 
     //MARK:- Setup Dual Video Session
     func setUp() {
-#if targetEnvironment(simulator)
+        #if targetEnvironment(simulator)
         return
-#endif
+        #endif
         // Set up the back and front video preview views.
         customBottomView.videoPreviewLayer.setSessionWithNoConnection(dualVideoSession)
         customTopView.videoPreviewLayer.setSessionWithNoConnection(dualVideoSession)
@@ -101,10 +100,10 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
 
         dualVideoPermisson()
 
-//        addGestures()
+        addGestures()
 
         let outputFileName = NSUUID().uuidString + ".mp4"
-        //        assetWriter = AssetWriter(fileName: outputFileName)
+        assetWriter = AssetWriter(fileName: outputFileName)
     }
 
     func configureDualVideo() {
@@ -156,26 +155,25 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
         }
     }
 
-        
-    func setUpBackCamera() -> Bool{
+    func setUpBackCamera() -> Bool {
         //start configuring dual video session
         dualVideoSession.beginConfiguration()
             defer {
                 //save configuration setting
                 dualVideoSession.commitConfiguration()
             }
-                
+
             //search back camera
             guard let backCamera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else {
                 print("no back camera")
                 return false
             }
-            
+
             // append back camera input to dual video session
             do {
                 backDeviceInput = try AVCaptureDeviceInput(device: backCamera)
-                
-                guard let backInput = backDeviceInput,dualVideoSession.canAddInput(backInput) else {
+
+                guard let backInput = backDeviceInput, dualVideoSession.canAddInput(backInput) else {
                     print("no back camera device input")
                     return false
                 }
@@ -184,14 +182,14 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
                 print("no back camera device input: \(error)")
                 return false
             }
-            
+
             // seach back video port
             guard let backDeviceInput = backDeviceInput,
                 let backVideoPort = backDeviceInput.ports(for: .video, sourceDeviceType: backCamera.deviceType, sourceDevicePosition: backCamera.position).first else {
                 print("no back camera input's video port")
                 return false
             }
-            
+
             // append back video ouput
             guard dualVideoSession.canAddOutput(backVideoDataOutput) else {
                 print("no back camera output")
@@ -200,7 +198,7 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
             dualVideoSession.addOutputWithNoConnections(backVideoDataOutput)
             backVideoDataOutput.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: Int(kCVPixelFormatType_32BGRA)]
             backVideoDataOutput.setSampleBufferDelegate(self, queue: dualVideoSessionOutputQueue)
-            
+
             // connect back ouput to dual video connection
             let backOutputConnection = AVCaptureConnection(inputPorts: [backVideoPort], output: backVideoDataOutput)
             guard dualVideoSession.canAddConnection(backOutputConnection) else {
@@ -220,7 +218,7 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
                 return false
             }
             dualVideoSession.addConnection(backConnection)
-        
+
         return true
     }
 
@@ -407,9 +405,9 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
             // stopRecord()
             stopCapture()
         }
-           
+
     }
-    
+
      //MARK:- ReplayKit
     func startRecord(){
         screenRecorder.isMicrophoneEnabled = true
@@ -417,95 +415,98 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
             self.isRecording = true
         }
     }
-    
-   
-    
-    func stopRecord(){
+
+    func stopRecord() {
         screenRecorder.stopRecording { [unowned self] (preview, error) in
             print("Stopped recording")
-            
+
             guard preview != nil else {
                 print("Preview controller is not available.")
                 return
             }
-            
+
             let alert = UIAlertController(title: "Recording Completed", message: "Would you like to edit or delete your recording?", preferredStyle: .alert)
-                
+
             let deleteAction = UIAlertAction(title: "Delete", style: .destructive, handler: { (action: UIAlertAction) in
                 self.screenRecorder.discardRecording(handler: { () -> Void in
                     print("Recording suffessfully deleted.")
                 })
             })
-                
+
             let editAction = UIAlertAction(title: "Edit", style: .default, handler: { (action: UIAlertAction) -> Void in
                 preview?.previewControllerDelegate = self as RPPreviewViewControllerDelegate
                 self.present(preview!, animated: true, completion: nil)
             })
-                
+
             alert.addAction(editAction)
             alert.addAction(deleteAction)
             self.present(alert, animated: true, completion: nil)
-                
+
             self.isRecording = false
-                        
+
         }
     }
-    
+
     func startCapture() {
-       screenRecorder.startCapture(handler: { (buffer, bufferType, err) in
+        screenRecorder.startCapture(handler: { (buffer, bufferType, err) in
             self.isRecording = true
-//            self.assetWriter!.write(buffer: buffer, bufferType: bufferType)
+            self.assetWriter!.write(buffer: buffer, bufferType: bufferType)
         }, completionHandler: {
             if let error = $0 {
                 print(error)
             }
         })
     }
-        
+
     func stopCapture() {
         screenRecorder.stopCapture {
             self.isRecording = false
             if let err = $0 {
                 print(err)
             }
-//            self.assetWriter?.finishWriting()
+            self.assetWriter?.finishWriting(result: {
+                let alertController = UIAlertController(title: "Your video was successfully saved", message: nil, preferredStyle: .alert)
+                let defaultAction = UIAlertAction(title: "OK", style: .default, handler: nil)
+                alertController.addAction(defaultAction)
+//                if let topVC = UIApplication.getTopViewController() {
+//                self.present(alertController, animated: true, completion: nil)
+//                }
+            })
         }
     }
-    
+
     func previewControllerDidFinish(_ previewController: RPPreviewViewController) {
-           dismiss(animated: true)
+        dismiss(animated: true)
     }
-   
+
     //MARK:- Add and Handle Observers
     func addNotifer() {
-        
         // A session can run only when the app is full screen. It will be interrupted in a multi-app layout.
         // Add observers to handle these session interruptions and inform the user.
-                
+
         NotificationCenter.default.addObserver(self, selector: #selector(sessionRuntimeError), name: .AVCaptureSessionRuntimeError,object: dualVideoSession)
-        
+
         NotificationCenter.default.addObserver(self, selector: #selector(sessionWasInterrupted), name: .AVCaptureSessionWasInterrupted, object: dualVideoSession)
-        
+
         NotificationCenter.default.addObserver(self, selector: #selector(sessionInterruptionEnded), name: .AVCaptureSessionInterruptionEnded, object: dualVideoSession)
     }
-    
-    
+
     @objc func sessionWasInterrupted(notification: NSNotification) {
-            print("Session was interrupted")
+        print("Session was interrupted")
     }
-        
+
     @objc func sessionInterruptionEnded(notification: NSNotification) {
         print("Session interrupt ended")
     }
-        
+
     @objc func sessionRuntimeError(notification: NSNotification) {
         guard let errorValue = notification.userInfo?[AVCaptureSessionErrorKey] as? NSError else {
             return
         }
-        
+
         let error = AVError(_nsError: errorValue)
         print("Capture session runtime error: \(error)")
-        
+
         /*
         Automatically try to restart the session running if media services were
         reset and the last start running succeeded. Otherwise, enable the user
@@ -517,11 +518,8 @@ class ActiveCameraViewController: BaseViewController, AVCaptureVideoDataOutputSa
            //Manage according to condition
         }
     }
-    
+
      //MARK:- AVCaptureOutput Delegate
-    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection){
-    
+    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
     }
-
-
 }

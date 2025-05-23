@@ -2,34 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSHealthShareUsageDescription</key>
-	<string>Keeper needs access to your motion and fitness data to detect changes in speed and monitor potential collisions. This allows us to:
-
-Accurately track sudden movements or impacts.
-Enhance safety features and provide timely alerts.
-
-Your privacy is important to us; this data will only be used to support these functionalities.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Keeper needs access microphone to enable video recording and enhance your app functionality. This allows us to:
-
-Record and store videos directly from your device.
-Ensure seamless functionality of key features.
-
-Your privacy is important to us; these permissions will only be used as needed for the app’s features.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Keeper needs access to your camera to enable video recording and enhance your app functionality. This allows us to:
-
-Record and store videos directly from your device.
-Ensure seamless functionality of key features.
-
-Your privacy is important to us; these permissions will only be used as needed for the app’s features.</string>
-	<key>NSContactsUsageDescription</key>
-	<string>Keeper needs access to your contacts to sync and enhance your app experience. This allows us to:
-
-Identify and connect with your registered contacts easily.
-Personalize your interactions within the app.
-
-Your privacy is important to us; this information will only be used for the purposes stated above.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Urbanist-Black.ttf</string>

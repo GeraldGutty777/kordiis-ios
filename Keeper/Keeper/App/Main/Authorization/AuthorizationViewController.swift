@@ -7,7 +7,7 @@
 
 import UIKit
 
-class AuthorizationViewController: BaseViewController {
+class AuthorizationViewController: UIViewController {
     
     private lazy var authView: AuthorizationView = AuthorizationView()
     

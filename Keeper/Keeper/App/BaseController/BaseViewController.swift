@@ -52,7 +52,7 @@ class BaseViewController: UIViewController {
         }
     }
   
-    func showAlert(title: String? = "Keeper", message: String? = "Error",
+    func showAlert(title: String? = "Kordiis", message: String? = "Error",
                    buttonText: String? = "OK", completion: (() -> Void)? = nil, cancelButton: Bool? = false, cancelCompletion: (() -> Void)? = nil) {
         let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
         

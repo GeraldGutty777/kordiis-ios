@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CED266DE2DE0B3D300D347F0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = CED266DD2DE0B3D300D347F0 /* LaunchScreen.storyboard */; };
+		CED266E02DE0B89C00D347F0 /* AssetWhrite.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED266DF2DE0B89100D347F0 /* AssetWhrite.swift */; };
 		CEE7B0732DDFA7F500879C48 /* ActiveCameraViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE7B0712DDFA7F500879C48 /* ActiveCameraViewController.swift */; };
 		CEE7B0742DDFA7F500879C48 /* ActiveCameraViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEE7B0722DDFA7F500879C48 /* ActiveCameraViewController.xib */; };
 		CEE7B0762DDFA8D000879C48 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE7B0752DDFA8CA00879C48 /* CameraView.swift */; };
@@ -98,6 +100,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		CED266DD2DE0B3D300D347F0 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		CED266DF2DE0B89100D347F0 /* AssetWhrite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetWhrite.swift; sourceTree = "<group>"; };
 		CEE7B06F2DDF9FE200879C48 /* Keeper.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Keeper.entitlements; sourceTree = "<group>"; };
 		CEE7B0712DDFA7F500879C48 /* ActiveCameraViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveCameraViewController.swift; sourceTree = "<group>"; };
 		CEE7B0722DDFA7F500879C48 /* ActiveCameraViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ActiveCameraViewController.xib; sourceTree = "<group>"; };
@@ -205,6 +209,7 @@
 		CEE7B0702DDFA7DD00879C48 /* Camera */ = {
 			isa = PBXGroup;
 			children = (
+				CED266DF2DE0B89100D347F0 /* AssetWhrite.swift */,
 				CEE7B0752DDFA8CA00879C48 /* CameraView.swift */,
 				CEE7B0712DDFA7F500879C48 /* ActiveCameraViewController.swift */,
 				CEE7B0722DDFA7F500879C48 /* ActiveCameraViewController.xib */,
@@ -277,6 +282,7 @@
 			children = (
 				E0404B0C2D452D2300FE35D2 /* Localizables */,
 				E0404AF62D45252000FE35D2 /* AppDelegate.swift */,
+				CED266DD2DE0B3D300D347F0 /* LaunchScreen.storyboard */,
 				E0404AF72D45252000FE35D2 /* Assets.xcassets */,
 			);
 			path = Common;
@@ -644,6 +650,7 @@
 				E091BE902D95CD4C00941DC7 /* RecordingDetailViewController.xib in Resources */,
 				E0ABAA242DBA6707009A81A0 /* PersonalDetailsViewController.xib in Resources */,
 				E0404B3C2D4C524700FE35D2 /* Urbanist-ExtraLight.ttf in Resources */,
+				CED266DE2DE0B3D300D347F0 /* LaunchScreen.storyboard in Resources */,
 				E0404B3D2D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf in Resources */,
 				E086A86D2D71D6880011CF1B /* PermissionsAccessViewController.xib in Resources */,
 				E0404B3E2D4C524700FE35D2 /* Urbanist-Medium.ttf in Resources */,
@@ -724,6 +731,7 @@
 				E091BE7F2D9378F200941DC7 /* UISwitch+Convenience.swift in Sources */,
 				E0ABAA342DBA6B85009A81A0 /* NotificationsViewController.swift in Sources */,
 				E0ABAA252DBA6707009A81A0 /* PersonalDetailsViewController.swift in Sources */,
+				CED266E02DE0B89C00D347F0 /* AssetWhrite.swift in Sources */,
 				E091BE7B2D7A071400941DC7 /* SettingsViewController.swift in Sources */,
 				E0404B5E2D4D8AE900FE35D2 /* LoginView.swift in Sources */,
 				E0404B1D2D453CB400FE35D2 /* AuthorizationView.swift in Sources */,
@@ -760,7 +768,13 @@
 				DEVELOPMENT_TEAM = EUARY92ECY;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Keeper/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Kordiis needs access to your camera to enable video recording and enhance your app functionality. This allows us to:\n\nRecord and store videos directly from your device.\nEnsure seamless functionality of key features.\n\nYour privacy is important to us; these permissions will only be used as needed for the app’s features.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Kordiis needs access to your contacts to sync and enhance your app experience. This allows us to:\n\nIdentify and connect with your registered contacts easily.\nPersonalize your interactions within the app.\n\nYour privacy is important to us; this information will only be used for the purposes stated above.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Kordiis needs access to your motion and fitness data to detect changes in speed and monitor potential collisions. This allows us to:\n\nAccurately track sudden movements or impacts.\nEnhance safety features and provide timely alerts.\n\nYour privacy is important to us; this data will only be used to support these functionalities.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Kordiis needs access microphone to enable video recording and enhance your app functionality. This allows us to:\n\nRecord and store videos directly from your device.\nEnsure seamless functionality of key features.\n\nYour privacy is important to us; these permissions will only be used as needed for the app’s features.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Kordiis needs access to save a video in the moment of accident";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 15;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -789,7 +803,13 @@
 				DEVELOPMENT_TEAM = EUARY92ECY;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Keeper/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Kordiis needs access to your camera to enable video recording and enhance your app functionality. This allows us to:\n\nRecord and store videos directly from your device.\nEnsure seamless functionality of key features.\n\nYour privacy is important to us; these permissions will only be used as needed for the app’s features.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Kordiis needs access to your contacts to sync and enhance your app experience. This allows us to:\n\nIdentify and connect with your registered contacts easily.\nPersonalize your interactions within the app.\n\nYour privacy is important to us; this information will only be used for the purposes stated above.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Kordiis needs access to your motion and fitness data to detect changes in speed and monitor potential collisions. This allows us to:\n\nAccurately track sudden movements or impacts.\nEnhance safety features and provide timely alerts.\n\nYour privacy is important to us; this data will only be used to support these functionalities.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Kordiis needs access microphone to enable video recording and enhance your app functionality. This allows us to:\n\nRecord and store videos directly from your device.\nEnsure seamless functionality of key features.\n\nYour privacy is important to us; these permissions will only be used as needed for the app’s features.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Kordiis needs access to save a video in the moment of accident";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 15;
 				LD_RUNPATH_SEARCH_PATHS = (
