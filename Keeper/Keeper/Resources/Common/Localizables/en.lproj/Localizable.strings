@@ -1,13 +1,13 @@
 /* 
   Localizable.strings
-  Keeper
+  Kordiis
 
   Created by Matias Castillo on 25/01/2025.
   
 */
 
 ///MARK: General
-APP_NAME = "Keeper";
+APP_NAME = "Kordiis";
 SKIP_BUTTON = "Skip";
 START_BUTTON = "Start";
 
@@ -48,15 +48,15 @@ CONTACT_ONBOARDING_DESCRIPTION = "In the event of an impact, the app will save a
 REVENUE_ONBOARDING_TITLE = "Earn with your videos";
 REVENUE_ONBOARDING_DESCRIPTION = "If your videos go viral or generate monetization revenue on our channel, you will receive a share of the profits.";
 ALERT_ONBOARDING_TITLE = "Permission required";
-ALERT_ONBOARDING_DESCRIPTION = "Without access to the camera and microphone, the app will not be able to record videos during critical moments. Please enable this permission to use Keeper's full functionalities.";
+ALERT_ONBOARDING_DESCRIPTION = "Without access to the camera and microphone, the app will not be able to record videos during critical moments. Please enable this permission to use Kordiis's full functionalities.";
 ALERT_GRANT_PERMISSIONS_BUTTON = "Grant permissions";
 ALERT_SKIP_PERMISSIONS_BUTTON = "Maybe later";
-ALERT_ONBOARDING_HEART_DESCRIPTION = "For Keeper to detect impacts and record critical events, we need access to your device's sensors. Without this permission, you will not be able to use the application's automatic event capture.";
+ALERT_ONBOARDING_HEART_DESCRIPTION = "For Kordiis to detect impacts and record critical events, we need access to your device's sensors. Without this permission, you will not be able to use the application's automatic event capture.";
 ALERT_ONBOARDING_CONTACTS_DESCRIPTION = "It is essential to allow this access to ensure that we can send emergency links to your contacts in case of an incident.";
 TERMS_TITLE = "Terms and Conditions";
 PRIVACY_TITLE = "Privacy Policy";
 TERMS_ONBOARDING_TITLE = "I declare that I have read and accept the Terms and Conditions of the service.";
-TERMS_ONBOARDING_TITLE2 = "I declare that I have read and accept Keeper's Privacy Policy.";
+TERMS_ONBOARDING_TITLE2 = "I declare that I have read and accept Kordiis's Privacy Policy.";
 TERMS_ONBOARDING_DESCRIPTION = "Terms and Conditions 
     Last updated: January 20, 2025
     Please read these terms and conditions carefully before using Our Service.
@@ -70,7 +70,7 @@ TERMS_ONBOARDING_DESCRIPTION = "Terms and Conditions
     ~~~~~~~~~~~
     For the purposes of these Terms and Conditions:
       * Application means the software program provided by the Company downloaded
-        by You on any electronic device, named Keeper.
+        by You on any electronic device, named Kordiis.
 
       * Application Store means the digital distribution service operated and
         developed by Apple Inc. (Apple App Store) or Google Inc. (Google Play
@@ -84,7 +84,7 @@ TERMS_ONBOARDING_DESCRIPTION = "Terms and Conditions
       * Country refers to: California, United States.
 
       * Company (referred to as either 'the Company', 'We', 'Us' or 'Our' in this
-        Agreement) refers to Keeper LLC, 95014.
+        Agreement) refers to Kordiis LLC, 95014.
 
       * Device means any device that can access the Service such as a computer, a
         cellphone or a digital tablet.
@@ -296,7 +296,7 @@ TERMS_ONBOARDING_DESCRIPTION = "Terms and Conditions
 
 ///MARK: Permissions
 PERMISSION_ACCESS = "We need some access";
-PERMISSION_DESCRIPTION = "Keeper automatically detects crashes or abnormal events by recording clips and shares them with your emergency contacts. For that, we need your permissions for:";
+PERMISSION_DESCRIPTION = "Kordiis automatically detects crashes or abnormal events by recording clips and shares them with your emergency contacts. For that, we need your permissions for:";
 PERMISSION_CAMERA = "Access to Your Camera and Microphone";
 PERMISSION_FITNESS = "Access to Motion and Fitness Data";
 PERMISSION_CONTACTS = "Access to Your Contacts";
@@ -306,7 +306,7 @@ SLEEP_RECORDING = "Sleep Rec";
 AVAILABLE_STORAGE = "Available storage";
 NOTIFICATIONS_OPTION = "Notifications";
 RECORDINGS_OPTION = "Recordings";
-COMMUNITY_VIDEOS_OPTION = "Community Videos";
+COMMUNITY_VIDEOS_OPTION = "Shared on Youtube by users";
 PERSONAL_DETAILS_OPTION = "Personal details";
 EMERGENCY_CONTACTS_OPTION = "Emergency contacts";
 SUPPORT_CENTER_OPTION = "Support center";
@@ -329,7 +329,7 @@ SETTINGS_EMERGENCY_SHARE_CONTACTS = "Share with emergency contacts";
 SETTINGS_EMERGENCY_SHARE_CONTACTS_DESCRIPTION = "Automatically send a link to the recording to your emergency contacts. You can cancel the automatic sending of each recording at any time, even if this option is enabled.";
 SETTINGS_UPLOAD_STORAGE_SECTION_TITLE = "Upload & storage options";
 SETTINGS_STORAGE = "Storage";
-SETTINGS_STORAGE_DESCRIPTION = "Indicates the storage limit that Keeper has for storing videos on the phone. Once this limit is reached, the oldest videos will start to be replaced by the new ones.";
+SETTINGS_STORAGE_DESCRIPTION = "Indicates the storage limit that Kordiis has for storing videos on the phone. Once this limit is reached, the oldest videos will start to be replaced by the new ones.";
 SETTINGS_RECORDING_QUALITY = "Recording Quality";
 SETTINGS_RECORDING_QUALITY_DESCRIPTION = "Higher quality recordings take up more storage space.";
 SETTINGS_OFFLINE_MODE = "Offline mode";
