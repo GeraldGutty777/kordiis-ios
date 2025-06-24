@@ -68,11 +68,11 @@ class OnboardingContactsViewController: BaseViewController {
     }
 
     @IBAction private func nextStepTapped() {
-        requestContactsAccess()
+        self.delegate?.openAlertStep(from: self, permissionType: .contacts)
     }
 
     @IBAction private func skipTapped() {
-        self.delegate?.goToNextStep(from: self)
+        self.delegate?.skipTapped(from: self)
     }
 
 }

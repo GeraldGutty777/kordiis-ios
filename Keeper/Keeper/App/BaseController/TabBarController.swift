@@ -10,6 +10,7 @@ import UIKit
 protocol CustomTabBarDelegate: AnyObject {
     func didSelectTab(_ index: Int)
     func didTapCenterButton()
+    func didLongapCenterButton()
 }
 
 class CustomTabBar: UIView {
@@ -72,6 +73,13 @@ class CustomTabBar: UIView {
         return imageView
     }()
 
+    private let volIcon: UIImageView = {
+        let imageView = UIImageView(image: UIImage(named: "ic_volume"))
+        imageView.tintColor = .white
+        imageView.contentMode = .scaleAspectFit
+        return imageView
+    }()
+
     private let micLabel: UILabel = {
         let label = UILabel()
         label.text = "iPhone Mic"
@@ -122,6 +130,8 @@ class CustomTabBar: UIView {
         return label
     }()
 
+    let haptic = UISelectionFeedbackGenerator()
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
@@ -138,6 +148,7 @@ class CustomTabBar: UIView {
         containerSettingsView.layer.cornerRadius = 20
         containerOptionsView.layer.cornerRadius = 20
 
+        micStackView.addArrangedSubview(volIcon)
         micStackView.addArrangedSubview(micIcon)
         micStackView.addArrangedSubview(micLabel)
 
@@ -151,7 +162,14 @@ class CustomTabBar: UIView {
         addSubview(badgeLabel)
         addSubview(startEventLabel)
 
+        // Acción rápida: touchUpInside
         centerButton.addTarget(self, action: #selector(centerButtonTapped), for: .touchUpInside)
+
+        // Acción larga: Long Press de 3 segundos
+        let longPress = UILongPressGestureRecognizer(target: self, action: #selector(longPressAction(_:)))
+        longPress.minimumPressDuration = 3
+        centerButton.addGestureRecognizer(longPress)
+
         settingsButton.addTarget(self, action: #selector(tabTapped(_:)), for: .touchUpInside)
         menuButton.addTarget(self, action: #selector(tabTapped(_:)), for: .touchUpInside)
 
@@ -237,7 +255,17 @@ class CustomTabBar: UIView {
     }
 
     @objc private func centerButtonTapped() {
+        haptic.prepare()
+        haptic.selectionChanged()
         delegate?.didTapCenterButton()
+    }
+
+    @objc func longPressAction(_ gesture: UILongPressGestureRecognizer) {
+        if gesture.state == .began {
+            haptic.prepare()
+            haptic.selectionChanged()
+            delegate?.didLongapCenterButton()
+        }
     }
 
     @objc private func tabTapped(_ sender: UIButton) {
@@ -249,7 +277,7 @@ class CustomTabBar: UIView {
                 settingsButton.setImage(UIImage(systemName: "xmark"), for: .normal)
                 menuButton.setImage(UIImage(named: "list_ic"), for: .normal) // Reset menu icon if needed
                 delegate?.didSelectTab(1)
-                
+
                 if menuButton.currentImage == UIImage(systemName: "xmark") {
                     menuButton.setImage(UIImage(named: "list_ic"), for: .normal)
                 }
@@ -302,5 +330,9 @@ class CustomTabBarController: UITabBarController, CustomTabBarDelegate {
 
     func didTapCenterButton() {
         NotificationCenter.default.post(name: Notification.Name("BUTTON_CAMERA_PRESS"), object: nil)
+    }
+
+    func didLongapCenterButton() {
+        NotificationCenter.default.post(name: Notification.Name("BUTTON_CAMERA_LONG_PRESS"), object: nil)
     }
 }

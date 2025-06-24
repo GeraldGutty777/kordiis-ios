@@ -39,18 +39,18 @@ LOGIN_ACCOUNT_GOOGLE = "Log in with Google";
 
 ///MARK: Onboarding
 WELCOME_ONBOARDING_TITLE = "Welcome to";
-WELCOME_ONBOARDING_DESCRIPTION = "Capture moments from your day, trips, and anything else that comes your way!";
+WELCOME_ONBOARDING_DESCRIPTION = "You are now ready to capture moments from your day, trips, and anything else that comes your way!";
 WELCOME_ONBOARDING_START = "Get Started";
-CAMERA_ONBOARDING_TITLE = "Constant recording and events detection";
-CAMERA_ONBOARDING_DESCRIPTION = "Your app continuously records and detects evenats as crashes or sudden stops using the phone's motion detection.";
-CONTACT_ONBOARDING_TITLE = "Alert your contacts";
-CONTACT_ONBOARDING_DESCRIPTION = "In the event of an impact, the app will save a video and upload it to a YouTube channel. The link will be automatically shared with your emergency contacts.";
+CAMERA_ONBOARDING_TITLE = "Permanent SLEEP mode recording and events detection";
+CAMERA_ONBOARDING_DESCRIPTION = "In SLEEP mode, KORDIIS processes video without audio in the background, saving only the previous 60 seconds at the onset of the EVENT when it detects a sudden spike in heartbeat or an abrupt stop while driving, using the phone's motion sensors.";
+CONTACT_ONBOARDING_TITLE = "Emergency contact(s)";
+CONTACT_ONBOARDING_DESCRIPTION = "In the event of a spike or impact, KORDIIS will initiate LIVE EVENT recording and automatically invite your emergency contact(s) to the feed.";
 REVENUE_ONBOARDING_TITLE = "Earn with your videos";
-REVENUE_ONBOARDING_DESCRIPTION = "If your videos go viral or generate monetization revenue on our channel, you will receive a share of the profits.";
+REVENUE_ONBOARDING_DESCRIPTION = "If your videos generate monetization revenue on our channel, you will be entitled to 33% of the profits, ensuring you benefit from the attention your content attracts. We call this CrowdValue: a collective’s capacity to generate and share wealth through engagement.";
 ALERT_ONBOARDING_TITLE = "Permission required";
 ALERT_ONBOARDING_DESCRIPTION = "Without access to the camera and microphone, the app will not be able to record videos during critical moments. Please enable this permission to use Kordiis's full functionalities.";
-ALERT_GRANT_PERMISSIONS_BUTTON = "Grant permissions";
-ALERT_SKIP_PERMISSIONS_BUTTON = "Maybe later";
+ALERT_GRANT_PERMISSIONS_BUTTON = "Allow";
+ALERT_SKIP_PERMISSIONS_BUTTON = "Don't allow";
 ALERT_ONBOARDING_HEART_DESCRIPTION = "For Kordiis to detect impacts and record critical events, we need access to your device's sensors. Without this permission, you will not be able to use the application's automatic event capture.";
 ALERT_ONBOARDING_CONTACTS_DESCRIPTION = "It is essential to allow this access to ensure that we can send emergency links to your contacts in case of an incident.";
 TERMS_TITLE = "Terms and Conditions";

@@ -8,23 +8,23 @@
 import UIKit
 
 class OnboardingStartViewController: BaseViewController {
-    
+
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var descriptionLabel: UILabel!
     @IBOutlet private weak var startButton: WhiteButton!
-    
+
     weak var delegate: OnboardingNavigationDelegate?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         configureView()
     }
-    
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.navigationBar.isHidden = true
     }
-    
+
     private func configureView() {
         titleLabel.font = UIFont(fontName: .UrbanistMedium, size: 30)
         descriptionLabel.font = UIFont(fontName: .UrbanistRegular, size: 16)
@@ -32,7 +32,7 @@ class OnboardingStartViewController: BaseViewController {
         descriptionLabel.text = "WELCOME_ONBOARDING_DESCRIPTION".localized
         startButton.setTitle("WELCOME_ONBOARDING_START".localized, for: .normal)
     }
-    
+
     @IBAction private func startTapped() {
         delegate?.goToNextStep(from: self)
     }

@@ -10,49 +10,6 @@ import UIKit
 import ReplayKit
 import Photos
 
-final class Last3AssetWriter {
-
-    static let shared = Last3AssetWriter()
-
-    private var currentItems: [AVAssetWriter] = []
-    private var currentPaths: [URL] = []
-
-    var countOfItems: Int {
-        currentPaths.count
-    }
-
-    func addAsset(asset: AVAssetWriter?, result: @escaping(() -> Void)) {
-        guard let asset else { return }
-        if currentItems.count == 3 {
-            _ = currentItems[2]
-//            saveAsset(asset: eventToSave, result: result)
-            currentItems.removeLast()
-        }
-        currentItems.append(asset)
-    }
-
-    func addPath(path: URL) {
-        if currentPaths.count == 3 {
-            let lastPath = currentPaths[0]
-            removePath(path: lastPath)
-            currentPaths.removeFirst()
-        }
-        currentPaths.append(path)
-    }
-
-    private func removePath(path: URL) {
-        let filemanager = FileManager.default
-        do {
-            print(filemanager.fileExists(atPath: path.path))
-            try filemanager.removeItem(at: path)
-            print("Archivo eliminado exitosamente.")
-        } catch {
-            print("Error al eliminar el archivo:", error)
-        }
-        
-    }
-}
-
 class AssetWriter {
     private var assetWriter: AVAssetWriter?
     private var videoInput: AVAssetWriterInput?

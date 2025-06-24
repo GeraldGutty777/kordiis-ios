@@ -7,6 +7,9 @@
 
 import AVFoundation
 import ReplayKit
+import Contacts
+import Photos
+import HealthKit
 
 final class CameraViewModel {
     var singleVideoSession = AVCaptureSession()
@@ -30,6 +33,9 @@ final class CameraViewModel {
     var isRecording = false
 
     var assetWriter: AssetWriter?
+
+    let healthStore = HKHealthStore()
+    let heartRateType = HKObjectType.quantityType(forIdentifier: .heartRate)!
 
     func setUpAudio(on: AVCaptureAudioDataOutputSampleBufferDelegate) -> Bool {
          //start configuring dual video session
@@ -312,4 +318,177 @@ final class CameraViewModel {
 
         return true
     }
+
+    let cameraPermission = {
+        AVCaptureDevice.authorizationStatus(for: .video) == .authorized
+    }()
+    let audioPermission = {
+        AVAudioSession.sharedInstance().recordPermission == .granted
+    }()
+    let contactPermission = {
+        if #available(iOS 18.0, *) {
+            CNContactStore.authorizationStatus(for: .contacts) == .authorized || CNContactStore.authorizationStatus(for: .contacts) == .limited
+        } else {
+            CNContactStore.authorizationStatus(for: .contacts) == .authorized
+        }
+    }()
+    func healthPermission() -> Bool {
+        if HKHealthStore.isHealthDataAvailable() {
+            let permissionType = HKQuantityType.quantityType(forIdentifier: .heartRate)!
+            let status = self.healthStore.authorizationStatus(for: permissionType)
+            return status == .sharingAuthorized
+        } else { return false }
+    }
+    let libraryPermission = {
+        PHPhotoLibrary.authorizationStatus(for: .addOnly) == .authorized
+    }()
+
+    func checkPermissions() -> Bool {
+        return cameraPermission && audioPermission && contactPermission && healthPermission() && libraryPermission
+    }
+
+    func searchAuthorize() {
+        checkCameraPermission()
+    }
+
+    private func checkCameraPermission() {
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        switch status {
+        case .authorized:
+            checkMicrophonePermission()
+        case .notDetermined:
+            requestCameraAccess()
+        case .denied, .restricted:
+            break
+        @unknown default:
+            break
+        }
+    }
+
+    private func requestCameraAccess() {
+        AVCaptureDevice.requestAccess(for: .video) { granted in
+            DispatchQueue.main.async {
+                if granted {
+                    self.checkMicrophonePermission()
+                }
+            }
+        }
+    }
+
+    private func checkMicrophonePermission() {
+        let status = AVAudioSession.sharedInstance().recordPermission
+        switch status {
+        case .granted:
+            checkHeartRatePermission()
+        case .undetermined:
+            requestMicrophonePermission()
+        case .denied:
+            break
+        @unknown default:
+            break
+        }
+    }
+
+    private func requestMicrophonePermission() {
+        AVAudioSession.sharedInstance().requestRecordPermission { granted in
+            DispatchQueue.main.async {
+                if granted {
+                    self.checkHeartRatePermission()
+                }
+            }
+        }
+    }
+
+    private func checkHeartRatePermission() {
+        guard HKHealthStore.isHealthDataAvailable() else {
+            return
+        }
+
+        let status = healthStore.authorizationStatus(for: heartRateType)
+
+        switch status {
+        case .sharingAuthorized:
+            checkContactPermission()
+        case .notDetermined:
+            requestHeartRatePermission()
+            requestAuthorization()
+        case .sharingDenied:
+            requestHeartRatePermission()
+        @unknown default:
+            break
+        }
+    }
+
+    private func requestAuthorization() {
+        let typesToRead: Set<HKObjectType> = [
+            heartRateType
+        ]
+
+        healthStore.requestAuthorization(toShare: nil, read: typesToRead) { [weak self] success, error in
+            guard let self else { return }
+            DispatchQueue.main.async {
+                if success {
+                    let status = self.healthStore.authorizationStatus(for: self.heartRateType)
+                    print("Nuevo estado: \(status.rawValue)")
+                }
+            }
+        }
+    }
+
+    private func requestHeartRatePermission() {
+        guard HKHealthStore.isHealthDataAvailable() else {
+            return
+        }
+
+        healthStore.requestAuthorization(toShare: [], read: [heartRateType]) { [weak self] success, error in
+            DispatchQueue.main.async {
+                if success {
+                    self?.permissionsUpdated = true
+                    self?.checkContactPermission()
+                }
+            }
+        }
+    }
+
+    private func checkContactPermission() {
+        let contactStatus = CNContactStore.authorizationStatus(for: .contacts)
+
+        switch contactStatus {
+        case .notDetermined:
+            requestContactPermission()
+        case .authorized, .limited:
+            checkStoragePermission()
+        default:
+            break
+        }
+    }
+
+    private func requestContactPermission() {
+        CNContactStore().requestAccess(for: .contacts) { granted, error in
+            DispatchQueue.main.async {
+                if granted {
+                    self.permissionsUpdated = true
+                    self.checkStoragePermission()
+                }
+            }
+        }
+    }
+
+    private func checkStoragePermission() {
+        if PHPhotoLibrary.authorizationStatus(for: .addOnly) == .authorized {
+            permissionsUpdated = true
+        } else if PHPhotoLibrary.authorizationStatus(for: .addOnly) == .notDetermined {
+            PHPhotoLibrary.requestAuthorization { status in
+                guard status == .authorized || status == .limited else {
+                    print("🚫 Sin permisos para acceder a la galería")
+                    self.permissionsUpdated = false
+                    return
+                }
+                self.permissionsUpdated = true
+                print("✅ Permiso para guardar en galería")
+            }
+        }
+    }
+
+    @Published var permissionsUpdated: Bool?
 }

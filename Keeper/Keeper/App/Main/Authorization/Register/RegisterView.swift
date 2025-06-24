@@ -131,6 +131,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         textField.font = UIFont.init(fontName: .UrbanistMedium, size: 16)
         textField.textColor = .blue60
         textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        textField.textContentType = .emailAddress
         return textField
     }()
     

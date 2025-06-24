@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E0404ACD2D45218600FE35D2"
-               BuildableName = "Keeper.app"
-               BlueprintName = "Keeper"
+               BuildableName = "Kordiis.app"
+               BlueprintName = "Kordiis"
                ReferencedContainer = "container:Keeper.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E0404ACD2D45218600FE35D2"
-            BuildableName = "Keeper.app"
-            BlueprintName = "Keeper"
+            BuildableName = "Kordiis.app"
+            BlueprintName = "Kordiis"
             ReferencedContainer = "container:Keeper.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -62,8 +62,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E0404ACD2D45218600FE35D2"
-            BuildableName = "Keeper.app"
-            BlueprintName = "Keeper"
+            BuildableName = "Kordiis.app"
+            BlueprintName = "Kordiis"
             ReferencedContainer = "container:Keeper.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -73,6 +73,7 @@
    </AnalyzeAction>
    <ArchiveAction
       buildConfiguration = "Release"
+      customArchiveName = "Kordiis"
       revealArchiveInOrganizer = "YES">
    </ArchiveAction>
 </Scheme>

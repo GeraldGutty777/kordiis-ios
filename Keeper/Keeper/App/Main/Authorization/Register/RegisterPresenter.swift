@@ -16,10 +16,10 @@ protocol RegisterPresenterProtocol {
 }
 
 final class RegisterPresenter: RegisterPresenterProtocol {
-    
+
     private weak var view: RegisterViewProtocol?
     private var cancellables = Set<AnyCancellable>()
-    
+
     @Published private var nameText: String = ""
     @Published private var emailText: String = ""
     @Published private var passwordText: String = ""
@@ -42,7 +42,7 @@ final class RegisterPresenter: RegisterPresenterProtocol {
             }
             .store(in: &cancellables)
     }
-    
+
     func updateName(_ text: String) { nameText = text }
     func updateEmail(_ text: String) { emailText = text }
     func updatePassword(_ text: String) { passwordText = text }

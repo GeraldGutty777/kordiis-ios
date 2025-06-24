@@ -33,11 +33,13 @@ extension RegisterViewController: RegisterViewDelegate {
         onboardingCoordinator = OnboardingCoordinator(navigationController: self)
         onboardingCoordinator?.start()
     }
-    
+
     func signUpGoogleTapped() {
         print("Sign up Google")
+        let vc = CustomTabBarController()
+        NavigationHelper.setRoot(viewController: vc, animated: true)
     }
-    
+
     func loginTapped() {
         onLoginTapped?()
     }

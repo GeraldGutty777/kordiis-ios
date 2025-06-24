@@ -17,14 +17,14 @@ class SplashViewController: BaseViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: {
-            NavigationHelper.goToAuthorization()
-        })
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(true, animated: true)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: {
+            NavigationHelper.goToAuthorization()
+        })
     }
 
 }

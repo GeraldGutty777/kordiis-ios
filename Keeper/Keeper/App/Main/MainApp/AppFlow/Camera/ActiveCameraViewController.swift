@@ -10,10 +10,13 @@ import UIKit
 import AVFoundation
 import Photos
 import ReplayKit
+import Contacts
+import HealthKit
 
 class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDelegate {
 
     @IBOutlet weak var contentStackView: UIStackView!
+    @IBOutlet weak var permissionView: UIView!
 
     @IBOutlet weak var saveButton: UIButton!
 
@@ -26,27 +29,73 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     @IBOutlet weak var contactPermissionImage: UIImageView!
     @IBOutlet weak var storagePermissionImage: UIImageView!
 
+    @IBOutlet weak var timerLabel: UILabel!
+
+    @IBOutlet weak var sleepModeNoteView: UIView!
+    @IBOutlet weak var sleepModeNoteButton: UIButton!
+
+    @IBOutlet weak var recordingNoteView: UIView!
+    @IBOutlet weak var recordingNoteButton: UIButton!
+
     private let viewModel = CameraViewModel()
 
     private var circularWriter = CircularAssetWriter()
 
     var cameraManager = CameraBufferManager()
 
+    private var timer: Timer?
+    private var counter: Int = 0
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
-//        setUp()
+        timerLabel.layer.cornerRadius = 8
+        timerLabel.layer.masksToBounds = true
+        configurePermissions()
         setupCustomView()
+
+        viewModel.$permissionsUpdated.sink { value in
+            self.configurePermissions()
+        }
+
+        checkFirstTime()
+    }
+
+    private func checkFirstTime() {
+        if AuthenticationManager.shared.isFirstTimeUsed() {
+            self.sleepModeNoteView.isHidden = false
+        }
+    }
+    //MARK:- Setup Dual Video Session
+    private func setupCustomView() {
+//        customBottomView.isHidden = true
+        customTopView.videoPreviewLayer.session = nil
+        customTopView.videoPreviewLayer.setSessionWithNoConnection(cameraManager.dualVideoSession)
+        cameraManager.frontViewLayer = customTopView.videoPreviewLayer
+        customBottomView.videoPreviewLayer.session = nil
+        customBottomView.videoPreviewLayer.setSessionWithNoConnection(cameraManager.dualVideoSession)
+        cameraManager.backViewLayer = customBottomView.videoPreviewLayer
         addNotifer()
     }
 
-    //MARK:- Setup Dual Video Session
-    private func setupCustomView() {
-        customBottomView.isHidden = true
-        customTopView.videoPreviewLayer.session = nil
-        customTopView.videoPreviewLayer.setSessionWithNoConnection(cameraManager.captureSession)
-        viewModel.frontViewLayer = customTopView.videoPreviewLayer
+    private func configurePermissions() {
+        if viewModel.cameraPermission && viewModel.audioPermission {
+            cameraPermissionImage.image = .successIc
+        }
+
+        if viewModel.contactPermission {
+            contactPermissionImage.image = .successIc
+        }
+
+        if viewModel.healthPermission() {
+            monitorPermissionImage.image = .successIc
+        }
+
+        if viewModel.libraryPermission {
+            storagePermissionImage.image = .successIc
+        }
     }
+
     func setUp() {
         #if targetEnvironment(simulator)
         return
@@ -109,9 +158,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     func configureDualVideo() {
         addNotifer()
         viewModel.dualVideoSessionQueue.async {
-            self.customBottomView.isHidden = true
-            self.configureIndividualVideo()
-//            self.setUpSession()
+            self.setUpSession()
         }
     }
 
@@ -173,60 +220,21 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     //MARK:- Add Gestures and Handle Gesture Response
     func handleSingleTap() {
         print("startScreenRecording")
-//        if !viewModel.isRecording {
-            viewModel.isRecording = true
-            saveButton.setTitle("Detener grabación", for: .normal)
-//
-//            circularWriter.startTimer()
-//
-////            if AVCaptureMultiCamSession.isMultiCamSupported {
-////                viewModel.dualVideoSessionQueue.async {
-////                    self.viewModel.dualVideoSession.startRunning()
-////                }
-////            } else {
-//                viewModel.singleVideoSessionQueue.async {
-//                    self.viewModel.singleVideoSession.startRunning()
-//                }
-////            }
-//        }
-        cameraManager.setupCamera()
-        cameraManager.captureSession.startRunning()
+        viewModel.isRecording = true
+        if cameraManager.setUpFrontCamera() && cameraManager.setUpBackCamera() {
+            cameraManager.dualVideoSession.startRunning()
+        }
     }
 
     func handleDoubleTap() {
         print("stopScreenRecording")
-//        if viewModel.isRecording {
-            viewModel.isRecording = false
-            saveButton.setTitle("Iniciar grabación", for: .normal)
-//            
-////            if AVCaptureMultiCamSession.isMultiCamSupported {
-////                viewModel.dualVideoSession.stopRunning()
-////            } else {
-                viewModel.singleVideoSession.stopRunning()
-////            }
-//
-//            circularWriter.finishWriting { [weak self] url in
-//                if let url = url {
-//                    print("✅ Archivo final disponible en: \(url)")
-//                    // Por ejemplo, guardarlo en la galería o procesarlo
-//                    let duration = 10.0
-//                    let totalTime = Double(self?.circularWriter.counter ?? 10)
-//                    let startTime = totalTime - duration
-//                    if startTime > 0 {
-//                        self?.circularWriter.saveVideo(at: url, startTime: startTime, endTime: totalTime, fileName: "Test")
-//                    } else {
-//                        self?.circularWriter.saveVideo(at: url, startTime: 0, endTime: totalTime, fileName: "Test")
-//                    }
-//                    self?.circularWriter = CircularAssetWriter()
-//                } else {
-//                    print("❌ No se pudo terminar la escritura")
-//                }
-//            }
-//        }
-        cameraManager.saveLast60Seconds { [weak self] url, error in
-            if let url = url {
-                print("Saved last 60 seconds to: \(url)")
-                UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
+        viewModel.isRecording = false
+        cameraManager.saveLast30Seconds { [weak self] urls, error in
+            if let urls = urls {
+                print("Saved last 60 seconds to: \(urls)")
+                for url in urls {
+                    UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
+                }
                 self?.cameraManager = CameraBufferManager()
                 self?.setupCustomView()
             } else if let error = error {
@@ -247,6 +255,20 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         }
     }
 
+    @IBAction func grantPermissionsButtonAction(_ sender: Any) {
+        print("hi permissions")
+//        viewModel.searchAuthorize()
+        activeCameraLongPress()
+    }
+
+    @IBAction func sleepModeNoteButtonAction(_ sender: Any) {
+        sleepModeNoteView.isHidden = true
+        recordingNoteView.isHidden = false
+    }
+
+    @IBAction func recordingNoteButtonAction(_ sender: Any) {
+        recordingNoteView.isHidden = true
+    }
 }
 
 extension ActiveCameraViewController: AVCaptureVideoDataOutputSampleBufferDelegate,  AVCaptureAudioDataOutputSampleBufferDelegate {
@@ -272,14 +294,48 @@ extension ActiveCameraViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(sessionInterruptionEnded), name: .AVCaptureSessionInterruptionEnded, object: viewModel.dualVideoSession)
 
         NotificationCenter.default.addObserver(self, selector: #selector(activeCamera), name: Notification.Name("BUTTON_CAMERA_PRESS"), object: nil)
+
+        NotificationCenter.default.addObserver(self, selector: #selector(activeCameraLongPress), name: Notification.Name("BUTTON_CAMERA_LONG_PRESS"), object: nil)
     }
 
-    @objc func activeCamera() {
+    @objc private func activeCameraLongPress() {
+        let vc = SubscriptionViewController()
+        vc.modalPresentationStyle = .fullScreen
+        self.navigationController?.present(vc, animated: true)
+    }
+
+    @objc private func activeCamera() {
         if viewModel.isRecording {
             handleDoubleTap()
+            stopTimer()
+            timerLabel.isHidden = true
+            permissionView.isHidden = false
+            contentStackView.isHidden = true
         } else {
             handleSingleTap()
+            startTimer()
+            timerLabel.isHidden = false
+            permissionView.isHidden = true
+            contentStackView.isHidden = false
         }
+    }
+
+    private func stopTimer() {
+        timer?.invalidate()
+        timer = nil
+    }
+
+    func startTimer() {
+        counter = 0
+        timer = Timer.scheduledTimer(timeInterval: 1.0, target: self, selector: #selector(updateTimer), userInfo: nil, repeats: true)
+    }
+
+    @objc private func updateTimer() {
+        counter += 1
+        let seconds: Int = counter % 60
+        let minutes: Int = counter / 60
+        let hours: Int = counter / 3600
+        timerLabel.text = String(format: "%02d:%02d:%02d", hours, minutes, seconds)
     }
 
     @objc func sessionWasInterrupted(notification: NSNotification) {
