@@ -1,0 +1,16 @@
+PODS:
+  - DJIWidget (1.6.8)
+
+DEPENDENCIES:
+  - DJIWidget (~> 1.6.7)
+
+SPEC REPOS:
+  trunk:
+    - DJIWidget
+
+SPEC CHECKSUMS:
+  DJIWidget: 9d92abb52888cd6296717c93feacd8a703bf678a
+
+PODFILE CHECKSUM: e815a15f45ce2d6119eb3e91bb5f77b965f56552
+
+COCOAPODS: 1.15.2

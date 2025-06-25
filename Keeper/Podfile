@@ -1,0 +1,15 @@
+# Uncomment the next line to define a global platform for your project
+# platform :ios, '15.0'
+
+# Pods for Izipark
+def shared_pods
+  pod 'DJIWidget', '~> 1.6.7'
+end
+
+target 'Keeper' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+
+  # Pods for Keeper
+  shared_pods
+end

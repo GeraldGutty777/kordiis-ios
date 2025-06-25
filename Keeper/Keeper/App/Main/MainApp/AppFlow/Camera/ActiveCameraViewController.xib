@@ -24,6 +24,7 @@
                 <outlet property="saveButton" destination="Cqe-HY-kaF" id="Y83-ts-VCc"/>
                 <outlet property="sleepModeNoteButton" destination="v8H-6P-IeM" id="PeY-Ec-V1G"/>
                 <outlet property="sleepModeNoteView" destination="kr5-Xe-YBH" id="oY0-QL-a68"/>
+                <outlet property="sleepSwitch" destination="vf4-tM-H8b" id="uni-xL-Lua"/>
                 <outlet property="storagePermissionImage" destination="dOO-KY-TQX" id="a0a-3N-eds"/>
                 <outlet property="timerLabel" destination="G6X-Z8-tMX" id="XpV-e4-fsq"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>

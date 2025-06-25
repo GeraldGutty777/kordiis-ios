@@ -37,6 +37,8 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     @IBOutlet weak var recordingNoteView: UIView!
     @IBOutlet weak var recordingNoteButton: UIButton!
 
+    @IBOutlet weak var sleepSwitch: UISwitch!
+
     private let viewModel = CameraViewModel()
 
     private var circularWriter = CircularAssetWriter()
@@ -64,6 +66,19 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     private func checkFirstTime() {
         if AuthenticationManager.shared.isFirstTimeUsed() {
             self.sleepModeNoteView.isHidden = false
+//        } else {
+//            if sleepSwitch.isOn {
+//                handleSingleTap()
+//            }
+        }
+    }
+
+    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        if motion == .motionShake {
+            print("ME SACUDEN")
+            if sleepSwitch.isOn {
+                activeCamera()
+            }
         }
     }
     //MARK:- Setup Dual Video Session
