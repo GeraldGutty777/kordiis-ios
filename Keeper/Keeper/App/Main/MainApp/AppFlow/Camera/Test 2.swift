@@ -16,7 +16,7 @@ class CameraBufferManager: NSObject {
     private var currentVideoFile: URL?
     private var lastClipStartTime: Date?
     private var bufferQueue = DispatchQueue(label: "video.buffer.queue")
-    private var clipDuration: TimeInterval = 10.0 // 60 seconds buffer
+    private var clipDuration: TimeInterval // 60 seconds buffer
     private var tempClipURLs: [URL] = []
 
     let dualVideoSession = AVCaptureMultiCamSession()
@@ -29,8 +29,6 @@ class CameraBufferManager: NSObject {
     private var frontVideoDataOutput = AVCaptureVideoDataOutput()
     private var frontVideoWriterInput: AVAssetWriterInput?
     var frontViewLayer: AVCaptureVideoPreviewLayer?
-//    var frontViewLayer: AVCaptureVideoPreviewLayer?
-//    var frontAudioDataOutput = AVCaptureAudioDataOutput()
     // Escritores de video para cada cámara
     private var backAssetWriter: AVAssetWriter?
     private var frontAssetWriter: AVAssetWriter?
@@ -44,7 +42,10 @@ class CameraBufferManager: NSObject {
     private var backTempClipURLs: [URL] = []
     private var frontTempClipURLs: [URL] = []
 
-    override init() {
+    private var constantCameraActive: Bool = false
+
+    init(duration: TimeInterval) {
+        clipDuration = duration
         super.init()
     }
 
@@ -218,7 +219,7 @@ class CameraBufferManager: NSObject {
         frontOutputConnection.videoOrientation = .portrait
         frontOutputConnection.automaticallyAdjustsVideoMirroring = false
         frontOutputConnection.isVideoMirrored = true
-        
+
         guard let frontLayer = frontViewLayer else {
             return false
         }
@@ -416,6 +417,14 @@ extension CameraBufferManager: AVCaptureVideoDataOutputSampleBufferDelegate {
             }
 
             completion([backClips, frontClips].flatMap { $0 }, nil)
+        }
+    }
+
+    func saveAllVideo(completion: @escaping ([URL]?, Error?) -> Void) {
+        bufferQueue.async {
+            self.finishCurrentClip(for: .back)
+            self.finishCurrentClip(for: .front)
+            completion([self.backTempClipURLs, self.frontTempClipURLs].flatMap { $0 }, nil)
         }
     }
 }

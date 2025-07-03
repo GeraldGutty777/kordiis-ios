@@ -424,7 +424,7 @@ final class CameraViewModel {
             heartRateType
         ]
 
-        healthStore.requestAuthorization(toShare: nil, read: typesToRead) { [weak self] success, error in
+        healthStore.requestAuthorization(toShare: [heartRateType], read: typesToRead) { [weak self] success, error in
             guard let self else { return }
             DispatchQueue.main.async {
                 if success {
@@ -440,7 +440,7 @@ final class CameraViewModel {
             return
         }
 
-        healthStore.requestAuthorization(toShare: [], read: [heartRateType]) { [weak self] success, error in
+        healthStore.requestAuthorization(toShare: [heartRateType], read: [heartRateType]) { [weak self] success, error in
             DispatchQueue.main.async {
                 if success {
                     self?.permissionsUpdated = true

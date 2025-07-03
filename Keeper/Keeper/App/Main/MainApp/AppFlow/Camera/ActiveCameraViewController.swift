@@ -43,7 +43,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
     private var circularWriter = CircularAssetWriter()
 
-    var cameraManager = CameraBufferManager()
+    var cameraManager = CameraBufferManager(duration: 10)
 
     private var timer: Timer?
     private var counter: Int = 0
@@ -55,6 +55,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         timerLabel.layer.masksToBounds = true
         configurePermissions()
         setupCustomView()
+        addNotifer()
 
         viewModel.$permissionsUpdated.sink { value in
             self.configurePermissions()
@@ -66,10 +67,10 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     private func checkFirstTime() {
         if AuthenticationManager.shared.isFirstTimeUsed() {
             self.sleepModeNoteView.isHidden = false
-//        } else {
-//            if sleepSwitch.isOn {
-//                handleSingleTap()
-//            }
+        } else {
+            if viewModel.checkPermissions() {
+                activeCamera()
+            }
         }
     }
 
@@ -77,20 +78,30 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         if motion == .motionShake {
             print("ME SACUDEN")
             if sleepSwitch.isOn {
-                activeCamera()
+                // necesita el sleep recording activo para grabar lo que tenia grabando y para que se active la grabacion pasiva.
+                viewModel.isRecording = false
+                cameraManager.saveLast30Seconds { [weak self] urls, error in
+                    if let urls = urls {
+                        print("Saved last 60 seconds to: \(urls)")
+                        for url in urls {
+                            UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
+                        }
+                    } else if let error = error {
+                        print("Error saving video: \(error)")
+                    }
+                    self?.buttonCameraPress()
+                }
             }
         }
     }
     //MARK:- Setup Dual Video Session
     private func setupCustomView() {
-//        customBottomView.isHidden = true
         customTopView.videoPreviewLayer.session = nil
         customTopView.videoPreviewLayer.setSessionWithNoConnection(cameraManager.dualVideoSession)
         cameraManager.frontViewLayer = customTopView.videoPreviewLayer
         customBottomView.videoPreviewLayer.session = nil
         customBottomView.videoPreviewLayer.setSessionWithNoConnection(cameraManager.dualVideoSession)
         cameraManager.backViewLayer = customBottomView.videoPreviewLayer
-        addNotifer()
     }
 
     private func configurePermissions() {
@@ -245,21 +256,29 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         print("stopScreenRecording")
         viewModel.isRecording = false
         cameraManager.saveLast30Seconds { [weak self] urls, error in
-            if let urls = urls {
-                print("Saved last 60 seconds to: \(urls)")
-                for url in urls {
-                    UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
+            if self?.sleepSwitch.isOn == true {
+                if let urls = urls {
+                    print("Saved last 60 seconds to: \(urls)")
+                    for url in urls {
+                        UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
+                    }
+                    self?.cameraManager = CameraBufferManager(duration: 10)
+                    self?.setupCustomView()
+                } else if let error = error {
+                    print("Error saving video: \(error)")
                 }
-                self?.cameraManager = CameraBufferManager()
-                self?.setupCustomView()
-            } else if let error = error {
-                print("Error saving video: \(error)")
             }
         }
     }
 
     func previewControllerDidFinish(_ previewController: RPPreviewViewController) {
         dismiss(animated: true)
+    }
+
+    @IBAction func sleepRecordingOnSwitch(_ sender: Any) {
+        if !viewModel.checkPermissions() {
+            self.sleepSwitch.isOn = false
+        }
     }
 
     @IBAction func saveButtonAction(_ sender: Any) {
@@ -272,8 +291,8 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
     @IBAction func grantPermissionsButtonAction(_ sender: Any) {
         print("hi permissions")
-//        viewModel.searchAuthorize()
-        activeCameraLongPress()
+        viewModel.searchAuthorize()
+//        activeCameraLongPress()
     }
 
     @IBAction func sleepModeNoteButtonAction(_ sender: Any) {
@@ -299,16 +318,13 @@ extension ActiveCameraViewController: AVCaptureVideoDataOutputSampleBufferDelega
 extension ActiveCameraViewController {
     //MARK:- Add and Handle Observers
     func addNotifer() {
-        // A session can run only when the app is full screen. It will be interrupted in a multi-app layout.
-        // Add observers to handle these session interruptions and inform the user.
-
         NotificationCenter.default.addObserver(self, selector: #selector(sessionRuntimeError), name: .AVCaptureSessionRuntimeError,object: viewModel.dualVideoSession)
 
         NotificationCenter.default.addObserver(self, selector: #selector(sessionWasInterrupted), name: .AVCaptureSessionWasInterrupted, object: viewModel.dualVideoSession)
 
         NotificationCenter.default.addObserver(self, selector: #selector(sessionInterruptionEnded), name: .AVCaptureSessionInterruptionEnded, object: viewModel.dualVideoSession)
 
-        NotificationCenter.default.addObserver(self, selector: #selector(activeCamera), name: Notification.Name("BUTTON_CAMERA_PRESS"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(buttonCameraPress), name: Notification.Name("BUTTON_CAMERA_PRESS"), object: nil)
 
         NotificationCenter.default.addObserver(self, selector: #selector(activeCameraLongPress), name: Notification.Name("BUTTON_CAMERA_LONG_PRESS"), object: nil)
     }
@@ -319,20 +335,52 @@ extension ActiveCameraViewController {
         self.navigationController?.present(vc, animated: true)
     }
 
-    @objc private func activeCamera() {
+    @objc private func buttonCameraPress() {
+//        desactivateLimitTime()
+//        activeCamera()
         if viewModel.isRecording {
-            handleDoubleTap()
-            stopTimer()
-            timerLabel.isHidden = true
-            permissionView.isHidden = false
-            contentStackView.isHidden = true
+            cameraManager.saveAllVideo { [weak self] urls, error in
+                if let urls = urls {
+                    print("Saved last 60 seconds to: \(urls)")
+                    for url in urls {
+                        UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
+                    }
+                    self?.cameraManager = CameraBufferManager(duration: 300)
+//                    self?.setupCustomView()
+                    self?.startRecordingAction()
+                } else if let error = error {
+                    print("Error saving video: \(error)")
+                }
+            }
         } else {
-            handleSingleTap()
-            startTimer()
-            timerLabel.isHidden = false
-            permissionView.isHidden = true
-            contentStackView.isHidden = false
+            cameraManager = CameraBufferManager(duration: 300)
+            setupCustomView()
+            startRecordingAction()
         }
+    }
+
+    private func activeCamera() {
+        if viewModel.isRecording {
+            stopRecordingAction()
+        } else {
+            startRecordingAction()
+        }
+    }
+
+    private func stopRecordingAction() {
+        handleDoubleTap()
+        stopTimer()
+        timerLabel.isHidden = true
+        permissionView.isHidden = false
+        contentStackView.isHidden = true
+    }
+
+    private func startRecordingAction() {
+        handleSingleTap()
+        startTimer()
+        timerLabel.isHidden = false
+        permissionView.isHidden = true
+        contentStackView.isHidden = false
     }
 
     private func stopTimer() {
