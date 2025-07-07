@@ -43,7 +43,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
     private var circularWriter = CircularAssetWriter()
 
-    var cameraManager = CameraBufferManager(duration: 10)
+    var cameraManager = CameraBufferManager(duration: 30)
 
     private var timer: Timer?
     private var counter: Int = 0
@@ -62,6 +62,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         }
 
         checkFirstTime()
+        viewModel.startSimulation()
     }
 
     private func checkFirstTime() {
@@ -262,7 +263,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
                     for url in urls {
                         UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
                     }
-                    self?.cameraManager = CameraBufferManager(duration: 10)
+                    self?.cameraManager = CameraBufferManager(duration: 30)
                     self?.setupCustomView()
                 } else if let error = error {
                     print("Error saving video: \(error)")

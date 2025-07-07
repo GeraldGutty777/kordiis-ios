@@ -491,4 +491,50 @@ final class CameraViewModel {
     }
 
     @Published var permissionsUpdated: Bool?
+
+    func startSimulation() {
+        let healthStore = HKHealthStore()
+        let heartRateType = HKQuantityType.quantityType(forIdentifier: .heartRate)!
+
+        // Solicitar permiso
+        healthStore.requestAuthorization(toShare: [heartRateType], read: [heartRateType]) { (success, error) in
+            if success {
+                print("Permiso concedido para acceder a los datos de frecuencia cardiaca")
+
+                // Crear un simulador de frecuencia cardiaca
+                let heartRateQuantity = HKQuantity(unit: HKUnit(from: "count/min"), doubleValue: 72.0) // Ritmo cardíaco inicial
+                let heartRateSample = HKQuantitySample(type: heartRateType, quantity: heartRateQuantity, start: Date(), end: Date())
+
+                // Guardar datos
+                healthStore.save(heartRateSample) { (success, error) in
+                    if success {
+                        print("Datos de frecuencia cardiaca simulados guardados")
+                    } else {
+                        print("Error al guardar datos: \(error?.localizedDescription ?? "Desconocido")")
+                    }
+                }
+
+            } else {
+                print("Permiso denegado para acceder a los datos de frecuencia cardiaca")
+            }
+        }
+    }
+
+    // nota: la app de healkit esta en los iphones y se actualizan con el reloj de forma independiente. Los datos actualizados en esa app los consulto con esta request y de ahi saco el ritmo cardiaco
+    func requestForHealRate() {
+        guard let sampleType = HKObjectType.quantityType(forIdentifier: .heartRate) else { return }
+        let startDate = Calendar.current.date(byAdding: .month, value: -1, to: Date())
+        let predicate = HKQuery.predicateForSamples(withStart: startDate, end: Date(), options: .strictEndDate)
+        let sortDescription = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: false)
+        let query = HKSampleQuery(sampleType: sampleType, predicate: predicate, limit: Int(HKObjectQueryNoLimit), sortDescriptors: [sortDescription]) { sample, result, error in
+            guard error == nil else { return }
+            
+            let data = result![0] as! HKQuantitySample
+            let unit = HKUnit(from: "count/min")
+            let latestHR = data.quantity.doubleValue(for: unit)
+            print("Latest Hr\(latestHR) BMP")
+        }
+        
+        healthStore.execute(query)
+    }
 }

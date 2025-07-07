@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="VideoSavedViewController" customModule="Kordiis" customModuleProvider="target">
+            <connections>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VF5-66-c3D">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                    <color key="backgroundColor" red="0.070588235289999995" green="0.71764705880000002" blue="0.43529411759999997" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cZq-N2-4bp">
+                    <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                    <subviews>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="success_ic" translatesAutoresizingMaskIntoConstraints="NO" id="qJL-TC-bhA">
+                            <rect key="frame" x="156.66666666666666" y="20" width="80" height="80"/>
+                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="80" id="CuI-Qr-oQo"/>
+                                <constraint firstAttribute="width" constant="80" id="ylU-0L-Kfw"/>
+                            </constraints>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                    <integer key="value" value="40"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </imageView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Recording saved" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SWB-oV-Y3g">
+                            <rect key="frame" x="110.66666666666669" y="124" width="172" height="29"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A new LIVE was captured." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9XT-17-tuI">
+                            <rect key="frame" x="113" y="169" width="167" height="17"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="SWB-oV-Y3g" firstAttribute="centerX" secondItem="cZq-N2-4bp" secondAttribute="centerX" id="583-jK-QTG"/>
+                        <constraint firstItem="qJL-TC-bhA" firstAttribute="top" secondItem="cZq-N2-4bp" secondAttribute="top" constant="20" id="gRf-Nh-Ubo"/>
+                        <constraint firstItem="9XT-17-tuI" firstAttribute="centerX" secondItem="cZq-N2-4bp" secondAttribute="centerX" id="jPl-DH-MIz"/>
+                        <constraint firstItem="9XT-17-tuI" firstAttribute="top" secondItem="SWB-oV-Y3g" secondAttribute="bottom" constant="16" id="nNn-Hg-UZj"/>
+                        <constraint firstItem="SWB-oV-Y3g" firstAttribute="top" secondItem="qJL-TC-bhA" secondAttribute="bottom" constant="24" id="odj-gf-ciK"/>
+                        <constraint firstItem="qJL-TC-bhA" firstAttribute="centerX" secondItem="cZq-N2-4bp" secondAttribute="centerX" id="w2O-zF-Lvx"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="VF5-66-c3D" secondAttribute="trailing" id="0wo-cB-EZa"/>
+                <constraint firstItem="VF5-66-c3D" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="49H-ZQ-ct3"/>
+                <constraint firstItem="cZq-N2-4bp" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Bvo-OG-UY1"/>
+                <constraint firstAttribute="bottom" secondItem="VF5-66-c3D" secondAttribute="bottom" id="DmP-hp-Afp"/>
+                <constraint firstItem="VF5-66-c3D" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="G2b-59-wy8"/>
+                <constraint firstItem="cZq-N2-4bp" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="p4m-qc-pR3"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="cZq-N2-4bp" secondAttribute="trailing" id="rnP-BL-QOi"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="cZq-N2-4bp" secondAttribute="bottom" id="te4-na-eI2"/>
+            </constraints>
+            <point key="canvasLocation" x="122.90076335877862" y="19.718309859154932"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="success_ic" width="24" height="24"/>
+    </resources>
+</document>
