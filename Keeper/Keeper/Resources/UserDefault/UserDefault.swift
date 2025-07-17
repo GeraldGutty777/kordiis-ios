@@ -33,22 +33,3 @@ extension UserDefaultsMappeable {
         return UserDefaults.standard
     }
 }
-
-final class UserDefaultsMapper : UserDefaultsMappeable {
-
-    func getData(for key: UserDefaultsKey) -> Any? {
-        if let savedString = userDefaults.object(forKey: key.getKey()) {
-            return savedString
-        } else {
-            return nil
-        }
-    }
-
-    func setData(for key: UserDefaultsKey, data: Any) {
-        userDefaults.set(data, forKey: key.getKey())
-    }
-
-    func removeData(for key: UserDefaultsKey) {
-        userDefaults.removeObject(forKey: key.getKey())
-    }
-}

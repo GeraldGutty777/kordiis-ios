@@ -10,7 +10,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ProfileViewController" customModule="Keeper" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ProfileViewController" customModule="Kordiis" customModuleProvider="target">
             <connections>
                 <outlet property="containerImageView" destination="FWx-73-UM0" id="4Ne-zj-2kr"/>
                 <outlet property="containerRecView" destination="393-cd-FKf" id="mbk-i6-gCC"/>
@@ -45,6 +45,9 @@
                 <outletCollection property="titleStackLabels" destination="t7O-bY-qbc" collectionClass="NSMutableArray" id="Bd0-N9-3Lu"/>
                 <outletCollection property="titleStackLabels" destination="Ta0-jx-EJv" collectionClass="NSMutableArray" id="P90-xA-2Jr"/>
                 <outletCollection property="titleStackLabels" destination="Znz-Z4-B2s" collectionClass="NSMutableArray" id="JrR-nQ-NcT"/>
+                <outletCollection property="containerStackViews" destination="9ah-kU-hg1" collectionClass="NSMutableArray" id="tw0-uz-FmD"/>
+                <outletCollection property="containerImagesViews" destination="Cxl-Nu-Gz4" collectionClass="NSMutableArray" id="Di3-6r-9RP"/>
+                <outletCollection property="titleStackLabels" destination="qU4-jX-nV1" collectionClass="NSMutableArray" id="jbq-JD-Qbs"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -62,7 +65,7 @@
                             <rect key="frame" x="0.0" y="59" width="393" height="759"/>
                             <subviews>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DKz-sj-dLM">
-                                    <rect key="frame" x="0.0" y="0.0" width="393" height="670.33333333333337"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="742.33333333333337"/>
                                     <subviews>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oJp-3b-fiF">
                                             <rect key="frame" x="16" y="16" width="361" height="68"/>
@@ -111,7 +114,7 @@
                                                                                 <constraint firstAttribute="trailing" secondItem="cOn-30-bfN" secondAttribute="trailing" constant="4" id="v8a-uU-5NA"/>
                                                                             </constraints>
                                                                         </view>
-                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SLEEP_RECORDING" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Fu8-yC-Lz1" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SLEEP_RECORDING" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Fu8-yC-Lz1" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                                             <rect key="frame" x="32" y="6" width="161.33333333333334" height="20"/>
                                                                             <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="17"/>
                                                                             <color key="textColor" name="white80"/>
@@ -145,7 +148,7 @@
                                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Uw0-Cv-jYI">
                                                                     <rect key="frame" x="98.333333333333357" y="0.0" width="186.66666666666663" height="32"/>
                                                                     <subviews>
-                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AVAILABLE_STORAGE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ARL-w0-MmA" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AVAILABLE_STORAGE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ARL-w0-MmA" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                                             <rect key="frame" x="8" y="6" width="170.66666666666666" height="20"/>
                                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                             <color key="textColor" name="white80"/>
@@ -189,7 +192,7 @@
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="VAr-Sw-14P">
-                                            <rect key="frame" x="16" y="144.33333333333337" width="361" height="496"/>
+                                            <rect key="frame" x="16" y="144.33333333333337" width="361" height="568"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zZs-P4-vpl">
                                                     <rect key="frame" x="0.0" y="0.0" width="361" height="64"/>
@@ -211,7 +214,7 @@
                                                                 <constraint firstAttribute="height" constant="48" id="uRw-rH-hce"/>
                                                             </constraints>
                                                         </view>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="NOTIFICATIONS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2MK-mE-guR" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="NOTIFICATIONS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2MK-mE-guR" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                             <rect key="frame" x="64.000000000000014" y="22" width="194.33333333333337" height="20.333333333333329"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                             <color key="textColor" name="white80"/>
@@ -290,7 +293,7 @@
                                                                 <constraint firstItem="XeD-4p-xbw" firstAttribute="top" secondItem="z7L-gS-037" secondAttribute="top" constant="12" id="qhw-2S-uJb"/>
                                                             </constraints>
                                                         </view>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RECORDINGS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LhI-RC-FF4" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RECORDINGS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LhI-RC-FF4" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                             <rect key="frame" x="63.999999999999986" y="22" width="177.66666666666663" height="20.333333333333329"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                             <color key="textColor" name="white80"/>
@@ -347,7 +350,7 @@
                                                                 <constraint firstAttribute="bottom" secondItem="vx2-9n-lmF" secondAttribute="bottom" constant="12" id="jw7-EB-Rde"/>
                                                             </constraints>
                                                         </view>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="COMMUNITY_VIDEOS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="plp-M7-E1M" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="COMMUNITY_VIDEOS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="plp-M7-E1M" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                             <rect key="frame" x="63.999999999999986" y="22" width="240.66666666666663" height="20.333333333333329"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                             <color key="textColor" name="white80"/>
@@ -404,7 +407,7 @@
                                                                 <constraint firstItem="MdY-dp-dfz" firstAttribute="top" secondItem="opI-mP-nof" secondAttribute="top" constant="12" id="bo7-tm-dTz"/>
                                                             </constraints>
                                                         </view>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PERSONAL_DETAILS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3e8-O2-KeO" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PERSONAL_DETAILS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3e8-O2-KeO" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                             <rect key="frame" x="64.000000000000014" y="22" width="232.33333333333337" height="20.333333333333329"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                             <color key="textColor" name="white80"/>
@@ -461,7 +464,7 @@
                                                                 <constraint firstItem="As4-tl-RlG" firstAttribute="top" secondItem="nEJ-aT-1aA" secondAttribute="top" constant="12" id="rDT-Ci-qpV"/>
                                                             </constraints>
                                                         </view>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="EMERGENCY_CONTACTS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t7O-bY-qbc" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="EMERGENCY_CONTACTS_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t7O-bY-qbc" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                             <rect key="frame" x="64" y="22.000000000000057" width="267.33333333333331" height="20.333333333333329"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                             <color key="textColor" name="white80"/>
@@ -518,7 +521,7 @@
                                                                 <constraint firstAttribute="width" constant="48" id="p3K-ZY-Yr0"/>
                                                             </constraints>
                                                         </view>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SUPPORT_CENTER_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ta0-jx-EJv" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SUPPORT_CENTER_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ta0-jx-EJv" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                             <rect key="frame" x="64.000000000000014" y="22" width="220.33333333333337" height="20.333333333333329"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                             <color key="textColor" name="white80"/>
@@ -575,7 +578,7 @@
                                                                 <constraint firstAttribute="width" constant="48" id="qe8-CQ-Ozm"/>
                                                             </constraints>
                                                         </view>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="TERMS_AND_PRIVACY_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Znz-Z4-B2s" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="TERMS_AND_PRIVACY_OPTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Znz-Z4-B2s" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                                             <rect key="frame" x="64" y="22" width="261" height="20.333333333333329"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                             <color key="textColor" name="white80"/>
@@ -611,6 +614,64 @@
                                                         <constraint firstItem="Znz-Z4-B2s" firstAttribute="leading" secondItem="KTd-Ea-0OL" secondAttribute="trailing" constant="8" id="vOZ-xL-lpY"/>
                                                         <constraint firstAttribute="trailing" secondItem="HpP-xh-6yB" secondAttribute="trailing" id="xW9-Yi-MgO"/>
                                                         <constraint firstAttribute="bottom" secondItem="HpP-xh-6yB" secondAttribute="bottom" id="yC7-2X-M9e"/>
+                                                    </constraints>
+                                                </view>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9ah-kU-hg1">
+                                                    <rect key="frame" x="0.0" y="504" width="361" height="64"/>
+                                                    <subviews>
+                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cxl-Nu-Gz4">
+                                                            <rect key="frame" x="8" y="8" width="48" height="48"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="signout_ic" translatesAutoresizingMaskIntoConstraints="NO" id="059-Nb-ctb">
+                                                                    <rect key="frame" x="12" y="12" width="24" height="24"/>
+                                                                </imageView>
+                                                            </subviews>
+                                                            <color key="backgroundColor" name="bgBlack10"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="48" id="5oB-Zt-gKl"/>
+                                                                <constraint firstAttribute="bottom" secondItem="059-Nb-ctb" secondAttribute="bottom" constant="12" id="C0u-jM-stA"/>
+                                                                <constraint firstItem="059-Nb-ctb" firstAttribute="leading" secondItem="Cxl-Nu-Gz4" secondAttribute="leading" constant="12" id="oBn-Sm-paV"/>
+                                                                <constraint firstItem="059-Nb-ctb" firstAttribute="top" secondItem="Cxl-Nu-Gz4" secondAttribute="top" constant="12" id="pBv-3r-r3l"/>
+                                                                <constraint firstAttribute="trailing" secondItem="059-Nb-ctb" secondAttribute="trailing" constant="12" id="rtM-Jp-bGD"/>
+                                                                <constraint firstAttribute="height" constant="48" id="zQ0-lS-C9H"/>
+                                                            </constraints>
+                                                        </view>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="LOG_OUT" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qU4-jX-nV1" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
+                                                            <rect key="frame" x="64" y="22" width="261" height="20.333333333333329"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                            <color key="textColor" name="white80"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="e8D-jo-j6e">
+                                                            <rect key="frame" x="333" y="28" width="12" height="8.3333333333333286"/>
+                                                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="12" id="K6r-p3-2DB"/>
+                                                                <constraint firstAttribute="width" constant="12" id="oTb-Wk-9Wa"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="e7m-4U-FIg">
+                                                            <rect key="frame" x="0.0" y="0.0" width="361" height="64"/>
+                                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                            <connections>
+                                                                <action selector="signoutTapped" destination="-1" eventType="touchUpInside" id="5oh-c1-ucb"/>
+                                                            </connections>
+                                                        </button>
+                                                    </subviews>
+                                                    <color key="backgroundColor" name="bgBlack10"/>
+                                                    <constraints>
+                                                        <constraint firstItem="qU4-jX-nV1" firstAttribute="leading" secondItem="Cxl-Nu-Gz4" secondAttribute="trailing" constant="8" id="JY8-vk-K5C"/>
+                                                        <constraint firstItem="Cxl-Nu-Gz4" firstAttribute="top" secondItem="9ah-kU-hg1" secondAttribute="top" constant="8" id="WYF-CJ-Tn2"/>
+                                                        <constraint firstItem="e8D-jo-j6e" firstAttribute="leading" secondItem="qU4-jX-nV1" secondAttribute="trailing" constant="8" id="Y1Q-4r-cQ4"/>
+                                                        <constraint firstItem="e7m-4U-FIg" firstAttribute="top" secondItem="9ah-kU-hg1" secondAttribute="top" id="YZh-1O-fir"/>
+                                                        <constraint firstAttribute="bottom" secondItem="Cxl-Nu-Gz4" secondAttribute="bottom" constant="8" id="aLF-5h-qoU"/>
+                                                        <constraint firstItem="Cxl-Nu-Gz4" firstAttribute="leading" secondItem="9ah-kU-hg1" secondAttribute="leading" constant="8" id="era-QY-UNB"/>
+                                                        <constraint firstItem="qU4-jX-nV1" firstAttribute="centerY" secondItem="Cxl-Nu-Gz4" secondAttribute="centerY" id="fzw-qd-UDd"/>
+                                                        <constraint firstAttribute="trailing" secondItem="e7m-4U-FIg" secondAttribute="trailing" id="gbS-5o-HKU"/>
+                                                        <constraint firstAttribute="bottom" secondItem="e7m-4U-FIg" secondAttribute="bottom" id="hro-kb-GU5"/>
+                                                        <constraint firstAttribute="trailing" secondItem="e8D-jo-j6e" secondAttribute="trailing" constant="16" id="nKl-Np-SkE"/>
+                                                        <constraint firstItem="e7m-4U-FIg" firstAttribute="leading" secondItem="9ah-kU-hg1" secondAttribute="leading" id="nm5-G8-CRQ"/>
+                                                        <constraint firstItem="e8D-jo-j6e" firstAttribute="centerY" secondItem="qU4-jX-nV1" secondAttribute="centerY" id="tdu-Eh-ZAf"/>
                                                     </constraints>
                                                 </view>
                                             </subviews>
@@ -671,6 +732,7 @@
         <image name="notification_ic" width="24" height="24"/>
         <image name="profile_ic" width="24" height="24"/>
         <image name="recordings_ic" width="24" height="24"/>
+        <image name="signout_ic" width="24" height="24"/>
         <image name="support_ic" width="24" height="24"/>
         <image name="terms_privacy_ic" width="24" height="24"/>
         <image name="user_picture_ic" width="64" height="64"/>

@@ -59,10 +59,13 @@ class CustomTabBar: UIView {
         return view
     }()
 
-    private let centerButton: UIButton = {
+    let centerButton: UIButton = {
         let button = UIButton(type: .custom)
-        button.backgroundColor = .red90
+//        button.backgroundColor = .red90
         button.layer.cornerRadius = 30
+//        button.contentEdgeInsets = .init(top: 10, left: 10, bottom: 10, right: 10)
+//        button.imageView?.contentMode = .scaleAspectFill
+        button.setImage(.playIc, for: .normal)
         return button
     }()
 
@@ -304,6 +307,7 @@ class CustomTabBar: UIView {
 class CustomTabBarController: UITabBarController, CustomTabBarDelegate {
 
     let customTabBar = CustomTabBar()
+    private var centerButtonTapped = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -329,10 +333,16 @@ class CustomTabBarController: UITabBarController, CustomTabBarDelegate {
     }
 
     func didTapCenterButton() {
-        NotificationCenter.default.post(name: Notification.Name("BUTTON_CAMERA_PRESS"), object: nil)
+        if centerButtonTapped {
+            NotificationCenter.default.post(name: .buttonCameraFinish, object: nil)
+            self.customTabBar.centerButton.setImage(.playIc, for: .normal)
+        } else {
+            NotificationCenter.default.post(name: .buttonCameraPress, object: nil)
+            self.customTabBar.centerButton.setImage(.stopIc, for: .normal)
+        }
     }
 
     func didLongapCenterButton() {
-        NotificationCenter.default.post(name: Notification.Name("BUTTON_CAMERA_LONG_PRESS"), object: nil)
+        NotificationCenter.default.post(name: .buttonCameraLongPress, object: nil)
     }
 }

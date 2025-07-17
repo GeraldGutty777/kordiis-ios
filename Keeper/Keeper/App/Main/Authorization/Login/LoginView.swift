@@ -8,7 +8,7 @@
 import UIKit
 
 protocol LoginViewDelegate: AnyObject {
-    func loginTapped()
+    func loginTapped(email: String, password: String)
     func loginGoogleTapped()
     func forgotPasswordTapped()
     func signUpTapped()
@@ -19,7 +19,7 @@ protocol LoginViewProtocol: AnyObject {
 }
 
 final class LoginView: UIView, LoginViewProtocol {
-    
+
     weak var delegate: LoginViewDelegate?
     private var presenter: LoginPresenterProtocol?
 
@@ -27,49 +27,49 @@ final class LoginView: UIView, LoginViewProtocol {
         let scrollView = UIScrollView(frame: .zero)
         return scrollView
     }()
-    
+
     lazy private var dataStackView: UIStackView = {
         let stackView = UIStackView(frame: .zero)
         stackView.axis = .vertical
         stackView.spacing = 32
         return stackView
     }()
-    
+
     lazy private var containerView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerNameView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerDataEmailView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerEmailView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerDataPasswordView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerPasswordView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var rememberPasswordView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-        
+
     lazy private var loginTitleLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "LOG_IN".localized
@@ -77,7 +77,7 @@ final class LoginView: UIView, LoginViewProtocol {
         label.textColor = .white90
         return label
     }()
-    
+
     lazy private var welcomeBackLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "WELCOME_BACK_TITLE".localized
@@ -85,7 +85,7 @@ final class LoginView: UIView, LoginViewProtocol {
         label.textColor = .grey90
         return label
     }()
-    
+
     lazy private var emailTitleLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "TITLE_EMAIL_LOGIN".localized
@@ -93,7 +93,7 @@ final class LoginView: UIView, LoginViewProtocol {
         label.textColor = .white80
         return label
     }()
-    
+
     lazy private var passwordTitleLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "TITLE_PASSWORD_LOGIN".localized
@@ -101,7 +101,7 @@ final class LoginView: UIView, LoginViewProtocol {
         label.textColor = .white80
         return label
     }()
-    
+
     lazy private var emailTextField: UITextField = {
         let textField = UITextField(frame: .zero)
         textField.attributedPlaceholder = NSAttributedString(
@@ -111,9 +111,11 @@ final class LoginView: UIView, LoginViewProtocol {
         textField.font = UIFont.init(fontName: .UrbanistMedium, size: 16)
         textField.textColor = .blue60
         textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        textField.textContentType = .emailAddress
+        textField.keyboardType = .emailAddress
         return textField
     }()
-    
+
     lazy private var passwordTextField: UITextField = {
         let textField = UITextField(frame: .zero)
         textField.attributedPlaceholder = NSAttributedString(
@@ -123,9 +125,10 @@ final class LoginView: UIView, LoginViewProtocol {
         textField.font = UIFont.init(fontName: .UrbanistMedium, size: 16)
         textField.textColor = .blue60
         textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        textField.isSecureTextEntry = true
         return textField
     }()
-    
+
     lazy private var rememberAccountLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "REMEBEMBER_LOGIN".localized
@@ -133,7 +136,7 @@ final class LoginView: UIView, LoginViewProtocol {
         label.textColor = .white80
         return label
     }()
-    
+
     lazy private var accountLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "NOT_AN_ACCOUNT".localized
@@ -141,7 +144,7 @@ final class LoginView: UIView, LoginViewProtocol {
         label.textColor = .darkGrey90
         return label
     }()
-    
+
     lazy private var loginButton: UIButton = {
         let button = UIButton(frame: .zero)
         button.setTitle("LOG_IN".localized, for: .normal)
@@ -149,7 +152,7 @@ final class LoginView: UIView, LoginViewProtocol {
         button.titleLabel?.font = UIFont(fontName: .UrbanistSemiBold, size: 16)
         return button
     }()
-    
+
     lazy private var googleButton: UIButton = {
         let button = UIButton(frame: .zero)
         button.setImage(UIImage(named: "google_ic"), for: .normal)
@@ -158,7 +161,7 @@ final class LoginView: UIView, LoginViewProtocol {
         button.titleLabel?.font = UIFont(fontName: .UrbanistSemiBold, size: 16)
         return button
     }()
-    
+
     lazy private var accountButton: UIButton = {
         let button = UIButton(frame: .zero)
         button.setTitle("SIGN_UP".localized, for: .normal)
@@ -166,7 +169,7 @@ final class LoginView: UIView, LoginViewProtocol {
         button.titleLabel?.font = UIFont(fontName: .UrbanistMedium, size: 14)
         return button
     }()
-    
+
     lazy private var markButton: UIButton = {
         let button = UIButton(frame: .zero)
         button.setImage(UIImage(systemName: "square"), for: .normal)
@@ -175,7 +178,7 @@ final class LoginView: UIView, LoginViewProtocol {
         button.addTarget(self, action: #selector(toggleCheckbox), for: .touchUpInside)
         return button
     }()
-    
+
     lazy private var forgotPasswordButton: UIButton = {
         let button = UIButton(frame: .zero)
         button.setTitle("FORGOT_PASSWORD".localized, for: .normal)
@@ -183,41 +186,41 @@ final class LoginView: UIView, LoginViewProtocol {
         button.titleLabel?.font = UIFont(fontName: .UrbanistRegular, size: 14)
         return button
     }()
-    
+
     lazy private var appImageView: UIImageView = {
         let imageView = UIImageView(frame: .zero)
         imageView.image = UIImage(named: "splashApp_ic")
         return imageView
     }()
-    
+
     lazy private var backgroundImageView: UIImageView = {
         let imageView = UIImageView(frame: .zero)
         imageView.image = UIImage(named: "background_ic")
         imageView.contentMode = .scaleAspectFill
         return imageView
     }()
-    
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
     }
-    
+
     required init?(coder: NSCoder) {
         super.init(coder: coder)
         setupView()
     }
-    
+
     func setupPresenter(_ presenter: LoginPresenterProtocol) {
         self.presenter = presenter
         presenter.attachView(self)
     }
-    
+
     private func setupView() {
         setupConstraints()
         setupStyles()
         setupActions()
     }
-    
+
     private func setupConstraints() {
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         containerView.translatesAutoresizingMaskIntoConstraints = false
@@ -395,7 +398,7 @@ final class LoginView: UIView, LoginViewProtocol {
         containerPasswordView.layer.cornerRadius = 8
         loginButton.layer.cornerRadius = 24
         googleButton.layer.cornerRadius = 24
-        
+
         containerNameView.layer.borderColor = UIColor.blue50.cgColor
         containerEmailView.layer.borderColor = UIColor.blue50.cgColor
         containerPasswordView.layer.borderColor = UIColor.blue50.cgColor
@@ -405,19 +408,19 @@ final class LoginView: UIView, LoginViewProtocol {
         containerPasswordView.layer.borderWidth = 1
         googleButton.layer.borderWidth = 1
     }
-    
+
     private func setupActions() {
         loginButton.addTarget(self, action: #selector(loginButtonPressed), for: .touchUpInside)
         googleButton.addTarget(self, action: #selector(loginGoogleButtonPressed), for: .touchUpInside)
         forgotPasswordButton.addTarget(self, action: #selector(forgotPasswordButtonPressed), for: .touchUpInside)
         accountButton.addTarget(self, action: #selector(signUpButtonPressed), for: .touchUpInside)
     }
-    
+
     func updateLoginButton(isEnabled: Bool) {
         loginButton.isEnabled = isEnabled
         loginButton.alpha = isEnabled ? 1.0 : 0.5
     }
-    
+
     @objc private func textFieldDidChange(_ textField: UITextField) {
         if textField == emailTextField {
             presenter?.updateEmail(textField.text ?? "")
@@ -425,25 +428,25 @@ final class LoginView: UIView, LoginViewProtocol {
             presenter?.updatePassword(textField.text ?? "")
         }
     }
-    
+
     @objc private func loginButtonPressed() {
-        delegate?.loginTapped()
+        guard let email = emailTextField.text, let password = passwordTextField.text else { return }
+        delegate?.loginTapped(email: email.lowercased(), password: password.lowercased())
     }
-    
+
     @objc private func loginGoogleButtonPressed() {
         delegate?.loginGoogleTapped()
     }
-    
+
     @objc private func forgotPasswordButtonPressed() {
         delegate?.forgotPasswordTapped()
     }
-    
+
     @objc private func signUpButtonPressed() {
         delegate?.signUpTapped()
     }
-    
+
     @objc private func toggleCheckbox() {
         markButton.isSelected.toggle()
     }
-    
 }

@@ -520,21 +520,56 @@ final class CameraViewModel {
         }
     }
 
+    @Published var hearthRate: Double = 0
+    private let unit = HKUnit(from: "count/min")
+    var eventActive: Bool = false
+
     // nota: la app de healkit esta en los iphones y se actualizan con el reloj de forma independiente. Los datos actualizados en esa app los consulto con esta request y de ahi saco el ritmo cardiaco
     func requestForHealRate() {
         guard let sampleType = HKObjectType.quantityType(forIdentifier: .heartRate) else { return }
         let startDate = Calendar.current.date(byAdding: .month, value: -1, to: Date())
         let predicate = HKQuery.predicateForSamples(withStart: startDate, end: Date(), options: .strictEndDate)
         let sortDescription = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: false)
-        let query = HKSampleQuery(sampleType: sampleType, predicate: predicate, limit: Int(HKObjectQueryNoLimit), sortDescriptors: [sortDescription]) { sample, result, error in
+        let query = HKSampleQuery(sampleType: sampleType, predicate: predicate, limit: Int(HKObjectQueryNoLimit), sortDescriptors: [sortDescription]) { [weak self] sample, results, error in
             guard error == nil else { return }
-            
-            let data = result![0] as! HKQuantitySample
-            let unit = HKUnit(from: "count/min")
-            let latestHR = data.quantity.doubleValue(for: unit)
-            print("Latest Hr\(latestHR) BMP")
+
+            if let result = results?[0], let data = result as? HKQuantitySample, let unit = self?.unit {
+                let latestHR = data.quantity.doubleValue(for: unit)
+                print("Latest Hr: \(latestHR) BMP")
+                if latestHR > 140 {
+                    self?.eventActive = true
+//                    self?.setValueInHealthKit()
+                    self?.hearthRate = latestHR
+                }
+            }
         }
-        
+
         healthStore.execute(query)
+    }
+
+    func setValueInHealthKit() {
+        let heartRateQuantity = HKQuantity(unit: unit, doubleValue: 72.0)
+        let heartRateSample = HKQuantitySample(type: heartRateType, quantity: heartRateQuantity, start: Date(), end: Date())
+
+        healthStore.save(heartRateSample) { (success, error) in
+            if success {
+                print("Datos de frecuencia cardiaca simulados guardados")
+            } else {
+                print("Error al guardar datos: \(error?.localizedDescription ?? "Desconocido")")
+            }
+        }
+    }
+
+    func setTestValueInHealthKit() {
+        let heartRateQuantity = HKQuantity(unit: unit, doubleValue: 160.0)
+        let heartRateSample = HKQuantitySample(type: heartRateType, quantity: heartRateQuantity, start: Date(), end: Date())
+
+        healthStore.save(heartRateSample) { (success, error) in
+            if success {
+                print("Datos de frecuencia cardiaca simulados guardados")
+            } else {
+                print("Error al guardar datos: \(error?.localizedDescription ?? "Desconocido")")
+            }
+        }
     }
 }

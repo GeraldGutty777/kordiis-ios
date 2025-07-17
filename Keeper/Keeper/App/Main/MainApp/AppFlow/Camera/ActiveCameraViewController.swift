@@ -59,10 +59,24 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
         viewModel.$permissionsUpdated.sink { value in
             self.configurePermissions()
-        }
+        }.store(in: &cancellables)
+
+        viewModel.$hearthRate.sink { value in
+            if value > 140 {
+                self.eventDetected()
+            }
+        }.store(in: &cancellables)
 
         checkFirstTime()
         viewModel.startSimulation()
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 7, execute: {
+            self.viewModel.setTestValueInHealthKit()
+//            let vc = CameraEventViewController()
+//            vc.modalPresentationStyle = .fullScreen
+//            self.present(vc, animated: true)
+//            self.cancelAll()
+        })
     }
 
     private func checkFirstTime() {
@@ -78,21 +92,38 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
         if motion == .motionShake {
             print("ME SACUDEN")
-            if sleepSwitch.isOn {
-                // necesita el sleep recording activo para grabar lo que tenia grabando y para que se active la grabacion pasiva.
-                viewModel.isRecording = false
-                cameraManager.saveLast30Seconds { [weak self] urls, error in
-                    if let urls = urls {
-                        print("Saved last 60 seconds to: \(urls)")
-                        for url in urls {
-                            UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
-                        }
-                    } else if let error = error {
-                        print("Error saving video: \(error)")
+            viewModel.eventActive = true
+            eventDetected()
+        }
+    }
+
+    private func eventDetected() {
+        if !viewModel.eventActive { return }
+        if sleepSwitch.isOn {
+            // necesita el sleep recording activo para grabar lo que tenia grabando y para que se active la grabacion pasiva.
+            viewModel.isRecording = false
+            sleepSwitch.isOn = false
+            cameraManager.saveLast30Seconds { [weak self] urls, error in
+                if let urls = urls {
+                    print("Saved last 60 seconds to: \(urls)")
+                    for url in urls {
+                        UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
                     }
-                    self?.buttonCameraPress()
+                    NotificationCenter.default.post(name: .showActiveEvent, object: nil)
+                } else if let error = error {
+                    print("Error saving video: \(error)")
                 }
+                self?.buttonCameraPress()
             }
+        }
+    }
+
+    @objc private func showEventCheck() {
+        DispatchQueue.main.async {
+            let vc = StartingEventCheckViewController()
+            vc.delegate = self
+            vc.modalPresentationStyle = .overFullScreen
+            self.present(vc, animated: true)
         }
     }
     //MARK:- Setup Dual Video Session
@@ -120,127 +151,6 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
         if viewModel.libraryPermission {
             storagePermissionImage.image = .successIc
-        }
-    }
-
-    func setUp() {
-        #if targetEnvironment(simulator)
-        return
-        #endif
-        // Set up the back and front video preview views.
-        customBottomView.videoPreviewLayer.setSessionWithNoConnection(viewModel.dualVideoSession)
-        customTopView.videoPreviewLayer.setSessionWithNoConnection(viewModel.dualVideoSession)
-
-        // Store the back and front video preview layers so we can connect them to their inputs
-        viewModel.backViewLayer = customBottomView.videoPreviewLayer
-        viewModel.frontViewLayer = customTopView.videoPreviewLayer
-
-        // Keep the screen awake
-        UIApplication.shared.isIdleTimerDisabled = true
-
-        dualVideoPermisson()
-
-        let outputFileName = NSUUID().uuidString + ".mp4"
-        viewModel.assetWriter = AssetWriter(fileName: outputFileName)
-    }
-
-    //MARK:- User Permission for Dual Video Session
-    //ask user permissin for recording video from device
-    func dualVideoPermisson() {
-        switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized:
-            // The user has previously granted access to the camera.
-            configureDualVideo()
-            break
-
-        case .notDetermined:
-            AVCaptureDevice.requestAccess(for: .video, completionHandler: { granted in
-                if granted {
-                    self.configureDualVideo()
-                }
-            })
-
-            break
-
-        default:
-            // The user has previously denied access.
-            DispatchQueue.main.async {
-                let changePrivacySetting = "Device doesn't have permission to use the camera, please change privacy settings"
-                let message = NSLocalizedString(changePrivacySetting, comment: "Alert message when the user has denied access to the camera")
-                let alertController = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
-
-                alertController.addAction(UIAlertAction(title: "OK", style: .cancel, handler: nil))
-
-                alertController.addAction(UIAlertAction(title: "Settings", style: .`default`,handler: { _ in
-                    if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
-                        UIApplication.shared.open(settingsURL,  options: [:], completionHandler: nil)
-                    }
-                }))
-
-                self.present(alertController, animated: true, completion: nil)
-            }
-        }
-    }
-
-    func configureDualVideo() {
-        addNotifer()
-        viewModel.dualVideoSessionQueue.async {
-            self.setUpSession()
-        }
-    }
-
-    func configureIndividualVideo() {
-        customTopView.videoPreviewLayer.setSessionWithNoConnection(viewModel.singleVideoSession)
-        viewModel.frontViewLayer = customTopView.videoPreviewLayer
-
-        guard viewModel.setUpSingleCamera(on: self) else {
-            DispatchQueue.main.async {
-                let alertController = UIAlertController(title: "Error", message: "issue while setuping a camera", preferredStyle: .alert)
-                alertController.addAction(UIAlertAction(title: "OK",style: .cancel, handler: nil))
-                self.present(alertController, animated: true, completion: nil)
-            }
-            return
-        }
-    }
-
-    func setUpSession() {
-        if !AVCaptureMultiCamSession.isMultiCamSupported {
-            DispatchQueue.main.async {
-                let alertController = UIAlertController(title: "Error", message: "Device is not supporting multicam feature", preferredStyle: .alert)
-                alertController.addAction(UIAlertAction(title: "OK",style: .cancel, handler: { [weak self] _ in
-                    self?.customBottomView.isHidden = true
-                    self?.configureIndividualVideo()
-                }))
-                self.present(alertController, animated: true, completion: nil)
-            }
-            return
-        }
-
-        guard viewModel.setUpBackCamera(on: self) else {
-            DispatchQueue.main.async {
-                let alertController = UIAlertController(title: "Error", message: "issue while setuping back camera", preferredStyle: .alert)
-                alertController.addAction(UIAlertAction(title: "OK",style: .cancel, handler: nil))
-                self.present(alertController, animated: true, completion: nil)
-            }
-            return
-        }
-
-        guard viewModel.setUpFrontCamera(on: self) else {
-            DispatchQueue.main.async {
-                let alertController = UIAlertController(title: "Error", message: "issue while setuping front camera", preferredStyle: .alert)
-                alertController.addAction(UIAlertAction(title: "OK",style: .cancel, handler: nil))
-                self.present(alertController, animated: true, completion: nil)
-            }
-            return
-        }
-
-        guard viewModel.setUpAudio(on: self) else {
-            DispatchQueue.main.async {
-                let alertController = UIAlertController(title: "Error", message: "issue while setuping audio session", preferredStyle: .alert)
-                alertController.addAction(UIAlertAction(title: "OK",style: .cancel, handler: nil))
-                self.present(alertController, animated: true, completion: nil)
-            }
-            return
         }
     }
 
@@ -291,9 +201,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     }
 
     @IBAction func grantPermissionsButtonAction(_ sender: Any) {
-        print("hi permissions")
         viewModel.searchAuthorize()
-//        activeCameraLongPress()
     }
 
     @IBAction func sleepModeNoteButtonAction(_ sender: Any) {
@@ -325,9 +233,22 @@ extension ActiveCameraViewController {
 
         NotificationCenter.default.addObserver(self, selector: #selector(sessionInterruptionEnded), name: .AVCaptureSessionInterruptionEnded, object: viewModel.dualVideoSession)
 
-        NotificationCenter.default.addObserver(self, selector: #selector(buttonCameraPress), name: Notification.Name("BUTTON_CAMERA_PRESS"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(buttonCameraPress), name: .buttonCameraPress, object: nil)
 
-        NotificationCenter.default.addObserver(self, selector: #selector(activeCameraLongPress), name: Notification.Name("BUTTON_CAMERA_LONG_PRESS"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(buttonCameraFinish), name: .buttonCameraFinish, object: nil)
+
+        NotificationCenter.default.addObserver(self, selector: #selector(activeCameraLongPress), name: .buttonCameraLongPress, object: nil)
+
+        NotificationCenter.default.addObserver(self, selector: #selector(showEventCheck), name: .showActiveEvent, object: nil)
+
+        NotificationCenter.default.addObserver(self, selector: #selector(cancelAll), name: .cancelAll, object: nil)
+    }
+
+    @objc private func cancelAll() {
+        viewModel.isRecording = false
+        stopTimer()
+        cameraManager.dualVideoSession.stopRunning()
+        cameraManager.saveAllVideo { _, _ in }
     }
 
     @objc private func activeCameraLongPress() {
@@ -337,8 +258,6 @@ extension ActiveCameraViewController {
     }
 
     @objc private func buttonCameraPress() {
-//        desactivateLimitTime()
-//        activeCamera()
         if viewModel.isRecording {
             cameraManager.saveAllVideo { [weak self] urls, error in
                 if let urls = urls {
@@ -360,6 +279,27 @@ extension ActiveCameraViewController {
         }
     }
 
+    @objc private func buttonCameraFinish() {
+        cameraManager.saveAllVideo { [weak self] urls, error in
+            if let urls = urls {
+                print("Saved last 60 seconds to: \(urls)")
+                for url in urls {
+                    UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
+                }
+                self?.cameraManager = CameraBufferManager(duration: 30)
+                self?.setupCustomView()
+                self?.stopTimer()
+                self?.timerLabel.isHidden = true
+                self?.viewModel.isRecording = false
+                let vc = VideoSavedViewController()
+                vc.modalPresentationStyle = .overFullScreen
+                self?.present(vc, animated: true)
+            } else if let error = error {
+                print("Error saving video: \(error)")
+            }
+        }
+    }
+
     private func activeCamera() {
         if viewModel.isRecording {
             stopRecordingAction()
@@ -374,6 +314,9 @@ extension ActiveCameraViewController {
         timerLabel.isHidden = true
         permissionView.isHidden = false
         contentStackView.isHidden = true
+        if viewModel.eventActive {
+            viewModel.eventActive = false
+        }
     }
 
     private func startRecordingAction() {
@@ -400,6 +343,9 @@ extension ActiveCameraViewController {
         let minutes: Int = counter / 60
         let hours: Int = counter / 3600
         timerLabel.text = String(format: "%02d:%02d:%02d", hours, minutes, seconds)
+        if counter % 5 == 0 {
+            viewModel.requestForHealRate()
+        }
     }
 
     @objc func sessionWasInterrupted(notification: NSNotification) {
@@ -411,22 +357,43 @@ extension ActiveCameraViewController {
     }
 
     @objc func sessionRuntimeError(notification: NSNotification) {
-        guard let errorValue = notification.userInfo?[AVCaptureSessionErrorKey] as? NSError else {
-            return
-        }
+        guard let errorValue = notification.userInfo?[AVCaptureSessionErrorKey] as? NSError else { return }
 
         let error = AVError(_nsError: errorValue)
         print("Capture session runtime error: \(error)")
 
-        /*
-        Automatically try to restart the session running if media services were
-        reset and the last start running succeeded. Otherwise, enable the user
-        to try to resume the session running.
-        */
         if error.code == .mediaServicesWereReset {
             //Manage according to condition
         } else {
            //Manage according to condition
         }
+    }
+}
+
+extension ActiveCameraViewController: StartingEventCheckViewControllerDelegate {
+    func showEvent() {
+        viewModel.eventActive = false
+        let vc = CameraEventViewController()
+        vc.modalPresentationStyle = .overFullScreen
+        vc.delegate = self
+        self.present(vc, animated: true)
+    }
+
+    func cancelVideo() {
+        cameraManager.saveAllVideo { [weak self] _, _ in
+            self?.cameraManager = CameraBufferManager(duration: 30)
+            self?.setupCustomView()
+            self?.startRecordingAction()
+            self?.viewModel.setValueInHealthKit()
+            self?.viewModel.eventActive = false
+        }
+    }
+}
+
+extension ActiveCameraViewController: CameraEventViewControllerDelegate {
+    func showVideoSaved() {
+        let vc = VideoSavedViewController()
+        vc.modalPresentationStyle = .overFullScreen
+        self.present(vc, animated: true)
     }
 }

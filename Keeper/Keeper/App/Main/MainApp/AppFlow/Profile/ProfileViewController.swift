@@ -8,7 +8,7 @@
 import UIKit
 
 class ProfileViewController: BaseViewController {
-    
+
     @IBOutlet private weak var containerImageView: UIView!
     @IBOutlet private weak var containerRecView: UIView!
     @IBOutlet private weak var containerStorageView: UIView!
@@ -20,7 +20,7 @@ class ProfileViewController: BaseViewController {
     @IBOutlet private weak var storageLimitLabel: UILabel!
     @IBOutlet private weak var profileNameLabel: UILabel!
     @IBOutlet private weak var notificationLabel: UILabel!
-    
+
     @IBOutlet private var containerStackViews: [UIView]!
     @IBOutlet private var containerImagesViews: [UIView]!
     @IBOutlet private var titleStackLabels: [UILabel]!
@@ -29,17 +29,17 @@ class ProfileViewController: BaseViewController {
         super.viewDidLoad()
         configureView()
     }
-    
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         (tabBarController as? CustomTabBarController)?.customTabBar.isHidden = false
         (tabBarController as? CustomTabBarController)?.customTabBar.isUserInteractionEnabled = true
     }
-    
+
     private func configureView() {
         containerImageView.layer.cornerRadius = containerImageView.frame.width / 2
         profileImageView.layer.cornerRadius = profileImageView.frame.width / 2
-        
+
         containerRecView.layer.cornerRadius = 8
         containerStorageView.layer.cornerRadius = 8
         recContainerView.layer.cornerRadius = recContainerView.frame.width / 2
@@ -47,47 +47,53 @@ class ProfileViewController: BaseViewController {
         notificationView.layer.cornerRadius = notificationView.frame.width / 2
         recContainerView.layer.borderWidth = 2
         recContainerView.layer.borderColor = UIColor.red90.cgColor
-        
+
         sleepRecLabel.font = UIFont(fontName: .UrbanistSemiBold, size: 14)
         storageLimitLabel.font = UIFont(fontName: .UrbanistSemiBold, size: 12)
         profileNameLabel.font = UIFont(fontName: .UrbanistMedium, size: 36)
         notificationLabel.font = UIFont(fontName: .UrbanistBold, size: 12)
-        
+
         containerStackViews.forEach { $0.layer.cornerRadius = 16 }
         containerImagesViews.forEach { $0.layer.cornerRadius = 8 }
         titleStackLabels.forEach { $0.font = UIFont(fontName: .UrbanistSemiBold, size: 18) }
     }
-    
+
     @IBAction private func notificationTapped() {
         let vc = NotificationsViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
-    
+
     @IBAction private func recordingsTapped() {
         let vc = RecordingsViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
-    
+
     @IBAction private func communityVideosTapped() {
         
     }
-    
+
     @IBAction private func personalDetailsTapped() {
         let vc = PersonalDetailsViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
-    
+
     @IBAction private func emergencyContactsTapped() {
         let vc = EmergencyContactsViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
-    
+
     @IBAction private func supportCenterTapped() {
         
     }
-    
+
     @IBAction private func termsAndPrivacyTapped() {
-        
+        let vc = TermsAndPrivacyViewController()
+        navigationController?.pushViewController(vc, animated: true)
     }
 
+    @IBAction private func signoutTapped() {
+        User.current?.clear()
+        NotificationCenter.default.post(name: .cancelAll, object: nil)
+        NavigationHelper.goToAuthorization()
+    }
 }

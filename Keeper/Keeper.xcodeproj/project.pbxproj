@@ -15,6 +15,10 @@
 		CEA84E7D2DF9DF280082337B /* NotificationTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEA84E7B2DF9DF280082337B /* NotificationTableViewCell.xib */; };
 		CEA9B5352E099C6200508D11 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA9B5342E099C5A00508D11 /* UIColor+Extension.swift */; };
 		CEAAD5082DE501230069FBBE /* CircularRecoirder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAAD5072DE5011F0069FBBE /* CircularRecoirder.swift */; };
+		CEAC3AA32E27D9D40087802C /* CameraEventViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEAC3AA22E27D9D40087802C /* CameraEventViewController.xib */; };
+		CEAC3AA42E27D9D40087802C /* CameraEventViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAC3AA12E27D9D40087802C /* CameraEventViewController.swift */; };
+		CEADB2AE2E1D61B700031286 /* StartingEventCheckViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */; };
+		CEADB2AF2E1D61B700031286 /* StartingEventCheckViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */; };
 		CEBE56E62DFC737A00B08323 /* MultiCameraBufferManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBE56E52DFC737000B08323 /* MultiCameraBufferManager.swift */; };
 		CEC2098C2E032E2B00C5FDA0 /* SubscriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC2098A2E032E2B00C5FDA0 /* SubscriptionViewController.swift */; };
 		CEC2098D2E032E2B00C5FDA0 /* SubscriptionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEC2098B2E032E2B00C5FDA0 /* SubscriptionViewController.xib */; };
@@ -24,6 +28,8 @@
 		CEC95E7E2E0AE359001CEFF4 /* UIFonts+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC95E7D2E0AE353001CEFF4 /* UIFonts+Extension.swift */; };
 		CEC95E812E0AFAF4001CEFF4 /* UserDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC95E802E0AFAED001CEFF4 /* UserDefault.swift */; };
 		CEC95E832E0AFB6E001CEFF4 /* AuthenticationManagment.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC95E822E0AFB5E001CEFF4 /* AuthenticationManagment.swift */; };
+		CECE31972E253CE900910272 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECE31962E253CE000910272 /* HealthKitManager.swift */; };
+		CECE31992E253E6800910272 /* HealthInformation.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECE31982E253E6200910272 /* HealthInformation.swift */; };
 		CECE725A2DEF4421007F9C65 /* Test 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECE72592DEF441E007F9C65 /* Test 2.swift */; };
 		CED266DE2DE0B3D300D347F0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = CED266DD2DE0B3D300D347F0 /* LaunchScreen.storyboard */; };
 		CED266E02DE0B89C00D347F0 /* AssetWhrite.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED266DF2DE0B89100D347F0 /* AssetWhrite.swift */; };
@@ -33,6 +39,11 @@
 		CEE7B0742DDFA7F500879C48 /* ActiveCameraViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEE7B0722DDFA7F500879C48 /* ActiveCameraViewController.xib */; };
 		CEE7B0762DDFA8D000879C48 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE7B0752DDFA8CA00879C48 /* CameraView.swift */; };
 		CEE82FBE2DEE3B500000944A /* HUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE82FBD2DEE3B4F0000944A /* HUD.swift */; };
+		CEFB59BF2E28284500136A83 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFB59BE2E28283F00136A83 /* APIClient.swift */; };
+		CEFB59C12E28291E00136A83 /* Logs.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFB59C02E28291C00136A83 /* Logs.swift */; };
+		CEFB59C42E28293F00136A83 /* APIClient+User.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFB59C32E28293A00136A83 /* APIClient+User.swift */; };
+		CEFB59C72E28299700136A83 /* UserDefaultMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFB59C62E28299300136A83 /* UserDefaultMapper.swift */; };
+		CEFB59CA2E282A6500136A83 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFB59C92E282A6300136A83 /* User.swift */; };
 		E00F9E462D5ECBE7005710A2 /* OnboardingAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00F9E442D5ECBE7005710A2 /* OnboardingAlertViewController.swift */; };
 		E00F9E472D5ECBE7005710A2 /* OnboardingAlertViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = E00F9E452D5ECBE7005710A2 /* OnboardingAlertViewController.xib */; };
 		E00F9E4A2D610872005710A2 /* TermsAndPrivacyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00F9E482D610872005710A2 /* TermsAndPrivacyViewController.swift */; };
@@ -130,6 +141,10 @@
 		CEA84E7B2DF9DF280082337B /* NotificationTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NotificationTableViewCell.xib; sourceTree = "<group>"; };
 		CEA9B5342E099C5A00508D11 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		CEAAD5072DE5011F0069FBBE /* CircularRecoirder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularRecoirder.swift; sourceTree = "<group>"; };
+		CEAC3AA12E27D9D40087802C /* CameraEventViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraEventViewController.swift; sourceTree = "<group>"; };
+		CEAC3AA22E27D9D40087802C /* CameraEventViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CameraEventViewController.xib; sourceTree = "<group>"; };
+		CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartingEventCheckViewController.swift; sourceTree = "<group>"; };
+		CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StartingEventCheckViewController.xib; sourceTree = "<group>"; };
 		CEBE56E52DFC737000B08323 /* MultiCameraBufferManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiCameraBufferManager.swift; sourceTree = "<group>"; };
 		CEC2098A2E032E2B00C5FDA0 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
 		CEC2098B2E032E2B00C5FDA0 /* SubscriptionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SubscriptionViewController.xib; sourceTree = "<group>"; };
@@ -139,6 +154,8 @@
 		CEC95E7D2E0AE353001CEFF4 /* UIFonts+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFonts+Extension.swift"; sourceTree = "<group>"; };
 		CEC95E802E0AFAED001CEFF4 /* UserDefault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefault.swift; sourceTree = "<group>"; };
 		CEC95E822E0AFB5E001CEFF4 /* AuthenticationManagment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationManagment.swift; sourceTree = "<group>"; };
+		CECE31962E253CE000910272 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
+		CECE31982E253E6200910272 /* HealthInformation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthInformation.swift; sourceTree = "<group>"; };
 		CECE72592DEF441E007F9C65 /* Test 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Test 2.swift"; sourceTree = "<group>"; };
 		CED266DD2DE0B3D300D347F0 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		CED266DF2DE0B89100D347F0 /* AssetWhrite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetWhrite.swift; sourceTree = "<group>"; };
@@ -149,6 +166,11 @@
 		CEE7B0722DDFA7F500879C48 /* ActiveCameraViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ActiveCameraViewController.xib; sourceTree = "<group>"; };
 		CEE7B0752DDFA8CA00879C48 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
 		CEE82FBD2DEE3B4F0000944A /* HUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUD.swift; sourceTree = "<group>"; };
+		CEFB59BE2E28283F00136A83 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		CEFB59C02E28291C00136A83 /* Logs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logs.swift; sourceTree = "<group>"; };
+		CEFB59C32E28293A00136A83 /* APIClient+User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "APIClient+User.swift"; sourceTree = "<group>"; };
+		CEFB59C62E28299300136A83 /* UserDefaultMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultMapper.swift; sourceTree = "<group>"; };
+		CEFB59C92E282A6300136A83 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		E00F9E442D5ECBE7005710A2 /* OnboardingAlertViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingAlertViewController.swift; sourceTree = "<group>"; };
 		E00F9E452D5ECBE7005710A2 /* OnboardingAlertViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingAlertViewController.xib; sourceTree = "<group>"; };
 		E00F9E482D610872005710A2 /* TermsAndPrivacyViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsAndPrivacyViewController.swift; sourceTree = "<group>"; };
@@ -278,6 +300,24 @@
 			path = Cell;
 			sourceTree = "<group>";
 		};
+		CEAC3AA02E27D92C0087802C /* Camera Event */ = {
+			isa = PBXGroup;
+			children = (
+				CEAC3AA12E27D9D40087802C /* CameraEventViewController.swift */,
+				CEAC3AA22E27D9D40087802C /* CameraEventViewController.xib */,
+			);
+			path = "Camera Event";
+			sourceTree = "<group>";
+		};
+		CEADB2AB2E1D605D00031286 /* Starting event */ = {
+			isa = PBXGroup;
+			children = (
+				CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */,
+				CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */,
+			);
+			path = "Starting event";
+			sourceTree = "<group>";
+		};
 		CEC209892E032DFF00C5FDA0 /* Service */ = {
 			isa = PBXGroup;
 			children = (
@@ -305,9 +345,21 @@
 			path = UserDefault;
 			sourceTree = "<group>";
 		};
+		CECE31952E253CD600910272 /* HealthKit manager */ = {
+			isa = PBXGroup;
+			children = (
+				CECE31982E253E6200910272 /* HealthInformation.swift */,
+				CECE31962E253CE000910272 /* HealthKitManager.swift */,
+			);
+			path = "HealthKit manager";
+			sourceTree = "<group>";
+		};
 		CEE7B0702DDFA7DD00879C48 /* Camera */ = {
 			isa = PBXGroup;
 			children = (
+				CEAC3AA02E27D92C0087802C /* Camera Event */,
+				CECE31952E253CD600910272 /* HealthKit manager */,
+				CEADB2AB2E1D605D00031286 /* Starting event */,
 				CEC8D16C2E180D53000EADE4 /* Video saved */,
 				CEBE56E52DFC737000B08323 /* MultiCameraBufferManager.swift */,
 				CECE72592DEF441E007F9C65 /* Test 2.swift */,
@@ -330,6 +382,40 @@
 				CEE82FBD2DEE3B4F0000944A /* HUD.swift */,
 			);
 			path = HUD;
+			sourceTree = "<group>";
+		};
+		CEFB59BD2E28283200136A83 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				CEFB59C22E28293500136A83 /* Request */,
+				CEFB59C02E28291C00136A83 /* Logs.swift */,
+				CEFB59BE2E28283F00136A83 /* APIClient.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		CEFB59C22E28293500136A83 /* Request */ = {
+			isa = PBXGroup;
+			children = (
+				CEFB59C32E28293A00136A83 /* APIClient+User.swift */,
+			);
+			path = Request;
+			sourceTree = "<group>";
+		};
+		CEFB59C52E28298300136A83 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				CEFB59C62E28299300136A83 /* UserDefaultMapper.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		CEFB59C82E282A5E00136A83 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CEFB59C92E282A6300136A83 /* User.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 		DE7B6C4AFC615A112F0E14C7 /* Frameworks */ = {
@@ -396,13 +482,6 @@
 			path = App;
 			sourceTree = "<group>";
 		};
-		E0404AF52D45252000FE35D2 /* Networking */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Networking;
-			sourceTree = "<group>";
-		};
 		E0404AF92D45252000FE35D2 /* Common */ = {
 			isa = PBXGroup;
 			children = (
@@ -417,6 +496,7 @@
 		E0404AFA2D45252000FE35D2 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				CEFB59C52E28298300136A83 /* Mappers */,
 				CEC95E7F2E0AFAE7001CEFF4 /* UserDefault */,
 				CEA84E762DF9DE640082337B /* Extension */,
 				E0404B222D4540BD00FE35D2 /* Fonts */,
@@ -429,9 +509,10 @@
 		E0404AFC2D45252000FE35D2 /* Keeper */ = {
 			isa = PBXGroup;
 			children = (
+				CEFB59C82E282A5E00136A83 /* Models */,
+				CEFB59BD2E28283200136A83 /* Networking */,
 				CEE7B06F2DDF9FE200879C48 /* Keeper.entitlements */,
 				E0404AF42D45252000FE35D2 /* App */,
-				E0404AF52D45252000FE35D2 /* Networking */,
 				E0404AFA2D45252000FE35D2 /* Resources */,
 				E0404AFB2D45252000FE35D2 /* Info.plist */,
 			);
@@ -788,6 +869,7 @@
 				E0404B3D2D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf in Resources */,
 				E086A86D2D71D6880011CF1B /* PermissionsAccessViewController.xib in Resources */,
 				CEC8D1702E180DAF000EADE4 /* VideoSavedViewController.xib in Resources */,
+				CEADB2AF2E1D61B700031286 /* StartingEventCheckViewController.xib in Resources */,
 				E0404B3E2D4C524700FE35D2 /* Urbanist-Medium.ttf in Resources */,
 				E00F9E472D5ECBE7005710A2 /* OnboardingAlertViewController.xib in Resources */,
 				E0404B3F2D4C524700FE35D2 /* Urbanist-Regular.ttf in Resources */,
@@ -814,6 +896,7 @@
 				E0ABAA2F2DBA68AB009A81A0 /* DeleteAccountViewController.xib in Resources */,
 				E0404B4A2D4C524700FE35D2 /* Urbanist-Italic.ttf in Resources */,
 				CEA84E7D2DF9DF280082337B /* NotificationTableViewCell.xib in Resources */,
+				CEAC3AA32E27D9D40087802C /* CameraEventViewController.xib in Resources */,
 				E0404B4B2D4C524700FE35D2 /* Urbanist-SemiBoldItalic.ttf in Resources */,
 				E0404B4C2D4C524700FE35D2 /* Urbanist-Black.ttf in Resources */,
 				E06FAAFC2D57CD5100D6B4C5 /* OnboardingStartViewController.xib in Resources */,
@@ -888,11 +971,13 @@
 				CEA843732DE8B8B90063C81E /* ScreenRecorder.swift in Sources */,
 				E0404B152D452E2C00FE35D2 /* String+Localized.swift in Sources */,
 				E0C518CB2D5E16F6007B9EFB /* OnboardingContactsViewController.swift in Sources */,
+				CEFB59C72E28299700136A83 /* UserDefaultMapper.swift in Sources */,
 				E0404B292D4C51ED00FE35D2 /* FontNames.swift in Sources */,
 				E070E0D02D6A2A9A005D0A3D /* ProfileViewController.swift in Sources */,
 				E0DF0C162DA78B4D006F0DEB /* BuildFactoryButtons.swift in Sources */,
 				CEE82FBE2DEE3B500000944A /* HUD.swift in Sources */,
 				E0DF0C222DB2CE29006F0DEB /* EmergencyContactTableViewCell.swift in Sources */,
+				CEFB59CA2E282A6500136A83 /* User.swift in Sources */,
 				E091BE8C2D94CA4100941DC7 /* RecordingsTableViewCell.swift in Sources */,
 				E00F9E462D5ECBE7005710A2 /* OnboardingAlertViewController.swift in Sources */,
 				E0DF0C2B2DB5E8D9006F0DEB /* AddContactsViewController.swift in Sources */,
@@ -905,6 +990,7 @@
 				E046F2862D5D63AF00704681 /* OnboardingCameraViewController.swift in Sources */,
 				E0C518CF2D5E19AA007B9EFB /* OnboardingRevenueViewController.swift in Sources */,
 				CEC95E7E2E0AE359001CEFF4 /* UIFonts+Extension.swift in Sources */,
+				CEAC3AA42E27D9D40087802C /* CameraEventViewController.swift in Sources */,
 				CEE7B0732DDFA7F500879C48 /* ActiveCameraViewController.swift in Sources */,
 				E0404AFD2D45252000FE35D2 /* BaseViewController.swift in Sources */,
 				E091BE912D95CD4C00941DC7 /* RecordingDetailViewController.swift in Sources */,
@@ -915,7 +1001,9 @@
 				E0ABAA2A2DBA67C0009A81A0 /* ChangePasswordViewController.swift in Sources */,
 				E070E0CB2D675294005D0A3D /* TabBarController.swift in Sources */,
 				E086A86C2D71D6880011CF1B /* PermissionsAccessViewController.swift in Sources */,
+				CECE31972E253CE900910272 /* HealthKitManager.swift in Sources */,
 				CED266E22DE0F44600D347F0 /* Test.swift in Sources */,
+				CEFB59BF2E28284500136A83 /* APIClient.swift in Sources */,
 				E0ABAA2E2DBA68AB009A81A0 /* DeleteAccountViewController.swift in Sources */,
 				E091BE852D94C8F600941DC7 /* RecordingsViewController.swift in Sources */,
 				CEAAD5082DE501230069FBBE /* CircularRecoirder.swift in Sources */,
@@ -927,13 +1015,17 @@
 				CED266E02DE0B89C00D347F0 /* AssetWhrite.swift in Sources */,
 				E091BE7B2D7A071400941DC7 /* SettingsViewController.swift in Sources */,
 				CEA84E782DF9DE6D0082337B /* DequeuableRegistrableCell.swift in Sources */,
+				CEFB59C42E28293F00136A83 /* APIClient+User.swift in Sources */,
+				CEADB2AE2E1D61B700031286 /* StartingEventCheckViewController.swift in Sources */,
 				E0404B5E2D4D8AE900FE35D2 /* LoginView.swift in Sources */,
+				CECE31992E253E6800910272 /* HealthInformation.swift in Sources */,
 				E0404B1D2D453CB400FE35D2 /* AuthorizationView.swift in Sources */,
 				E0404B092D45276500FE35D2 /* SplashViewController.swift in Sources */,
 				E0DF0C262DB3416C006F0DEB /* AddContactTableViewCell.swift in Sources */,
 				CEC8D1712E180DAF000EADE4 /* VideoSavedViewController.swift in Sources */,
 				E0404B692D50DBAA00FE35D2 /* LoginViewPresenter.swift in Sources */,
 				E06FAAF92D57CC4300D6B4C5 /* OnboardingCoordinator.swift in Sources */,
+				CEFB59C12E28291E00136A83 /* Logs.swift in Sources */,
 				E0DF0C1D2DA7F964006F0DEB /* EmergencyContactsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

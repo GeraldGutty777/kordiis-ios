@@ -28,10 +28,25 @@ final class RegisterViewController: BaseViewController {
 }
 
 extension RegisterViewController: RegisterViewDelegate {
-    func createAccountTapped() {
-        guard let self = self.navigationController else { return }
-        onboardingCoordinator = OnboardingCoordinator(navigationController: self)
-        onboardingCoordinator?.start()
+    func createAccountTapped(firstname: String, lastname: String, email: String, password: String) {
+        guard let nav = self.navigationController else { return }
+        APIClient
+            .Authentication
+            .Register(firstName: firstname,
+                      lastName: lastname,
+                      email: email,
+                      password: password)
+            .dispatch { [weak self] result in
+                switch result {
+                case .success(let user):
+                    guard let self else { return }
+                    user.save()
+                    self.onboardingCoordinator = OnboardingCoordinator(navigationController: nav)
+                    self.onboardingCoordinator?.start()
+                case .failure(let failure):
+                    print(failure.localizedDescription)
+                }
+            }
     }
 
     func signUpGoogleTapped() {

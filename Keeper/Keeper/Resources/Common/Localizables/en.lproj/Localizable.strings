@@ -14,13 +14,16 @@ START_BUTTON = "Start";
 ///MARK: Authorization
 SIGN_UP = "Sign Up";
 LOG_IN = "Log in";
+LOG_OUT = "Log Out";
 
 ///MARK: Register
 FREE_TRIAL = "Start your 30-day free trial.";
-TITLE_NAME = "Name*";
+TITLE_NAME = "First name*";
+TITLE_LAST_NAME = "Last name*";
 TITLE_EMAIL = "Email*";
 TITLE_PASSWORD = "Password*";
-ENTER_NAME = "Enter your name";
+ENTER_NAME = "Enter your first name";
+ENTER_LAST_NAME = "Enter your last name";
 ENTER_EMAIL = "Enter your email";
 CREATE_PASSWORD = "Create a password";
 RESTRICTION_PASSWORD = "Must be at least 8 characters.";

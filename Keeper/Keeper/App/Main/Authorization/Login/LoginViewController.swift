@@ -27,6 +27,20 @@ final class LoginViewController: BaseViewController {
 }
 
 extension LoginViewController: LoginViewDelegate {
+    func loginTapped(email: String, password: String) {
+        APIClient.Authentication.Login(email: email, password: password)
+            .dispatch { result in
+                switch result {
+                case .success(let user):
+                    user.save()
+                    let vc = CustomTabBarController()
+                    NavigationHelper.setRoot(viewController: vc, animated: true)
+                case .failure(let failure):
+                    print(failure.localizedDescription)
+                }
+            }
+    }
+    
     func loginTapped() {
 //        if PermissionsHelper.shared.checkAllPermissions() {
             let vc = CustomTabBarController()

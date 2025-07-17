@@ -10,6 +10,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="VideoSavedViewController" customModule="Kordiis" customModuleProvider="target">
             <connections>
+                <outlet property="backgroundBottomView" destination="VF5-66-c3D" id="VeM-up-yg1"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -44,20 +45,51 @@
                             <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A new LIVE was captured." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9XT-17-tuI">
-                            <rect key="frame" x="113" y="169" width="167" height="17"/>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A new record was captured." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9XT-17-tuI">
+                            <rect key="frame" x="106.33333333333333" y="169" width="180.33333333333337" height="17"/>
                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                             <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <nil key="highlightedColor"/>
                         </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Mlq-00-R6b">
+                            <rect key="frame" x="16" y="619" width="361" height="60"/>
+                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="60" id="WYC-e8-xej"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal" title="Accept">
+                                <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </state>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                    <integer key="value" value="30"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                            <connections>
+                                <action selector="acceptButtonAction:" destination="-1" eventType="touchUpInside" id="1va-Qg-nML"/>
+                            </connections>
+                        </button>
+                        <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="clip_rotated_ic" translatesAutoresizingMaskIntoConstraints="NO" id="Zsh-jG-ao7">
+                            <rect key="frame" x="66.666666666666686" y="206" width="260" height="242.66666666666663"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="260" id="ECF-53-aup"/>
+                            </constraints>
+                        </imageView>
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
+                        <constraint firstItem="Zsh-jG-ao7" firstAttribute="top" secondItem="9XT-17-tuI" secondAttribute="bottom" constant="20" id="0P2-ur-9XM"/>
                         <constraint firstItem="SWB-oV-Y3g" firstAttribute="centerX" secondItem="cZq-N2-4bp" secondAttribute="centerX" id="583-jK-QTG"/>
+                        <constraint firstItem="Zsh-jG-ao7" firstAttribute="centerX" secondItem="cZq-N2-4bp" secondAttribute="centerX" id="7At-aE-0eY"/>
+                        <constraint firstAttribute="trailing" secondItem="Mlq-00-R6b" secondAttribute="trailing" constant="16" id="EVl-Zp-m3u"/>
+                        <constraint firstAttribute="bottom" secondItem="Mlq-00-R6b" secondAttribute="bottom" constant="80" id="UjB-nw-y8E"/>
                         <constraint firstItem="qJL-TC-bhA" firstAttribute="top" secondItem="cZq-N2-4bp" secondAttribute="top" constant="20" id="gRf-Nh-Ubo"/>
                         <constraint firstItem="9XT-17-tuI" firstAttribute="centerX" secondItem="cZq-N2-4bp" secondAttribute="centerX" id="jPl-DH-MIz"/>
                         <constraint firstItem="9XT-17-tuI" firstAttribute="top" secondItem="SWB-oV-Y3g" secondAttribute="bottom" constant="16" id="nNn-Hg-UZj"/>
                         <constraint firstItem="SWB-oV-Y3g" firstAttribute="top" secondItem="qJL-TC-bhA" secondAttribute="bottom" constant="24" id="odj-gf-ciK"/>
+                        <constraint firstItem="Mlq-00-R6b" firstAttribute="leading" secondItem="cZq-N2-4bp" secondAttribute="leading" constant="16" id="vN6-XC-5rO"/>
                         <constraint firstItem="qJL-TC-bhA" firstAttribute="centerX" secondItem="cZq-N2-4bp" secondAttribute="centerX" id="w2O-zF-Lvx"/>
                     </constraints>
                 </view>
@@ -78,6 +110,7 @@
         </view>
     </objects>
     <resources>
+        <image name="clip_rotated_ic" width="327" height="242.66667175292969"/>
         <image name="success_ic" width="24" height="24"/>
     </resources>
 </document>

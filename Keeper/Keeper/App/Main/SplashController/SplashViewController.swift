@@ -23,7 +23,11 @@ class SplashViewController: BaseViewController {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(true, animated: true)
         DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: {
-            NavigationHelper.goToAuthorization()
+            if User.current != nil {
+                NavigationHelper.toHome()
+            } else {
+                NavigationHelper.goToAuthorization()
+            }
         })
     }
 
