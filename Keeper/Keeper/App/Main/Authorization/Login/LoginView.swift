@@ -113,6 +113,7 @@ final class LoginView: UIView, LoginViewProtocol {
         textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         textField.textContentType = .emailAddress
         textField.keyboardType = .emailAddress
+        textField.autocapitalizationType = .none
         return textField
     }()
 

@@ -18,15 +18,15 @@ protocol RegisterViewProtocol: AnyObject {
 }
 
 final class RegisterView: UIView, RegisterViewProtocol {
-    
+
     weak var delegate: RegisterViewDelegate?
     private var presenter: RegisterPresenterProtocol?
-    
+
     lazy private var scrollView: UIScrollView = {
         let scrollView = UIScrollView(frame: .zero)
         return scrollView
     }()
-    
+
     lazy private var dataStackView: UIStackView = {
         let stackView = UIStackView(frame: .zero)
         stackView.axis = .vertical
@@ -53,32 +53,32 @@ final class RegisterView: UIView, RegisterViewProtocol {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerLastNameView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerDataEmailView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerEmailView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerDataPasswordView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var containerPasswordView: UIView = {
         let view = UIView(frame: .zero)
         return view
     }()
-    
+
     lazy private var signUpTitleLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "SIGN_UP".localized
@@ -86,7 +86,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         label.textColor = .white90
         return label
     }()
-    
+
     lazy private var freeTrialLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "FREE_TRIAL".localized
@@ -110,7 +110,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         label.textColor = .white80
         return label
     }()
-    
+
     lazy private var emailTitleLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "TITLE_EMAIL".localized
@@ -118,7 +118,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         label.textColor = .white80
         return label
     }()
-    
+
     lazy private var passwordTitleLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "TITLE_PASSWORD".localized
@@ -138,7 +138,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         return textField
     }()
-    
+
     lazy private var lastnameTextField: UITextField = {
         let textField = UITextField(frame: .zero)
         textField.attributedPlaceholder = NSAttributedString(
@@ -150,8 +150,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         return textField
     }()
-    
-    
+
     lazy private var emailTextField: UITextField = {
         let textField = UITextField(frame: .zero)
         textField.attributedPlaceholder = NSAttributedString(
@@ -163,9 +162,10 @@ final class RegisterView: UIView, RegisterViewProtocol {
         textField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         textField.textContentType = .emailAddress
         textField.keyboardType = .emailAddress
+        textField.autocapitalizationType = .none
         return textField
     }()
-    
+
     lazy private var passwordTextField: UITextField = {
         let textField = UITextField(frame: .zero)
         textField.attributedPlaceholder = NSAttributedString(
@@ -178,7 +178,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         textField.isSecureTextEntry = true
         return textField
     }()
-    
+
     lazy private var passwordRestrictionLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "RESTRICTION_PASSWORD".localized
@@ -186,7 +186,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         label.textColor = .darkGrey90
         return label
     }()
-    
+
     lazy private var accountLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "ALREADY_AN_ACCOUNT".localized
@@ -194,7 +194,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         label.textColor = .darkGrey90
         return label
     }()
-    
+
     lazy private var createAccountButton: UIButton = {
         let button = UIButton(frame: .zero)
         button.setTitle("CREATE_ACCOUNT_BUTTON".localized, for: .normal)
@@ -202,7 +202,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         button.titleLabel?.font = UIFont(fontName: .UrbanistSemiBold, size: 16)
         return button
     }()
-    
+
     lazy private var googleButton: UIButton = {
         let button = UIButton(frame: .zero)
         button.setImage(UIImage(named: "google_ic"), for: .normal)
@@ -211,7 +211,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
         button.titleLabel?.font = UIFont(fontName: .UrbanistSemiBold, size: 16)
         return button
     }()
-    
+
     lazy private var accountButton: UIButton = {
         let button = UIButton(frame: .zero)
         button.setTitle("LOG_IN".localized, for: .normal)
@@ -219,40 +219,40 @@ final class RegisterView: UIView, RegisterViewProtocol {
         button.titleLabel?.font = UIFont(fontName: .UrbanistRegular, size: 14)
         return button
     }()
-    
+
     lazy private var appImageView: UIImageView = {
         let imageView = UIImageView(frame: .zero)
         imageView.image = UIImage(named: "splashApp_ic")
         return imageView
     }()
-    
+
     lazy private var backgroundImageView: UIImageView = {
         let imageView = UIImageView(frame: .zero)
         imageView.image = UIImage(named: "background_ic")
         imageView.contentMode = .scaleAspectFill
         return imageView
     }()
-    
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
     }
-    
+
     required init?(coder: NSCoder) {
         super.init(coder: coder)
         setupView()
     }
-    
+
     func setupPresenter(_ presenter: RegisterPresenterProtocol) {
         self.presenter = presenter
         presenter.attachView(self)
     }
-    
+
     func updateCreateAccountButton(isEnabled: Bool) {
         createAccountButton.isEnabled = isEnabled
         createAccountButton.alpha = isEnabled ? 1.0 : 0.5
     }
-    
+
     private func setupView() {
         setupConstraints()
         setupStyles()
@@ -497,7 +497,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
                 let lastname = lastnameTextField.text,
                 let email = emailTextField.text,
                 let password = passwordTextField.text else { return }
-        delegate?.createAccountTapped(firstname: firstname, lastname: lastname, email: email.lowercased(), password: password.lowercased())
+        delegate?.createAccountTapped(firstname: firstname, lastname: lastname, email: email.lowercased(), password: password)
     }
     
     @objc private func signUpGoogleButtonPressed() {

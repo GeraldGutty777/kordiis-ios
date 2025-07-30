@@ -92,8 +92,19 @@ class ProfileViewController: BaseViewController {
     }
 
     @IBAction private func signoutTapped() {
-        User.current?.clear()
-        NotificationCenter.default.post(name: .cancelAll, object: nil)
-        NavigationHelper.goToAuthorization()
+        if let user = User.current, let id = user.id, let token = user.accessToken {
+            HUD.show()
+            APIClient.Authentication.Logout(userID: id, token: token)
+                .dispatch { result in
+                    HUD.dismiss()
+                    User.current?.clear()
+                    NotificationCenter.default.post(name: .cancelAll, object: nil)
+                    NavigationHelper.goToAuthorization()
+                }
+        } else {
+            User.current?.clear()
+            NotificationCenter.default.post(name: .cancelAll, object: nil)
+            NavigationHelper.goToAuthorization()
+        }
     }
 }

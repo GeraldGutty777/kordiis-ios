@@ -66,6 +66,14 @@ class BaseViewController: UIViewController {
         
         present(alertController, animated: true)
     }
+
+    func showError(failure: any Error) {
+        if let error = failure as? APIError, let message = error.message?.first {
+            self.showAlert(message: message)
+        } else {
+            self.showAlert()
+        }
+    }
     
     @objc private func goBackAnimated() {
         self.navigationController?.popViewController(animated: true)

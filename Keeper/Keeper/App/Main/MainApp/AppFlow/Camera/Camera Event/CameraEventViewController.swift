@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import LiveKitComponents
 
 protocol CameraEventViewControllerDelegate: AnyObject {
     func showVideoSaved()
@@ -17,7 +18,7 @@ class CameraEventViewController: BaseViewController {
     @IBOutlet weak var bottomViewPreview: ViewPreview!
 
     var cameraManager = CameraBufferManager(duration: 300)
-    
+
     weak var delegate: CameraEventViewControllerDelegate?
 
     override func viewDidLoad() {

@@ -9,10 +9,20 @@
 /* Begin PBXBuildFile section */
 		CE33A63A2DF77C7400BEB482 /* DJIWidget.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE33A6392DF77C7400BEB482 /* DJIWidget.framework */; };
 		CE33A63B2DF77CAA00BEB482 /* Pods_Keeper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63DE27EE69815C9A8AAA6659 /* Pods_Keeper.framework */; };
+		CEA632BA2E3A6EA800A42D37 /* LiveKitComponents in Frameworks */ = {isa = PBXBuildFile; productRef = CEA632B92E3A6EA800A42D37 /* LiveKitComponents */; };
+		CEA632BD2E3A6EC500A42D37 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = CEA632BC2E3A6EC500A42D37 /* LiveKit */; };
+		CEA632BF2E3A734100A42D37 /* APIClient+Live.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA632BE2E3A733D00A42D37 /* APIClient+Live.swift */; };
+		CEA632C32E3A9EA600A42D37 /* LiveEventViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEA632C22E3A9EA600A42D37 /* LiveEventViewController.xib */; };
+		CEA632C42E3A9EA600A42D37 /* LiveEventViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA632C12E3A9EA600A42D37 /* LiveEventViewController.swift */; };
 		CEA843732DE8B8B90063C81E /* ScreenRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA843722DE8B8B40063C81E /* ScreenRecorder.swift */; };
 		CEA84E782DF9DE6D0082337B /* DequeuableRegistrableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA84E772DF9DE6B0082337B /* DequeuableRegistrableCell.swift */; };
 		CEA84E7C2DF9DF280082337B /* NotificationTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA84E7A2DF9DF280082337B /* NotificationTableViewCell.swift */; };
 		CEA84E7D2DF9DF280082337B /* NotificationTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEA84E7B2DF9DF280082337B /* NotificationTableViewCell.xib */; };
+		CEA915842E2939DC00B323F0 /* RecoverPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA915822E2939DC00B323F0 /* RecoverPasswordViewController.swift */; };
+		CEA915852E2939DC00B323F0 /* RecoverPasswordViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEA915832E2939DC00B323F0 /* RecoverPasswordViewController.xib */; };
+		CEA915872E293D0300B323F0 /* CustomTF.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA915862E293D0000B323F0 /* CustomTF.swift */; };
+		CEA9158B2E2962B900B323F0 /* CheckInboxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA915892E2962B900B323F0 /* CheckInboxViewController.swift */; };
+		CEA9158C2E2962B900B323F0 /* CheckInboxViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEA9158A2E2962B900B323F0 /* CheckInboxViewController.xib */; };
 		CEA9B5352E099C6200508D11 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA9B5342E099C5A00508D11 /* UIColor+Extension.swift */; };
 		CEAAD5082DE501230069FBBE /* CircularRecoirder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAAD5072DE5011F0069FBBE /* CircularRecoirder.swift */; };
 		CEAC3AA32E27D9D40087802C /* CameraEventViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEAC3AA22E27D9D40087802C /* CameraEventViewController.xib */; };
@@ -28,6 +38,8 @@
 		CEC95E7E2E0AE359001CEFF4 /* UIFonts+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC95E7D2E0AE353001CEFF4 /* UIFonts+Extension.swift */; };
 		CEC95E812E0AFAF4001CEFF4 /* UserDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC95E802E0AFAED001CEFF4 /* UserDefault.swift */; };
 		CEC95E832E0AFB6E001CEFF4 /* AuthenticationManagment.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC95E822E0AFB5E001CEFF4 /* AuthenticationManagment.swift */; };
+		CECB96A12E313298008FD8E0 /* APIClient+Google.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECB96A02E313292008FD8E0 /* APIClient+Google.swift */; };
+		CECB96A42E313386008FD8E0 /* Google.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECB96A32E313384008FD8E0 /* Google.swift */; };
 		CECE31972E253CE900910272 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECE31962E253CE000910272 /* HealthKitManager.swift */; };
 		CECE31992E253E6800910272 /* HealthInformation.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECE31982E253E6200910272 /* HealthInformation.swift */; };
 		CECE725A2DEF4421007F9C65 /* Test 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECE72592DEF441E007F9C65 /* Test 2.swift */; };
@@ -135,10 +147,18 @@
 		48F98C68C8EE1BCC7A747B34 /* Pods-Keeper.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Keeper.debug.xcconfig"; path = "Target Support Files/Pods-Keeper/Pods-Keeper.debug.xcconfig"; sourceTree = "<group>"; };
 		63DE27EE69815C9A8AAA6659 /* Pods_Keeper.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Keeper.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE33A6392DF77C7400BEB482 /* DJIWidget.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = DJIWidget.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEA632BE2E3A733D00A42D37 /* APIClient+Live.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "APIClient+Live.swift"; sourceTree = "<group>"; };
+		CEA632C12E3A9EA600A42D37 /* LiveEventViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEventViewController.swift; sourceTree = "<group>"; };
+		CEA632C22E3A9EA600A42D37 /* LiveEventViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LiveEventViewController.xib; sourceTree = "<group>"; };
 		CEA843722DE8B8B40063C81E /* ScreenRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenRecorder.swift; sourceTree = "<group>"; };
 		CEA84E772DF9DE6B0082337B /* DequeuableRegistrableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DequeuableRegistrableCell.swift; sourceTree = "<group>"; };
 		CEA84E7A2DF9DF280082337B /* NotificationTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationTableViewCell.swift; sourceTree = "<group>"; };
 		CEA84E7B2DF9DF280082337B /* NotificationTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NotificationTableViewCell.xib; sourceTree = "<group>"; };
+		CEA915822E2939DC00B323F0 /* RecoverPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoverPasswordViewController.swift; sourceTree = "<group>"; };
+		CEA915832E2939DC00B323F0 /* RecoverPasswordViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecoverPasswordViewController.xib; sourceTree = "<group>"; };
+		CEA915862E293D0000B323F0 /* CustomTF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTF.swift; sourceTree = "<group>"; };
+		CEA915892E2962B900B323F0 /* CheckInboxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInboxViewController.swift; sourceTree = "<group>"; };
+		CEA9158A2E2962B900B323F0 /* CheckInboxViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CheckInboxViewController.xib; sourceTree = "<group>"; };
 		CEA9B5342E099C5A00508D11 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		CEAAD5072DE5011F0069FBBE /* CircularRecoirder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularRecoirder.swift; sourceTree = "<group>"; };
 		CEAC3AA12E27D9D40087802C /* CameraEventViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraEventViewController.swift; sourceTree = "<group>"; };
@@ -154,6 +174,8 @@
 		CEC95E7D2E0AE353001CEFF4 /* UIFonts+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFonts+Extension.swift"; sourceTree = "<group>"; };
 		CEC95E802E0AFAED001CEFF4 /* UserDefault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefault.swift; sourceTree = "<group>"; };
 		CEC95E822E0AFB5E001CEFF4 /* AuthenticationManagment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationManagment.swift; sourceTree = "<group>"; };
+		CECB96A02E313292008FD8E0 /* APIClient+Google.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "APIClient+Google.swift"; sourceTree = "<group>"; };
+		CECB96A32E313384008FD8E0 /* Google.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Google.swift; sourceTree = "<group>"; };
 		CECE31962E253CE000910272 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		CECE31982E253E6200910272 /* HealthInformation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthInformation.swift; sourceTree = "<group>"; };
 		CECE72592DEF441E007F9C65 /* Test 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Test 2.swift"; sourceTree = "<group>"; };
@@ -268,6 +290,8 @@
 				CE33A63B2DF77CAA00BEB482 /* Pods_Keeper.framework in Frameworks */,
 				CE33A63A2DF77C7400BEB482 /* DJIWidget.framework in Frameworks */,
 				E0404B672D4E964700FE35D2 /* IQKeyboardManagerSwift in Frameworks */,
+				CEA632BA2E3A6EA800A42D37 /* LiveKitComponents in Frameworks */,
+				CEA632BD2E3A6EC500A42D37 /* LiveKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -281,6 +305,15 @@
 				EC70DABB5A57E374CE24E529 /* Pods-Keeper.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		CEA632C02E3A9E9200A42D37 /* Live event */ = {
+			isa = PBXGroup;
+			children = (
+				CEA632C12E3A9EA600A42D37 /* LiveEventViewController.swift */,
+				CEA632C22E3A9EA600A42D37 /* LiveEventViewController.xib */,
+			);
+			path = "Live event";
 			sourceTree = "<group>";
 		};
 		CEA84E762DF9DE640082337B /* Extension */ = {
@@ -298,6 +331,24 @@
 				CEA84E7B2DF9DF280082337B /* NotificationTableViewCell.xib */,
 			);
 			path = Cell;
+			sourceTree = "<group>";
+		};
+		CEA915812E2938E100B323F0 /* Forgot password */ = {
+			isa = PBXGroup;
+			children = (
+				CEA915822E2939DC00B323F0 /* RecoverPasswordViewController.swift */,
+				CEA915832E2939DC00B323F0 /* RecoverPasswordViewController.xib */,
+			);
+			path = "Forgot password";
+			sourceTree = "<group>";
+		};
+		CEA915882E29628800B323F0 /* Check inbox */ = {
+			isa = PBXGroup;
+			children = (
+				CEA915892E2962B900B323F0 /* CheckInboxViewController.swift */,
+				CEA9158A2E2962B900B323F0 /* CheckInboxViewController.xib */,
+			);
+			path = "Check inbox";
 			sourceTree = "<group>";
 		};
 		CEAC3AA02E27D92C0087802C /* Camera Event */ = {
@@ -357,6 +408,7 @@
 		CEE7B0702DDFA7DD00879C48 /* Camera */ = {
 			isa = PBXGroup;
 			children = (
+				CEA632C02E3A9E9200A42D37 /* Live event */,
 				CEAC3AA02E27D92C0087802C /* Camera Event */,
 				CECE31952E253CD600910272 /* HealthKit manager */,
 				CEADB2AB2E1D605D00031286 /* Starting event */,
@@ -397,6 +449,8 @@
 		CEFB59C22E28293500136A83 /* Request */ = {
 			isa = PBXGroup;
 			children = (
+				CEA632BE2E3A733D00A42D37 /* APIClient+Live.swift */,
+				CECB96A02E313292008FD8E0 /* APIClient+Google.swift */,
 				CEFB59C32E28293A00136A83 /* APIClient+User.swift */,
 			);
 			path = Request;
@@ -413,6 +467,7 @@
 		CEFB59C82E282A5E00136A83 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				CECB96A32E313384008FD8E0 /* Google.swift */,
 				CEFB59C92E282A6300136A83 /* User.swift */,
 			);
 			path = Models;
@@ -539,6 +594,7 @@
 		E0404B132D452E0F00FE35D2 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				CEA915862E293D0000B323F0 /* CustomTF.swift */,
 				CEC95E7D2E0AE353001CEFF4 /* UIFonts+Extension.swift */,
 				CEC95E7B2E0AE316001CEFF4 /* UILabel+Extension.swift */,
 				CEA9B5342E099C5A00508D11 /* UIColor+Extension.swift */,
@@ -557,6 +613,8 @@
 		E0404B1B2D453AC200FE35D2 /* Authorization */ = {
 			isa = PBXGroup;
 			children = (
+				CEA915882E29628800B323F0 /* Check inbox */,
+				CEA915812E2938E100B323F0 /* Forgot password */,
 				E0404B232D4C3C3D00FE35D2 /* Register */,
 				E0404B5A2D4D8ACF00FE35D2 /* Login */,
 				E0404B1C2D453CB400FE35D2 /* AuthorizationView.swift */,
@@ -810,6 +868,8 @@
 			name = Kordiis;
 			packageProductDependencies = (
 				E0404B662D4E964700FE35D2 /* IQKeyboardManagerSwift */,
+				CEA632B92E3A6EA800A42D37 /* LiveKitComponents */,
+				CEA632BC2E3A6EC500A42D37 /* LiveKit */,
 			);
 			productName = Keeper;
 			productReference = E0404ACE2D45218600FE35D2 /* Kordiis.app */;
@@ -841,6 +901,8 @@
 			mainGroup = E0404AC52D45218600FE35D2;
 			packageReferences = (
 				E0404B652D4E964700FE35D2 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
+				CEA632B82E3A6EA800A42D37 /* XCRemoteSwiftPackageReference "components-swift" */,
+				CEA632BB2E3A6EC500A42D37 /* XCRemoteSwiftPackageReference "client-sdk-swift" */,
 			);
 			productRefGroup = E0404ACF2D45218600FE35D2 /* Products */;
 			projectDirPath = "";
@@ -868,6 +930,7 @@
 				CED266DE2DE0B3D300D347F0 /* LaunchScreen.storyboard in Resources */,
 				E0404B3D2D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf in Resources */,
 				E086A86D2D71D6880011CF1B /* PermissionsAccessViewController.xib in Resources */,
+				CEA9158C2E2962B900B323F0 /* CheckInboxViewController.xib in Resources */,
 				CEC8D1702E180DAF000EADE4 /* VideoSavedViewController.xib in Resources */,
 				CEADB2AF2E1D61B700031286 /* StartingEventCheckViewController.xib in Resources */,
 				E0404B3E2D4C524700FE35D2 /* Urbanist-Medium.ttf in Resources */,
@@ -875,6 +938,7 @@
 				E0404B3F2D4C524700FE35D2 /* Urbanist-Regular.ttf in Resources */,
 				E0DF0C1C2DA7F964006F0DEB /* EmergencyContactsViewController.xib in Resources */,
 				E046F2852D5D63AF00704681 /* OnboardingCameraViewController.xib in Resources */,
+				CEA915852E2939DC00B323F0 /* RecoverPasswordViewController.xib in Resources */,
 				E070E0D12D6A2A9A005D0A3D /* ProfileViewController.xib in Resources */,
 				E0404B402D4C524700FE35D2 /* Urbanist-Light.ttf in Resources */,
 				E0404B412D4C524700FE35D2 /* Urbanist-Thin.ttf in Resources */,
@@ -887,6 +951,7 @@
 				E0404B452D4C524700FE35D2 /* Urbanist-LightItalic.ttf in Resources */,
 				CEC2098D2E032E2B00C5FDA0 /* SubscriptionViewController.xib in Resources */,
 				E0404B462D4C524700FE35D2 /* Urbanist-Bold.ttf in Resources */,
+				CEA632C32E3A9EA600A42D37 /* LiveEventViewController.xib in Resources */,
 				E0DF0C212DB2CE29006F0DEB /* EmergencyContactTableViewCell.xib in Resources */,
 				E0404B472D4C524700FE35D2 /* Urbanist-ExtraBold.ttf in Resources */,
 				E0DF0C2A2DB5E8D9006F0DEB /* AddContactsViewController.xib in Resources */,
@@ -962,6 +1027,7 @@
 				E00F9E4A2D610872005710A2 /* TermsAndPrivacyViewController.swift in Sources */,
 				E0404B212D453CC800FE35D2 /* AuthorizationViewController.swift in Sources */,
 				CEE7B0762DDFA8D000879C48 /* CameraView.swift in Sources */,
+				CEA915842E2939DC00B323F0 /* RecoverPasswordViewController.swift in Sources */,
 				CEC95E7C2E0AE31D001CEFF4 /* UILabel+Extension.swift in Sources */,
 				E0404B272D4C3C5A00FE35D2 /* RegisterViewController.swift in Sources */,
 				CED266E42DE1065500D347F0 /* CameraViewModel.swift in Sources */,
@@ -984,6 +1050,7 @@
 				CEC2098C2E032E2B00C5FDA0 /* SubscriptionViewController.swift in Sources */,
 				E0404B192D453A8000FE35D2 /* NavigationHelper.swift in Sources */,
 				CEC95E832E0AFB6E001CEFF4 /* AuthenticationManagment.swift in Sources */,
+				CEA632C42E3A9EA600A42D37 /* LiveEventViewController.swift in Sources */,
 				E086A8682D71CF9D0011CF1B /* PermissionsHelper.swift in Sources */,
 				E06FAAFD2D57CD5100D6B4C5 /* OnboardingStartViewController.swift in Sources */,
 				E0ABAA202DBA6583009A81A0 /* DeleteContactAlertViewController.swift in Sources */,
@@ -995,14 +1062,18 @@
 				E0404AFD2D45252000FE35D2 /* BaseViewController.swift in Sources */,
 				E091BE912D95CD4C00941DC7 /* RecordingDetailViewController.swift in Sources */,
 				CEA9B5352E099C6200508D11 /* UIColor+Extension.swift in Sources */,
+				CECB96A12E313298008FD8E0 /* APIClient+Google.swift in Sources */,
 				CECE725A2DEF4421007F9C65 /* Test 2.swift in Sources */,
 				E0404AFE2D45252000FE35D2 /* AppDelegate.swift in Sources */,
 				E0404B642D4E90C400FE35D2 /* RegisterPresenter.swift in Sources */,
+				CEA915872E293D0300B323F0 /* CustomTF.swift in Sources */,
 				E0ABAA2A2DBA67C0009A81A0 /* ChangePasswordViewController.swift in Sources */,
 				E070E0CB2D675294005D0A3D /* TabBarController.swift in Sources */,
+				CEA9158B2E2962B900B323F0 /* CheckInboxViewController.swift in Sources */,
 				E086A86C2D71D6880011CF1B /* PermissionsAccessViewController.swift in Sources */,
 				CECE31972E253CE900910272 /* HealthKitManager.swift in Sources */,
 				CED266E22DE0F44600D347F0 /* Test.swift in Sources */,
+				CEA632BF2E3A734100A42D37 /* APIClient+Live.swift in Sources */,
 				CEFB59BF2E28284500136A83 /* APIClient.swift in Sources */,
 				E0ABAA2E2DBA68AB009A81A0 /* DeleteAccountViewController.swift in Sources */,
 				E091BE852D94C8F600941DC7 /* RecordingsViewController.swift in Sources */,
@@ -1020,6 +1091,7 @@
 				E0404B5E2D4D8AE900FE35D2 /* LoginView.swift in Sources */,
 				CECE31992E253E6800910272 /* HealthInformation.swift in Sources */,
 				E0404B1D2D453CB400FE35D2 /* AuthorizationView.swift in Sources */,
+				CECB96A42E313386008FD8E0 /* Google.swift in Sources */,
 				E0404B092D45276500FE35D2 /* SplashViewController.swift in Sources */,
 				E0DF0C262DB3416C006F0DEB /* AddContactTableViewCell.swift in Sources */,
 				CEC8D1712E180DAF000EADE4 /* VideoSavedViewController.swift in Sources */,
@@ -1052,7 +1124,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Keeper/Keeper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = EUARY92ECY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1092,7 +1164,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Keeper/Keeper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = EUARY92ECY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1267,6 +1339,22 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		CEA632B82E3A6EA800A42D37 /* XCRemoteSwiftPackageReference "components-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/livekit/components-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.4;
+			};
+		};
+		CEA632BB2E3A6EC500A42D37 /* XCRemoteSwiftPackageReference "client-sdk-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/livekit/client-sdk-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.1;
+			};
+		};
 		E0404B652D4E964700FE35D2 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/hackiftekhar/IQKeyboardManager.git";
@@ -1278,6 +1366,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		CEA632B92E3A6EA800A42D37 /* LiveKitComponents */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CEA632B82E3A6EA800A42D37 /* XCRemoteSwiftPackageReference "components-swift" */;
+			productName = LiveKitComponents;
+		};
+		CEA632BC2E3A6EC500A42D37 /* LiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CEA632BB2E3A6EC500A42D37 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
+			productName = LiveKit;
+		};
 		E0404B662D4E964700FE35D2 /* IQKeyboardManagerSwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = E0404B652D4E964700FE35D2 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */;

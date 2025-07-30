@@ -47,6 +47,8 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
     private var timer: Timer?
     private var counter: Int = 0
+    
+    private var urlSaved: [URL] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -71,11 +73,12 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         viewModel.startSimulation()
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 7, execute: {
-            self.viewModel.setTestValueInHealthKit()
+            let vc = LiveEventViewController()
+//            self.viewModel.setTestValueInHealthKit()
 //            let vc = CameraEventViewController()
-//            vc.modalPresentationStyle = .fullScreen
-//            self.present(vc, animated: true)
-//            self.cancelAll()
+            vc.modalPresentationStyle = .fullScreen
+            self.present(vc, animated: true)
+            self.cancelAll()
         })
     }
 
@@ -109,11 +112,12 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
                     for url in urls {
                         UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
                     }
+                    self?.urlSaved = urls
                     NotificationCenter.default.post(name: .showActiveEvent, object: nil)
                 } else if let error = error {
                     print("Error saving video: \(error)")
                 }
-                self?.buttonCameraPress()
+//                self?.buttonCameraPress()
             }
         }
     }
@@ -157,7 +161,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     //MARK:- Add Gestures and Handle Gesture Response
     func handleSingleTap() {
         print("startScreenRecording")
-        viewModel.isRecording = true
+//        viewModel.isRecording = true
         if cameraManager.setUpFrontCamera() && cameraManager.setUpBackCamera() {
             cameraManager.dualVideoSession.startRunning()
         }
@@ -258,7 +262,7 @@ extension ActiveCameraViewController {
     }
 
     @objc private func buttonCameraPress() {
-        if viewModel.isRecording {
+        if viewModel.isRecordingSingleVideo {
             cameraManager.saveAllVideo { [weak self] urls, error in
                 if let urls = urls {
                     print("Saved last 60 seconds to: \(urls)")
@@ -266,13 +270,15 @@ extension ActiveCameraViewController {
                         UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
                     }
                     self?.cameraManager = CameraBufferManager(duration: 300)
-//                    self?.setupCustomView()
                     self?.startRecordingAction()
+                    self?.viewModel.isRecordingSingleVideo = false
                 } else if let error = error {
                     print("Error saving video: \(error)")
                 }
             }
         } else {
+            viewModel.isRecordingSingleVideo = true
+            stopTimer()
             cameraManager = CameraBufferManager(duration: 300)
             setupCustomView()
             startRecordingAction()
@@ -291,7 +297,8 @@ extension ActiveCameraViewController {
                 self?.stopTimer()
                 self?.timerLabel.isHidden = true
                 self?.viewModel.isRecording = false
-                let vc = VideoSavedViewController()
+                self?.urlSaved = urls
+                let vc = VideoSavedViewController(urls: urls)
                 vc.modalPresentationStyle = .overFullScreen
                 self?.present(vc, animated: true)
             } else if let error = error {
@@ -392,8 +399,10 @@ extension ActiveCameraViewController: StartingEventCheckViewControllerDelegate {
 
 extension ActiveCameraViewController: CameraEventViewControllerDelegate {
     func showVideoSaved() {
-        let vc = VideoSavedViewController()
+        stopTimer()
+        let vc = VideoSavedViewController(urls: urlSaved)
         vc.modalPresentationStyle = .overFullScreen
         self.present(vc, animated: true)
+        urlSaved = []
     }
 }

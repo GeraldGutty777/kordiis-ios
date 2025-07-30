@@ -28,36 +28,40 @@ final class LoginViewController: BaseViewController {
 
 extension LoginViewController: LoginViewDelegate {
     func loginTapped(email: String, password: String) {
+        HUD.show()
         APIClient.Authentication.Login(email: email, password: password)
-            .dispatch { result in
+            .dispatch { [weak self] result in
+                HUD.dismiss()
                 switch result {
                 case .success(let user):
                     user.save()
                     let vc = CustomTabBarController()
                     NavigationHelper.setRoot(viewController: vc, animated: true)
                 case .failure(let failure):
-                    print(failure.localizedDescription)
+                    self?.showError(failure: failure)
                 }
             }
     }
-    
+
     func loginTapped() {
 //        if PermissionsHelper.shared.checkAllPermissions() {
-            let vc = CustomTabBarController()
-            NavigationHelper.setRoot(viewController: vc, animated: true)
+        let vc = CustomTabBarController()
+        NavigationHelper.setRoot(viewController: vc, animated: true)
 //        }
     }
-    
+
     func loginGoogleTapped() {
         print("Login Google")
         let vc = CustomTabBarController()
         NavigationHelper.setRoot(viewController: vc, animated: true)
     }
-    
+
     func forgotPasswordTapped() {
-        print("Forgot Password")
+//        print("Forgot Password")
+        let vc = RecoverPasswordViewController()
+        self.navigationController?.pushViewController(vc, animated: true)
     }
-    
+
     func signUpTapped() {
         onSignUpTapped?()
     }

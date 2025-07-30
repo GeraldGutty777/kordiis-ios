@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CheckInboxViewController" customModule="Kordiis" customModuleProvider="target">
+            <connections>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="background_ic" translatesAutoresizingMaskIntoConstraints="NO" id="9uW-g8-qnZ">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                </imageView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="iWd-Kc-LW3">
+                    <rect key="frame" x="16" y="263" width="361" height="75"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Check your inbox" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="io1-ox-7aR" customClass="UrbanistBoldLabel" customModule="Kordiis" customModuleProvider="target">
+                            <rect key="frame" x="91.333333333333329" y="0.0" width="178.66666666666669" height="28.666666666666668"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="size">
+                                    <real key="value" value="24"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We have sent a link to your email to reset your password. Please access it." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IBJ-jO-3px" customClass="UrbanistRegularLabel" customModule="Kordiis" customModuleProvider="target">
+                            <rect key="frame" x="12.333333333333343" y="36.666666666666686" width="336.33333333333326" height="38.333333333333343"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="size">
+                                    <real key="value" value="16"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </label>
+                    </subviews>
+                </stackView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oZr-Oa-Za0" customClass="CustomButton" customModule="Kordiis" customModuleProvider="target">
+                    <rect key="frame" x="16" y="370" width="361" height="48"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="48" id="SI1-7D-bVn"/>
+                    </constraints>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" title="Understood">
+                        <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </state>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                            <integer key="value" value="24"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                    <connections>
+                        <action selector="understandButton:" destination="-1" eventType="touchUpInside" id="Uys-kb-q0z"/>
+                    </connections>
+                </button>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="password_ic" translatesAutoresizingMaskIntoConstraints="NO" id="BpO-fQ-ceD">
+                    <rect key="frame" x="136.66666666666666" y="119" width="119.99999999999997" height="120"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="120" id="92t-H6-jET"/>
+                        <constraint firstAttribute="width" constant="120" id="coh-A3-IpU"/>
+                    </constraints>
+                </imageView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="iWd-Kc-LW3" firstAttribute="top" secondItem="BpO-fQ-ceD" secondAttribute="bottom" constant="24" id="1Wf-jH-fif"/>
+                <constraint firstItem="iWd-Kc-LW3" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="3Of-3g-YGc"/>
+                <constraint firstAttribute="bottom" secondItem="9uW-g8-qnZ" secondAttribute="bottom" id="90S-xK-uju"/>
+                <constraint firstItem="9uW-g8-qnZ" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="AsJ-3t-UXs"/>
+                <constraint firstItem="BpO-fQ-ceD" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="CNO-Go-snf"/>
+                <constraint firstItem="oZr-Oa-Za0" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="LfC-6s-akn"/>
+                <constraint firstAttribute="trailing" secondItem="iWd-Kc-LW3" secondAttribute="trailing" constant="16" id="MUw-qa-VMt"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="oZr-Oa-Za0" secondAttribute="trailing" constant="16" id="NfP-US-dmi"/>
+                <constraint firstItem="oZr-Oa-Za0" firstAttribute="top" secondItem="iWd-Kc-LW3" secondAttribute="bottom" constant="32" id="Slh-as-wFQ"/>
+                <constraint firstItem="9uW-g8-qnZ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Zni-tR-xfc"/>
+                <constraint firstItem="BpO-fQ-ceD" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="60" id="iaZ-P2-OCD"/>
+                <constraint firstItem="9uW-g8-qnZ" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="prx-mv-kix"/>
+            </constraints>
+            <point key="canvasLocation" x="124" y="20"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="background_ic" width="393" height="852"/>
+        <image name="password_ic" width="24" height="24"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

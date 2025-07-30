@@ -31,6 +31,7 @@ final class CameraViewModel {
     let dualVideoSessionOutputQueue = DispatchQueue(label: "dual video session data output queue")
 
     var isRecording = false
+    var isRecordingSingleVideo = false
 
     var assetWriter: AssetWriter?
 

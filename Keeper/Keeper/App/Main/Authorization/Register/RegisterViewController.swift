@@ -30,6 +30,7 @@ final class RegisterViewController: BaseViewController {
 extension RegisterViewController: RegisterViewDelegate {
     func createAccountTapped(firstname: String, lastname: String, email: String, password: String) {
         guard let nav = self.navigationController else { return }
+        HUD.show()
         APIClient
             .Authentication
             .Register(firstName: firstname,
@@ -37,6 +38,7 @@ extension RegisterViewController: RegisterViewDelegate {
                       email: email,
                       password: password)
             .dispatch { [weak self] result in
+                HUD.dismiss()
                 switch result {
                 case .success(let user):
                     guard let self else { return }
@@ -44,7 +46,7 @@ extension RegisterViewController: RegisterViewDelegate {
                     self.onboardingCoordinator = OnboardingCoordinator(navigationController: nav)
                     self.onboardingCoordinator?.start()
                 case .failure(let failure):
-                    print(failure.localizedDescription)
+                    self?.showError(failure: failure)
                 }
             }
     }

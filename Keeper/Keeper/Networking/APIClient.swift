@@ -78,12 +78,13 @@ extension APIRequest {
         headers["Content-Type"] = headers["Content-Type"] ?? "application/json"
 
         if let accessToken = User.current?.accessToken {
-            headers["Authorization"] = "Authorization \(accessToken)"
+            headers["Authorization"] = "\(accessToken)"
         }
 
         urlRequest.allHTTPHeaderFields = headers
 
         #if DEBUG
+//        print(headers)
         logRequest(params: params)
         #endif
         
@@ -155,22 +156,22 @@ extension Dictionary where Key == String, Value == Any? {
 }
 
 final class APIError: Error, Codable, Hashable {
-    var status: String?
+    var code: String?
     var error: String?
-    var message: String?
+    var message: [String]?
   
     var type: ErrorCode {
-        ErrorCode(rawValue: error ?? "") ?? .generic
+        ErrorCode(rawValue: code ?? "") ?? .generic
     }
     
     enum ErrorCode: String, CaseIterable {
         case generic                    = ""
         case expiredToken               = "UNAUTHORIZED"
         case usernameAlreadyRegistered  = "username already registered"
-        case emailAlreadyRegistered     = "email already registered"
+        case emailAlreadyRegistered     = "EMAIL_ALREADY_IN_USE"
         case usedTicket                 = "the ticket is used"
         case userNotFound               = "user not found"
-        case wrongCredentials           = "Wrong username or password"
+        case wrongCredentials           = "WRONG_CREDENTIALS"
     }
     
     func hash(into hasher: inout Hasher) {
@@ -184,4 +185,7 @@ final class APIError: Error, Codable, Hashable {
 
 final class GenericResponse: Codable {
     var detail: String?
+    var message: [String]?
+    var statusCode: Int?
+    var code: String?
 }

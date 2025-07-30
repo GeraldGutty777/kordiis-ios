@@ -75,4 +75,46 @@ extension APIClient.Authentication {
             ]
         }
     }
+
+    struct Logout: APIRequest {
+        typealias ResponseType = GenericResponse
+
+        var userID: String?
+        var token: String?
+
+        var method: HTTPMethod { return .post }
+        var path: String { "logout" }
+    }
+
+    struct RegisterDeviceToken: APIRequest {
+        typealias ResponseType = User
+
+        var userID: String?
+
+        var method: HTTPMethod { return .post }
+        var path: String { "register_device_token" }
+
+        var parameters: [String : Any?]? {
+            return [
+                "user_id" : userID,
+//                "device_token" : Messaging.messaging().fcmToken,
+                "device_type" : "iOS",
+            ]
+        }
+    }
+
+    struct ForgotPassword: APIRequest {
+        typealias ResponseType = GenericResponse
+
+        var email: String?
+
+        var method: HTTPMethod { return .post }
+        var path: String { "forgot_password" }
+        
+        var parameters: [String : Any?]? {
+            return [
+                "email" : email,
+            ]
+        }
+    }
 }
