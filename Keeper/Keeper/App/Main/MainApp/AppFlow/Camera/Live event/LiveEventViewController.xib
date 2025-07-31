@@ -24,12 +24,36 @@
                     <rect key="frame" x="0.0" y="59" width="393" height="679"/>
                 </stackView>
                 <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iN2-44-2AA">
-                    <rect key="frame" x="0.0" y="738" width="393" height="80"/>
+                    <rect key="frame" x="0.0" y="738" width="294" height="80"/>
+                    <subviews>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="event_user1_ic" translatesAutoresizingMaskIntoConstraints="NO" id="URj-v7-8tT">
+                            <rect key="frame" x="0.0" y="0.0" width="98" height="80"/>
+                        </imageView>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="event_user2_ic" translatesAutoresizingMaskIntoConstraints="NO" id="b3b-bf-cCV">
+                            <rect key="frame" x="98" y="0.0" width="98" height="80"/>
+                        </imageView>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="event_user3_ic" translatesAutoresizingMaskIntoConstraints="NO" id="xhk-D4-r9s">
+                            <rect key="frame" x="196" y="0.0" width="98" height="80"/>
+                        </imageView>
+                    </subviews>
                     <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="80" id="RNh-iX-Zge"/>
                     </constraints>
                 </stackView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="fill" contentVerticalAlignment="fill" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fxy-yF-3uW">
+                    <rect key="frame" x="345" y="75" width="32" height="32"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="32" id="GRO-hM-bIG"/>
+                        <constraint firstAttribute="width" constant="32" id="i8D-Fe-6YC"/>
+                    </constraints>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" image="xmark.circle" catalog="system"/>
+                    <connections>
+                        <action selector="closeButtonAction:" destination="-1" eventType="touchUpInside" id="2GR-YG-5fX"/>
+                    </connections>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -37,15 +61,20 @@
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="2yy-l9-ty2" secondAttribute="trailing" id="4sw-pF-vGM"/>
                 <constraint firstItem="2yy-l9-ty2" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="7lJ-Fs-a3M"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="iN2-44-2AA" secondAttribute="bottom" id="B60-DG-lKv"/>
-                <constraint firstItem="iN2-44-2AA" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="Dqq-kJ-If1"/>
                 <constraint firstItem="iN2-44-2AA" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="PAJ-ub-OnP"/>
+                <constraint firstItem="fxy-yF-3uW" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="16" id="Rae-HL-IDD"/>
                 <constraint firstItem="iN2-44-2AA" firstAttribute="top" secondItem="2yy-l9-ty2" secondAttribute="bottom" id="Uyu-Tv-owU"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="fxy-yF-3uW" secondAttribute="trailing" constant="16" id="fhk-uX-22N"/>
                 <constraint firstItem="2yy-l9-ty2" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="sAI-d4-mZr"/>
             </constraints>
             <point key="canvasLocation" x="110.68702290076335" y="19.718309859154932"/>
         </view>
     </objects>
     <resources>
+        <image name="event_user1_ic" width="98" height="98"/>
+        <image name="event_user2_ic" width="98" height="98"/>
+        <image name="event_user3_ic" width="98" height="98"/>
+        <image name="xmark.circle" catalog="system" width="128" height="123"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

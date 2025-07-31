@@ -74,6 +74,11 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 7, execute: {
             let vc = LiveEventViewController()
+            vc.resetPreview = {
+                self.viewModel.isRecording = true
+                self.startTimer()
+                self.cameraManager.dualVideoSession.startRunning()
+            }
 //            self.viewModel.setTestValueInHealthKit()
 //            let vc = CameraEventViewController()
             vc.modalPresentationStyle = .fullScreen
