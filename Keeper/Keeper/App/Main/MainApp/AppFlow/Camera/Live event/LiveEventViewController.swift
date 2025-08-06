@@ -17,7 +17,6 @@ enum LiveType {
 
 class LiveEventViewController: BaseViewController {
 
-    
     var resetPreview : (() -> Void)?
     let currentType: LiveType = .emisor
     private let roomName: String = "RoomTest2"
@@ -42,16 +41,14 @@ class LiveEventViewController: BaseViewController {
         contentStackView.addArrangedSubview(videoView)
         return videoView
     }()
-    
+
     lazy var remoteFrontVideoView: VideoView = {
         let videoView = VideoView()
-//        contentStackView.addArrangedSubview(videoView)
         return videoView
     }()
-    
+
     lazy var remoteBackVideoView: VideoView = {
         let videoView = VideoView()
-//        contentStackView.addArrangedSubview(videoView)
         return videoView
     }()
 
@@ -63,7 +60,7 @@ class LiveEventViewController: BaseViewController {
         if !isParticipant {
             frontTrack = LocalVideoTrack.createCameraTrack(options: CameraCaptureOptions(position: .front))
             frontalVideoView.track = frontTrack
-            
+
             backTrack = LocalVideoTrack.createCameraTrack(name: "back_camera", options: CameraCaptureOptions(position: .back))
             backVideoView.track = backTrack
         } else {
@@ -83,11 +80,6 @@ class LiveEventViewController: BaseViewController {
                 case .success(let success):
                     let token = success.token ?? ""
                     let url = "wss://pixonhtml.xanthops.com/rtc?access_token=\(token)&auto_subscribe=1&sdk=iOS&version=2.15.4&protocol=16"
-
-//                    let room = RoomScope(room: self.room, url: url, token: token, connect: true, enableCamera: !self.isParticipant) {
-//                        
-//                    }
-
                     self.generateSecondRoom(url: url, token: token)
 //                    if self.isParticipant {
 //                        self.generateSecondRoom(url: url, token: token)
@@ -140,7 +132,7 @@ class LiveEventViewController: BaseViewController {
 //        super.viewWillDisappear(animated)
 //        cleanup()
 //    }
-//    
+
     private func cleanup() {
         Task {
             await stopCapturing()

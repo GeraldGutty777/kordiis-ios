@@ -13,6 +13,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CameraEventViewController" customModule="Kordiis" customModuleProvider="target">
             <connections>
                 <outlet property="bottomViewPreview" destination="HFp-kz-aHB" id="7MI-xH-cDg"/>
+                <outlet property="contentStackView" destination="fFg-Kh-GwM" id="G5H-K5-Wlo"/>
                 <outlet property="topViewPreview" destination="bPP-9T-wZR" id="b3T-rN-EFH"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
@@ -59,7 +60,7 @@
                             <rect key="frame" x="0.0" y="598" width="361" height="114"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Z4E-nO-tIU">
-                                    <rect key="frame" x="0.0" y="8" width="361" height="98"/>
+                                    <rect key="frame" x="0.0" y="8" width="310" height="98"/>
                                     <subviews>
                                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="event_user1_ic" translatesAutoresizingMaskIntoConstraints="NO" id="fbG-8h-mzt">
                                             <rect key="frame" x="0.0" y="0.0" width="98" height="98"/>
@@ -82,19 +83,6 @@
                                                 <constraint firstAttribute="width" constant="98" id="cIM-lH-b1F"/>
                                             </constraints>
                                         </imageView>
-                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gvZ-uT-ckv">
-                                            <rect key="frame" x="318" y="0.0" width="43" height="98"/>
-                                            <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                            <state key="normal" title="+5">
-                                                <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                            </state>
-                                            <userDefinedRuntimeAttributes>
-                                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                                    <integer key="value" value="8"/>
-                                                </userDefinedRuntimeAttribute>
-                                            </userDefinedRuntimeAttributes>
-                                        </button>
                                     </subviews>
                                 </stackView>
                             </subviews>
@@ -102,7 +90,6 @@
                             <constraints>
                                 <constraint firstAttribute="bottom" secondItem="Z4E-nO-tIU" secondAttribute="bottom" constant="8" id="P2Q-nB-G90"/>
                                 <constraint firstItem="Z4E-nO-tIU" firstAttribute="top" secondItem="Daw-Ke-ylc" secondAttribute="top" constant="8" id="Uaq-B8-eB1"/>
-                                <constraint firstAttribute="trailing" secondItem="Z4E-nO-tIU" secondAttribute="trailing" id="dQv-OL-cfv"/>
                                 <constraint firstItem="Z4E-nO-tIU" firstAttribute="leading" secondItem="Daw-Ke-ylc" secondAttribute="leading" id="rEk-AF-DS3"/>
                             </constraints>
                         </view>
