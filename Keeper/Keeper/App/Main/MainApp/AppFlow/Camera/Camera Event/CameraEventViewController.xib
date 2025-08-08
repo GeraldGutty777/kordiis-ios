@@ -13,6 +13,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CameraEventViewController" customModule="Kordiis" customModuleProvider="target">
             <connections>
                 <outlet property="bottomViewPreview" destination="HFp-kz-aHB" id="7MI-xH-cDg"/>
+                <outlet property="contentRemoteStackView" destination="Z4E-nO-tIU" id="v67-4N-sZw"/>
                 <outlet property="contentStackView" destination="fFg-Kh-GwM" id="G5H-K5-Wlo"/>
                 <outlet property="topViewPreview" destination="bPP-9T-wZR" id="b3T-rN-EFH"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>

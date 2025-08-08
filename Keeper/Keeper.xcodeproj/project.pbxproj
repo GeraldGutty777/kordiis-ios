@@ -29,6 +29,7 @@
 		CEAC3AA42E27D9D40087802C /* CameraEventViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAC3AA12E27D9D40087802C /* CameraEventViewController.swift */; };
 		CEADB2AE2E1D61B700031286 /* StartingEventCheckViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */; };
 		CEADB2AF2E1D61B700031286 /* StartingEventCheckViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */; };
+		CEAEA2512E43E64700C8BC35 /* LiveEventCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAEA2502E43E63900C8BC35 /* LiveEventCollectionViewCell.swift */; };
 		CEBE56E62DFC737A00B08323 /* MultiCameraBufferManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBE56E52DFC737000B08323 /* MultiCameraBufferManager.swift */; };
 		CEC2098C2E032E2B00C5FDA0 /* SubscriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC2098A2E032E2B00C5FDA0 /* SubscriptionViewController.swift */; };
 		CEC2098D2E032E2B00C5FDA0 /* SubscriptionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEC2098B2E032E2B00C5FDA0 /* SubscriptionViewController.xib */; };
@@ -165,6 +166,7 @@
 		CEAC3AA22E27D9D40087802C /* CameraEventViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CameraEventViewController.xib; sourceTree = "<group>"; };
 		CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartingEventCheckViewController.swift; sourceTree = "<group>"; };
 		CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StartingEventCheckViewController.xib; sourceTree = "<group>"; };
+		CEAEA2502E43E63900C8BC35 /* LiveEventCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEventCollectionViewCell.swift; sourceTree = "<group>"; };
 		CEBE56E52DFC737000B08323 /* MultiCameraBufferManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiCameraBufferManager.swift; sourceTree = "<group>"; };
 		CEC2098A2E032E2B00C5FDA0 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
 		CEC2098B2E032E2B00C5FDA0 /* SubscriptionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SubscriptionViewController.xib; sourceTree = "<group>"; };
@@ -310,6 +312,7 @@
 		CEA632C02E3A9E9200A42D37 /* Live event */ = {
 			isa = PBXGroup;
 			children = (
+				CEAEA24F2E43E48700C8BC35 /* Cell */,
 				CEA632C12E3A9EA600A42D37 /* LiveEventViewController.swift */,
 				CEA632C22E3A9EA600A42D37 /* LiveEventViewController.xib */,
 			);
@@ -367,6 +370,14 @@
 				CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */,
 			);
 			path = "Starting event";
+			sourceTree = "<group>";
+		};
+		CEAEA24F2E43E48700C8BC35 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				CEAEA2502E43E63900C8BC35 /* LiveEventCollectionViewCell.swift */,
+			);
+			path = Cell;
 			sourceTree = "<group>";
 		};
 		CEC209892E032DFF00C5FDA0 /* Service */ = {
@@ -1048,6 +1059,7 @@
 				E00F9E462D5ECBE7005710A2 /* OnboardingAlertViewController.swift in Sources */,
 				E0DF0C2B2DB5E8D9006F0DEB /* AddContactsViewController.swift in Sources */,
 				CEC2098C2E032E2B00C5FDA0 /* SubscriptionViewController.swift in Sources */,
+				CEAEA2512E43E64700C8BC35 /* LiveEventCollectionViewCell.swift in Sources */,
 				E0404B192D453A8000FE35D2 /* NavigationHelper.swift in Sources */,
 				CEC95E832E0AFB6E001CEFF4 /* AuthenticationManagment.swift in Sources */,
 				CEA632C42E3A9EA600A42D37 /* LiveEventViewController.swift in Sources */,

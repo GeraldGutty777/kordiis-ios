@@ -73,17 +73,14 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         viewModel.startSimulation()
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 7, execute: {
-            let vc = LiveEventViewController()
-            vc.resetPreview = {
-                self.viewModel.isRecording = true
-                self.startTimer()
-                self.cameraManager.dualVideoSession.startRunning()
-            }
 //            self.viewModel.setTestValueInHealthKit()
 //            let vc = CameraEventViewController()
-            vc.modalPresentationStyle = .fullScreen
-            self.present(vc, animated: true)
-            self.cancelAll()
+            if User.current?.email == "nacho2@test.com" {
+                let vc = LiveEventViewController()
+                vc.modalPresentationStyle = .fullScreen
+                self.present(vc, animated: true)
+                self.cancelAll()
+            }
         })
     }
 
@@ -385,10 +382,12 @@ extension ActiveCameraViewController {
 extension ActiveCameraViewController: StartingEventCheckViewControllerDelegate {
     func showEvent() {
         viewModel.eventActive = false
-        let vc = CameraEventViewController()
-        vc.modalPresentationStyle = .overFullScreen
+//        let vc = CameraEventViewController()
+        let vc = LiveEventViewController()
         vc.delegate = self
+        vc.modalPresentationStyle = .fullScreen
         self.present(vc, animated: true)
+        self.cancelAll()
     }
 
     func cancelVideo() {
@@ -402,7 +401,13 @@ extension ActiveCameraViewController: StartingEventCheckViewControllerDelegate {
     }
 }
 
-extension ActiveCameraViewController: CameraEventViewControllerDelegate {
+extension ActiveCameraViewController: LiveEventViewControllerDelegate {
+    func resetPreview() {
+        self.viewModel.isRecording = true
+        self.startTimer()
+        self.cameraManager.dualVideoSession.startRunning()
+    }
+    
     func showVideoSaved() {
         stopTimer()
         let vc = VideoSavedViewController(urls: urlSaved)
