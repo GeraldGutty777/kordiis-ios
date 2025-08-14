@@ -31,6 +31,11 @@ class LiveEventViewController: BaseViewController {
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var contentStackView: UIStackView!
     @IBOutlet weak var contentRemoteStackView: UIStackView!
+    @IBOutlet weak var microphoneUserButton: UIButton!
+    @IBOutlet weak var cameraUserButton: UIButton!
+    @IBOutlet weak var volumeButton: UIButton!
+    @IBOutlet weak var cameraButton: UIButton!
+    @IBOutlet weak var microphoneButton: UIButton!
 
     var delegate: LiveEventViewControllerDelegate?
     lazy var room = Room(delegate: self)
@@ -42,24 +47,25 @@ class LiveEventViewController: BaseViewController {
     lazy var backVideoView: VideoView = {
         let videoView = VideoView()
         contentStackView.addArrangedSubview(videoView)
+        videoView.mirrorMode = .off
         return videoView
     }()
 
     lazy var frontalVideoView: VideoView = {
         let videoView = VideoView()
         contentStackView.addArrangedSubview(videoView)
+        videoView.mirrorMode = .mirror
         return videoView
     }()
 
     lazy var remoteFrontVideoView: VideoView = {
-//        let videoView = VideoView(frame: CGRect(origin: .zero, size: .init(width: 80, height: 80)))
         let videoView = VideoView()
         contentRemoteStackView.addArrangedSubview(videoView)
+//        videoView.mirrorMode = .mirror
         return videoView
     }()
 
     lazy var remoteBackVideoView: VideoView = {
-//        let videoView = VideoView(frame: CGRect(origin: .zero, size: .init(width: 80, height: 80)))
         let videoView = VideoView()
 //        contentRemoteStackView.addArrangedSubview(videoView)
         return videoView
@@ -70,23 +76,15 @@ class LiveEventViewController: BaseViewController {
 
         view.backgroundColor = .black
 
-//        if !isParticipant {
-            frontTrack = LocalVideoTrack.createCameraTrack(options: CameraCaptureOptions(position: .front))
-            frontalVideoView.track = frontTrack
+        frontTrack = LocalVideoTrack.createCameraTrack(options: CameraCaptureOptions(position: .front))
+        frontalVideoView.track = frontTrack
 
-            backTrack = LocalVideoTrack.createCameraTrack(name: "back_camera", options: CameraCaptureOptions(position: .back))
-            backVideoView.track = backTrack
+        backTrack = LocalVideoTrack.createCameraTrack(name: "back_camera", options: CameraCaptureOptions(position: .back))
+        backVideoView.track = backTrack
 
         if isParticipant {
             remoteTrack = LocalVideoTrack.createCameraTrack(name: "remote", options: CameraCaptureOptions(position: .front))
         }
-//        } else {
-//            contentStackView.addArrangedSubview(remoteFrontVideoView)
-//            contentStackView.addArrangedSubview(remoteBackVideoView)
-//            contentRemoteStackView.addArrangedSubview(remoteFrontVideoView)
-//            frontTrack = LocalVideoTrack.createCameraTrack(options: CameraCaptureOptions(position: .front))
-//            remoteFrontVideoView.track = frontTrack
-//        }
 
         prepareRooom()
     }
@@ -99,7 +97,7 @@ class LiveEventViewController: BaseViewController {
                 switch result {
                 case .success(let success):
                     let token = success.token ?? ""
-                    let url = "wss://pixonhtml.xanthops.com/rtc?access_token=\(token)&auto_subscribe=1&sdk=iOS&version=2.15.4&protocol=16"
+                    let url = "https://infinixsoft-dev-w8bs6qch.livekit.cloud?access_token=\(token)&auto_subscribe=1&sdk=iOS&version=2.15.4&protocol=16"
                     self.generateSecondRoom(url: url, token: token)
                 case .failure(let failure):
                     print(failure.localizedDescription)
@@ -133,12 +131,14 @@ class LiveEventViewController: BaseViewController {
                 if !isParticipant {
                     try await room.localParticipant.publish(videoTrack: frontTrack)
                     try await room.localParticipant.publish(videoTrack: backTrack)
+                    let localAudioTrack = LocalAudioTrack.createTrack(name: "Audio")
+                    try await room.localParticipant.publish(audioTrack: localAudioTrack)
                 } else {
                     try await room.localParticipant.publish(videoTrack: remoteTrack)
                 }
                 // Publishing camera & mic...
                 try await room.localParticipant.setCamera(enabled: true)
-                try await room.localParticipant.setMicrophone(enabled: !isParticipant)
+                try await room.localParticipant.setMicrophone(enabled: true)
 
             } catch {
                 // Failed to connect
@@ -166,17 +166,127 @@ class LiveEventViewController: BaseViewController {
 
             // Desconectar de la sala
             await room.disconnect()
-//            room = nil
         }
     }
 
     private func stopCapturing() async {
         // Detener captura de ambas cámaras
-//        await frontalVideoView.stopCapture()
-//        await backVideoView.stopCapture()
+        Task {
+            if let videoRemoteTrack = room.localParticipant.localVideoTracks.first {
+                if videoRemoteTrack.streamState == .active {
+                    try await room.localParticipant.unpublish(publication: videoRemoteTrack)
+                }
+            }
+        }
+    }
+    
+    private func muteOrUnmuteRemoteTrack() {
+        Task {
+            if room.localParticipant.isMicrophoneEnabled() {
+                try await room.localParticipant.setMicrophone(enabled: false)
+                microphoneUserButton.tintColor = .red90
+                microphoneButton.tintColor = .red90
+//                volumeButton.tintColor = .white
+            } else {
+                try await room.localParticipant.setMicrophone(enabled: true)
+                microphoneUserButton.tintColor = .green80
+                microphoneButton.tintColor = .white
+//                volumeButton.tintColor = .red90
+            }
+        }
+    }
+
+    private func muteOrUnmuteLocalTrack() {
+        Task {
+            if room.localParticipant.isMicrophoneEnabled() {
+                try await room.localParticipant.setMicrophone(enabled: false)
+                microphoneUserButton.tintColor = .red90
+                microphoneButton.tintColor = .red90
+//                volumeButton.tintColor = .white
+            } else {
+                try await room.localParticipant.setMicrophone(enabled: true)
+                microphoneUserButton.tintColor = .green80
+                microphoneButton.tintColor = .white
+//                volumeButton.tintColor = .red90
+            }
+        }
+    }
+
+    private func setMuteOrUnmuteAudio() {
+        if isParticipant {
+            muteOrUnmuteRemoteTrack()
+        } else {
+            muteOrUnmuteLocalTrack()
+        }
+    }
+
+    @IBAction func volumeButtonAction(_ sender: Any) {
+        setMuteOrUnmuteAudio()
+    }
+
+    @IBAction func microfoneButtonAction(_ sender: Any) {
+        setMuteOrUnmuteAudio()
+    }
+
+    @IBAction func stopPrincipalCameraButtonAction(_ sender: Any) {
+        Task {
+            if !isParticipant {
+                if frontTrack.capturer.captureState == .stopped {
+                    try await backTrack.capturer.startCapture()
+                    try await frontTrack.capturer.startCapture()
+                } else {
+                    try await backTrack.capturer.stopCapture()
+                    try await frontTrack.capturer.stopCapture()
+                }
+            }
+        }
+    }
+
+    @IBAction func microphoneUserButtonAction(_ sender: Any) {
+        setMuteOrUnmuteAudio()
+    }
+
+    @IBAction func cameraUserButtonAction(_ sender: Any) {
+//        let newVideoTrack = LocalVideoTrack.createCameraTrack()
+        Task {
+            if let videoRemoteTrack = room.localParticipant.localVideoTracks.first {
+                print("Room con local participan")
+                if isParticipant {
+                    print("Es participante")
+                    if remoteTrack.capturer.captureState == .stopped {
+                        try await remoteTrack.capturer.startCapture()
+                        cameraUserButton.tintColor = .green80
+                    } else {
+                        try await remoteTrack.capturer.stopCapture()
+                        cameraUserButton.tintColor = .red90
+                    }
+                    if videoRemoteTrack.streamState == .active {
+//                        try await room.localParticipant.unpublish(publication: videoRemoteTrack)
+                    } else {
+                    }
+                } else {
+                    print("No es participante")
+                    if backTrack.capturer.captureState == .stopped {
+                        print("Iniciar captura")
+                        try await backTrack.capturer.startCapture()
+                    } else {
+                        print("Pausar captura")
+                        try await backTrack.capturer.stopCapture()
+                    }
+                }
+            } else {
+                print("Room sin local participan")
+//                try await room.localParticipant.publish(videoTrack: remoteTrack)
+            }
+        }
     }
 
     @IBAction func closeButtonAction(_ sender: Any) {
+        Task{
+            if !isParticipant {
+                await self.room.disconnect()
+            }
+        }
         self.dismiss(animated: true) {
             self.delegate?.resetPreview()
             self.cleanup()
@@ -191,7 +301,7 @@ extension LiveEventViewController: RoomDelegate {
         DispatchQueue.main.async {
             if track.name == "remote" {
                 self.remoteFrontVideoView.track = track
-                let remoteView = self.generateRemoteView(username: "Publico", track: track)
+                let remoteView = self.generateRemoteView(username: "Tu", track: track)
                 self.contentRemoteStackView.addArrangedSubview(remoteView)
             } else if track.name == "back_camera" {
                 self.backVideoView.track = track
@@ -201,11 +311,14 @@ extension LiveEventViewController: RoomDelegate {
         }
     }
 
-    func room(_: Room, participant _: RemoteParticipant, didSubscribeTrack publication: RemoteTrackPublication) {
+    func room(_: Room, participant remote: RemoteParticipant, didSubscribeTrack publication: RemoteTrackPublication) {
         guard let track = publication.track as? VideoTrack else { return }
         DispatchQueue.main.async {
             if track.name == "remote" {
-                self.remoteFrontVideoView.track = track
+
+            let remoteView = self.generateRemoteView(username: remote.identity?.stringValue ?? "", track: track)
+            self.contentRemoteStackView.addArrangedSubview(remoteView)
+
             } else if track.name == "back_camera" {
                 self.backVideoView.track = track
             } else {
@@ -215,32 +328,20 @@ extension LiveEventViewController: RoomDelegate {
     }
 
     func room(_ room: Room, didUpdateSpeakingParticipants participants: [Participant]) {
-//        print("\(participant.identity) is now speaking: \(participant.isSpeaking), audioLevel: \(participant.audioLevel)")
-
-    }
-
-    func room(_ room: Room, participantDidConnect participant: RemoteParticipant) {
-        print("participan was connected: \(participant.name ?? "")")
-        guard let identity = participant.identity else { return }
-        let track = room.remoteParticipants[identity]?.firstCameraVideoTrack
-
-        print("de nuevo, el parcipante: \(identity)")
-        print("Remote participants: \(room.remoteParticipants)")
-        print("Remote specific participant: \(room.remoteParticipants[identity])")
-        DispatchQueue.main.async {
-            let remoteView = self.generateRemoteView(username: identity.stringValue, track: track)
-            self.contentRemoteStackView.addArrangedSubview(remoteView)
-        }
+        
     }
 
     func room(_ room: Room, participantDidDisconnect participant: RemoteParticipant) {
-//        participants.removeAll { $0.sid == participant.sid }
-//        collectionView.reloadData()
+        
+    }
+
+    func room(_ room: Room, didDisconnectWithError error: LiveKitError?) {
         
     }
 
     private func generateRemoteView(username: String, track: VideoTrack?) -> UIView {
         let containerView = VideoView()
+        containerView.mirrorMode = .mirror
         containerView.backgroundColor = .clear
         containerView.clipsToBounds = true
         containerView.track = track
@@ -256,7 +357,7 @@ extension LiveEventViewController: RoomDelegate {
         label.text = username
         label.numberOfLines = 0
         label.textColor = .green80
-        label.font = UIFont.boldSystemFont(ofSize: 10)
+        label.font = .Urbanist.semibold(withSize: 10)
         label.textAlignment = .center
         label.translatesAutoresizingMaskIntoConstraints = false
         containerView.addSubview(label)
@@ -264,7 +365,7 @@ extension LiveEventViewController: RoomDelegate {
         NSLayoutConstraint.activate([
             containerView.widthAnchor.constraint(equalToConstant: 80),
             containerView.heightAnchor.constraint(equalToConstant: 80),
-            label.bottomAnchor.constraint(equalTo: containerView.safeAreaLayoutGuide.bottomAnchor, constant: -20),
+            label.topAnchor.constraint(equalTo: containerView.safeAreaLayoutGuide.topAnchor, constant: 8),
             label.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
             label.widthAnchor.constraint(equalToConstant: 70)
         ])
