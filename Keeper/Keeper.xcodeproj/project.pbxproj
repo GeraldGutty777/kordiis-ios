@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		CE33A63A2DF77C7400BEB482 /* DJIWidget.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE33A6392DF77C7400BEB482 /* DJIWidget.framework */; };
 		CE33A63B2DF77CAA00BEB482 /* Pods_Keeper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63DE27EE69815C9A8AAA6659 /* Pods_Keeper.framework */; };
+		CEA531CB2E5609B900B4D735 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = CEA531CA2E5609B900B4D735 /* GoogleService-Info.plist */; };
 		CEA632BA2E3A6EA800A42D37 /* LiveKitComponents in Frameworks */ = {isa = PBXBuildFile; productRef = CEA632B92E3A6EA800A42D37 /* LiveKitComponents */; };
 		CEA632BD2E3A6EC500A42D37 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = CEA632BC2E3A6EC500A42D37 /* LiveKit */; };
 		CEA632BF2E3A734100A42D37 /* APIClient+Live.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA632BE2E3A733D00A42D37 /* APIClient+Live.swift */; };
@@ -30,7 +31,19 @@
 		CEADB2AE2E1D61B700031286 /* StartingEventCheckViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */; };
 		CEADB2AF2E1D61B700031286 /* StartingEventCheckViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */; };
 		CEAEA2512E43E64700C8BC35 /* LiveEventCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAEA2502E43E63900C8BC35 /* LiveEventCollectionViewCell.swift */; };
+		CEB1051D2E575D0700186A92 /* UIImageView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB1051C2E575CFD00186A92 /* UIImageView+Extension.swift */; };
+		CEB105202E575D5900186A92 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = CEB1051F2E575D5900186A92 /* Kingfisher */; };
+		CEB105232E576B7000186A92 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = CEB105222E576B7000186A92 /* Alamofire */; };
+		CEB105272E576E5300186A92 /* PhotoFileSelectionActionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB105262E576E4D00186A92 /* PhotoFileSelectionActionSheet.swift */; };
 		CEBE56E62DFC737A00B08323 /* MultiCameraBufferManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBE56E52DFC737000B08323 /* MultiCameraBufferManager.swift */; };
+		CEBF4C302E54AFDB00A89687 /* APIClient+Location.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBF4C2F2E54AFD300A89687 /* APIClient+Location.swift */; };
+		CEBF4C322E54B17400A89687 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBF4C312E54B17000A89687 /* LocationManager.swift */; };
+		CEBF4C352E54C67000A89687 /* NotificationRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBF4C342E54C66D00A89687 /* NotificationRouter.swift */; };
+		CEBF4C372E54C8F600A89687 /* KordiisNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBF4C362E54C8F000A89687 /* KordiisNotification.swift */; };
+		CEBF4C392E54CA5400A89687 /* UIViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBF4C382E54CA4B00A89687 /* UIViewController+Extension.swift */; };
+		CEBF4C3C2E54CD6D00A89687 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = CEBF4C3B2E54CD6D00A89687 /* FirebaseMessaging */; };
+		CEBF4C402E54F60D00A89687 /* NewLiveCallingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEBF4C3F2E54F60D00A89687 /* NewLiveCallingViewController.xib */; };
+		CEBF4C412E54F60D00A89687 /* NewLiveCallingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBF4C3E2E54F60D00A89687 /* NewLiveCallingViewController.swift */; };
 		CEC2098C2E032E2B00C5FDA0 /* SubscriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC2098A2E032E2B00C5FDA0 /* SubscriptionViewController.swift */; };
 		CEC2098D2E032E2B00C5FDA0 /* SubscriptionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEC2098B2E032E2B00C5FDA0 /* SubscriptionViewController.xib */; };
 		CEC8D1702E180DAF000EADE4 /* VideoSavedViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEC8D16F2E180DAF000EADE4 /* VideoSavedViewController.xib */; };
@@ -148,6 +161,7 @@
 		48F98C68C8EE1BCC7A747B34 /* Pods-Keeper.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Keeper.debug.xcconfig"; path = "Target Support Files/Pods-Keeper/Pods-Keeper.debug.xcconfig"; sourceTree = "<group>"; };
 		63DE27EE69815C9A8AAA6659 /* Pods_Keeper.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Keeper.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE33A6392DF77C7400BEB482 /* DJIWidget.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = DJIWidget.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEA531CA2E5609B900B4D735 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		CEA632BE2E3A733D00A42D37 /* APIClient+Live.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "APIClient+Live.swift"; sourceTree = "<group>"; };
 		CEA632C12E3A9EA600A42D37 /* LiveEventViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEventViewController.swift; sourceTree = "<group>"; };
 		CEA632C22E3A9EA600A42D37 /* LiveEventViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LiveEventViewController.xib; sourceTree = "<group>"; };
@@ -167,7 +181,16 @@
 		CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartingEventCheckViewController.swift; sourceTree = "<group>"; };
 		CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StartingEventCheckViewController.xib; sourceTree = "<group>"; };
 		CEAEA2502E43E63900C8BC35 /* LiveEventCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEventCollectionViewCell.swift; sourceTree = "<group>"; };
+		CEB1051C2E575CFD00186A92 /* UIImageView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImageView+Extension.swift"; sourceTree = "<group>"; };
+		CEB105262E576E4D00186A92 /* PhotoFileSelectionActionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoFileSelectionActionSheet.swift; sourceTree = "<group>"; };
 		CEBE56E52DFC737000B08323 /* MultiCameraBufferManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiCameraBufferManager.swift; sourceTree = "<group>"; };
+		CEBF4C2F2E54AFD300A89687 /* APIClient+Location.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "APIClient+Location.swift"; sourceTree = "<group>"; };
+		CEBF4C312E54B17000A89687 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		CEBF4C342E54C66D00A89687 /* NotificationRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationRouter.swift; sourceTree = "<group>"; };
+		CEBF4C362E54C8F000A89687 /* KordiisNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KordiisNotification.swift; sourceTree = "<group>"; };
+		CEBF4C382E54CA4B00A89687 /* UIViewController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extension.swift"; sourceTree = "<group>"; };
+		CEBF4C3E2E54F60D00A89687 /* NewLiveCallingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewLiveCallingViewController.swift; sourceTree = "<group>"; };
+		CEBF4C3F2E54F60D00A89687 /* NewLiveCallingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewLiveCallingViewController.xib; sourceTree = "<group>"; };
 		CEC2098A2E032E2B00C5FDA0 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
 		CEC2098B2E032E2B00C5FDA0 /* SubscriptionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SubscriptionViewController.xib; sourceTree = "<group>"; };
 		CEC8D16E2E180DAF000EADE4 /* VideoSavedViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSavedViewController.swift; sourceTree = "<group>"; };
@@ -289,7 +312,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CEBF4C3C2E54CD6D00A89687 /* FirebaseMessaging in Frameworks */,
+				CEB105232E576B7000186A92 /* Alamofire in Frameworks */,
 				CE33A63B2DF77CAA00BEB482 /* Pods_Keeper.framework in Frameworks */,
+				CEB105202E575D5900186A92 /* Kingfisher in Frameworks */,
 				CE33A63A2DF77C7400BEB482 /* DJIWidget.framework in Frameworks */,
 				E0404B672D4E964700FE35D2 /* IQKeyboardManagerSwift in Frameworks */,
 				CEA632BA2E3A6EA800A42D37 /* LiveKitComponents in Frameworks */,
@@ -307,6 +333,14 @@
 				EC70DABB5A57E374CE24E529 /* Pods-Keeper.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		CEA531C92E5609A100B4D735 /* google Service */ = {
+			isa = PBXGroup;
+			children = (
+				CEA531CA2E5609B900B4D735 /* GoogleService-Info.plist */,
+			);
+			path = "google Service";
 			sourceTree = "<group>";
 		};
 		CEA632C02E3A9E9200A42D37 /* Live event */ = {
@@ -380,6 +414,23 @@
 			path = Cell;
 			sourceTree = "<group>";
 		};
+		CEBF4C332E54C64B00A89687 /* NotificationRouter */ = {
+			isa = PBXGroup;
+			children = (
+				CEBF4C342E54C66D00A89687 /* NotificationRouter.swift */,
+			);
+			path = NotificationRouter;
+			sourceTree = "<group>";
+		};
+		CEBF4C3D2E54F5E700A89687 /* Live Calling */ = {
+			isa = PBXGroup;
+			children = (
+				CEBF4C3E2E54F60D00A89687 /* NewLiveCallingViewController.swift */,
+				CEBF4C3F2E54F60D00A89687 /* NewLiveCallingViewController.xib */,
+			);
+			path = "Live Calling";
+			sourceTree = "<group>";
+		};
 		CEC209892E032DFF00C5FDA0 /* Service */ = {
 			isa = PBXGroup;
 			children = (
@@ -419,6 +470,7 @@
 		CEE7B0702DDFA7DD00879C48 /* Camera */ = {
 			isa = PBXGroup;
 			children = (
+				CEBF4C3D2E54F5E700A89687 /* Live Calling */,
 				CEA632C02E3A9E9200A42D37 /* Live event */,
 				CEAC3AA02E27D92C0087802C /* Camera Event */,
 				CECE31952E253CD600910272 /* HealthKit manager */,
@@ -460,6 +512,7 @@
 		CEFB59C22E28293500136A83 /* Request */ = {
 			isa = PBXGroup;
 			children = (
+				CEBF4C2F2E54AFD300A89687 /* APIClient+Location.swift */,
 				CEA632BE2E3A733D00A42D37 /* APIClient+Live.swift */,
 				CECB96A02E313292008FD8E0 /* APIClient+Google.swift */,
 				CEFB59C32E28293A00136A83 /* APIClient+User.swift */,
@@ -478,6 +531,7 @@
 		CEFB59C82E282A5E00136A83 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				CEBF4C362E54C8F000A89687 /* KordiisNotification.swift */,
 				CECB96A32E313384008FD8E0 /* Google.swift */,
 				CEFB59C92E282A6300136A83 /* User.swift */,
 			);
@@ -562,6 +616,7 @@
 		E0404AFA2D45252000FE35D2 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				CEBF4C332E54C64B00A89687 /* NotificationRouter */,
 				CEFB59C52E28298300136A83 /* Mappers */,
 				CEC95E7F2E0AFAE7001CEFF4 /* UserDefault */,
 				CEA84E762DF9DE640082337B /* Extension */,
@@ -581,6 +636,7 @@
 				E0404AF42D45252000FE35D2 /* App */,
 				E0404AFA2D45252000FE35D2 /* Resources */,
 				E0404AFB2D45252000FE35D2 /* Info.plist */,
+				CEA531C92E5609A100B4D735 /* google Service */,
 			);
 			path = Keeper;
 			sourceTree = "<group>";
@@ -605,6 +661,10 @@
 		E0404B132D452E0F00FE35D2 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				CEB105262E576E4D00186A92 /* PhotoFileSelectionActionSheet.swift */,
+				CEB1051C2E575CFD00186A92 /* UIImageView+Extension.swift */,
+				CEBF4C382E54CA4B00A89687 /* UIViewController+Extension.swift */,
+				CEBF4C312E54B17000A89687 /* LocationManager.swift */,
 				CEA915862E293D0000B323F0 /* CustomTF.swift */,
 				CEC95E7D2E0AE353001CEFF4 /* UIFonts+Extension.swift */,
 				CEC95E7B2E0AE316001CEFF4 /* UILabel+Extension.swift */,
@@ -881,6 +941,9 @@
 				E0404B662D4E964700FE35D2 /* IQKeyboardManagerSwift */,
 				CEA632B92E3A6EA800A42D37 /* LiveKitComponents */,
 				CEA632BC2E3A6EC500A42D37 /* LiveKit */,
+				CEBF4C3B2E54CD6D00A89687 /* FirebaseMessaging */,
+				CEB1051F2E575D5900186A92 /* Kingfisher */,
+				CEB105222E576B7000186A92 /* Alamofire */,
 			);
 			productName = Keeper;
 			productReference = E0404ACE2D45218600FE35D2 /* Kordiis.app */;
@@ -914,6 +977,9 @@
 				E0404B652D4E964700FE35D2 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 				CEA632B82E3A6EA800A42D37 /* XCRemoteSwiftPackageReference "components-swift" */,
 				CEA632BB2E3A6EC500A42D37 /* XCRemoteSwiftPackageReference "client-sdk-swift" */,
+				CEBF4C3A2E54CD6D00A89687 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				CEB1051E2E575D5900186A92 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				CEB105212E576B7000186A92 /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			productRefGroup = E0404ACF2D45218600FE35D2 /* Products */;
 			projectDirPath = "";
@@ -940,6 +1006,7 @@
 				E0404B3C2D4C524700FE35D2 /* Urbanist-ExtraLight.ttf in Resources */,
 				CED266DE2DE0B3D300D347F0 /* LaunchScreen.storyboard in Resources */,
 				E0404B3D2D4C524700FE35D2 /* Urbanist-ExtraLightItalic.ttf in Resources */,
+				CEA531CB2E5609B900B4D735 /* GoogleService-Info.plist in Resources */,
 				E086A86D2D71D6880011CF1B /* PermissionsAccessViewController.xib in Resources */,
 				CEA9158C2E2962B900B323F0 /* CheckInboxViewController.xib in Resources */,
 				CEC8D1702E180DAF000EADE4 /* VideoSavedViewController.xib in Resources */,
@@ -957,6 +1024,7 @@
 				E091BE8B2D94CA4100941DC7 /* RecordingsTableViewCell.xib in Resources */,
 				E091BE842D94C8F600941DC7 /* RecordingsViewController.xib in Resources */,
 				E0404B432D4C524700FE35D2 /* Urbanist-ThinItalic.ttf in Resources */,
+				CEBF4C402E54F60D00A89687 /* NewLiveCallingViewController.xib in Resources */,
 				E0404B442D4C524700FE35D2 /* Urbanist-BoldItalic.ttf in Resources */,
 				E0ABAA352DBA6B85009A81A0 /* NotificationsViewController.xib in Resources */,
 				E0404B452D4C524700FE35D2 /* Urbanist-LightItalic.ttf in Resources */,
@@ -1050,6 +1118,8 @@
 				E0C518CB2D5E16F6007B9EFB /* OnboardingContactsViewController.swift in Sources */,
 				CEFB59C72E28299700136A83 /* UserDefaultMapper.swift in Sources */,
 				E0404B292D4C51ED00FE35D2 /* FontNames.swift in Sources */,
+				CEB105272E576E5300186A92 /* PhotoFileSelectionActionSheet.swift in Sources */,
+				CEBF4C412E54F60D00A89687 /* NewLiveCallingViewController.swift in Sources */,
 				E070E0D02D6A2A9A005D0A3D /* ProfileViewController.swift in Sources */,
 				E0DF0C162DA78B4D006F0DEB /* BuildFactoryButtons.swift in Sources */,
 				CEE82FBE2DEE3B500000944A /* HUD.swift in Sources */,
@@ -1057,13 +1127,16 @@
 				CEFB59CA2E282A6500136A83 /* User.swift in Sources */,
 				E091BE8C2D94CA4100941DC7 /* RecordingsTableViewCell.swift in Sources */,
 				E00F9E462D5ECBE7005710A2 /* OnboardingAlertViewController.swift in Sources */,
+				CEBF4C372E54C8F600A89687 /* KordiisNotification.swift in Sources */,
 				E0DF0C2B2DB5E8D9006F0DEB /* AddContactsViewController.swift in Sources */,
 				CEC2098C2E032E2B00C5FDA0 /* SubscriptionViewController.swift in Sources */,
 				CEAEA2512E43E64700C8BC35 /* LiveEventCollectionViewCell.swift in Sources */,
 				E0404B192D453A8000FE35D2 /* NavigationHelper.swift in Sources */,
+				CEBF4C352E54C67000A89687 /* NotificationRouter.swift in Sources */,
 				CEC95E832E0AFB6E001CEFF4 /* AuthenticationManagment.swift in Sources */,
 				CEA632C42E3A9EA600A42D37 /* LiveEventViewController.swift in Sources */,
 				E086A8682D71CF9D0011CF1B /* PermissionsHelper.swift in Sources */,
+				CEBF4C302E54AFDB00A89687 /* APIClient+Location.swift in Sources */,
 				E06FAAFD2D57CD5100D6B4C5 /* OnboardingStartViewController.swift in Sources */,
 				E0ABAA202DBA6583009A81A0 /* DeleteContactAlertViewController.swift in Sources */,
 				E046F2862D5D63AF00704681 /* OnboardingCameraViewController.swift in Sources */,
@@ -1084,10 +1157,12 @@
 				CEA9158B2E2962B900B323F0 /* CheckInboxViewController.swift in Sources */,
 				E086A86C2D71D6880011CF1B /* PermissionsAccessViewController.swift in Sources */,
 				CECE31972E253CE900910272 /* HealthKitManager.swift in Sources */,
+				CEBF4C322E54B17400A89687 /* LocationManager.swift in Sources */,
 				CED266E22DE0F44600D347F0 /* Test.swift in Sources */,
 				CEA632BF2E3A734100A42D37 /* APIClient+Live.swift in Sources */,
 				CEFB59BF2E28284500136A83 /* APIClient.swift in Sources */,
 				E0ABAA2E2DBA68AB009A81A0 /* DeleteAccountViewController.swift in Sources */,
+				CEBF4C392E54CA5400A89687 /* UIViewController+Extension.swift in Sources */,
 				E091BE852D94C8F600941DC7 /* RecordingsViewController.swift in Sources */,
 				CEAAD5082DE501230069FBBE /* CircularRecoirder.swift in Sources */,
 				E0404B0B2D45279000FE35D2 /* SplashView.swift in Sources */,
@@ -1102,6 +1177,7 @@
 				CEADB2AE2E1D61B700031286 /* StartingEventCheckViewController.swift in Sources */,
 				E0404B5E2D4D8AE900FE35D2 /* LoginView.swift in Sources */,
 				CECE31992E253E6800910272 /* HealthInformation.swift in Sources */,
+				CEB1051D2E575D0700186A92 /* UIImageView+Extension.swift in Sources */,
 				E0404B1D2D453CB400FE35D2 /* AuthorizationView.swift in Sources */,
 				CECB96A42E313386008FD8E0 /* Google.swift in Sources */,
 				E0404B092D45276500FE35D2 /* SplashViewController.swift in Sources */,
@@ -1136,7 +1212,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Keeper/Keeper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = EUARY92ECY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1146,6 +1222,9 @@
 				INFOPLIST_KEY_NSContactsUsageDescription = "Kordiis needs access to your contacts to sync and enhance your app experience. This allows us to:\n\nIdentify and connect with your registered contacts easily.\nPersonalize your interactions within the app.\n\nYour privacy is important to us; this information will only be used for the purposes stated above.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Kordiis needs access to your motion and fitness data to detect changes in speed and monitor potential collisions. This allows us to:\n\nAccurately track sudden movements or impacts.\nEnhance safety features and provide timely alerts.\n\nYour privacy is important to us; this data will only be used to support these functionalities.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Kordiis needs access to your motion and fitness data to detect changes in speed and monitor potential collisions. This allows us to:\n";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Kordiis needs access to your location ";
+				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "Kordiis needs access to your location ";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Kordiis needs access to your location ";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Kordiis needs access microphone to enable video recording and enhance your app functionality. This allows us to:\n\nRecord and store videos directly from your device.\nEnsure seamless functionality of key features.\n\nYour privacy is important to us; these permissions will only be used as needed for the app’s features.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Kordiis need access to save your video in moment of crash";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Kordiis needs access to save a video in the moment of accident";
@@ -1176,7 +1255,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Keeper/Keeper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = EUARY92ECY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1186,6 +1265,9 @@
 				INFOPLIST_KEY_NSContactsUsageDescription = "Kordiis needs access to your contacts to sync and enhance your app experience. This allows us to:\n\nIdentify and connect with your registered contacts easily.\nPersonalize your interactions within the app.\n\nYour privacy is important to us; this information will only be used for the purposes stated above.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Kordiis needs access to your motion and fitness data to detect changes in speed and monitor potential collisions. This allows us to:\n\nAccurately track sudden movements or impacts.\nEnhance safety features and provide timely alerts.\n\nYour privacy is important to us; this data will only be used to support these functionalities.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Kordiis needs access to your motion and fitness data to detect changes in speed and monitor potential collisions. This allows us to:\n";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Kordiis needs access to your location ";
+				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "Kordiis needs access to your location ";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Kordiis needs access to your location ";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Kordiis needs access microphone to enable video recording and enhance your app functionality. This allows us to:\n\nRecord and store videos directly from your device.\nEnsure seamless functionality of key features.\n\nYour privacy is important to us; these permissions will only be used as needed for the app’s features.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Kordiis need access to save your video in moment of crash";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Kordiis needs access to save a video in the moment of accident";
@@ -1367,6 +1449,30 @@
 				minimumVersion = 2.6.1;
 			};
 		};
+		CEB1051E2E575D5900186A92 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.5.0;
+			};
+		};
+		CEB105212E576B7000186A92 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.10.2;
+			};
+		};
+		CEBF4C3A2E54CD6D00A89687 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.1.0;
+			};
+		};
 		E0404B652D4E964700FE35D2 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/hackiftekhar/IQKeyboardManager.git";
@@ -1387,6 +1493,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = CEA632BB2E3A6EC500A42D37 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
 			productName = LiveKit;
+		};
+		CEB1051F2E575D5900186A92 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CEB1051E2E575D5900186A92 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		CEB105222E576B7000186A92 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CEB105212E576B7000186A92 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		CEBF4C3B2E54CD6D00A89687 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CEBF4C3A2E54CD6D00A89687 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
 		};
 		E0404B662D4E964700FE35D2 /* IQKeyboardManagerSwift */ = {
 			isa = XCSwiftPackageProductDependency;

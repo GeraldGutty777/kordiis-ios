@@ -15,6 +15,11 @@ extension Notification.Name {
     static var buttonCameraPress: Notification.Name = Notification.Name("BUTTON_CAMERA_PRESS")
     static var buttonCameraFinish: Notification.Name = Notification.Name("BUTTON_CAMERA_FINISH")
     static var buttonCameraLongPress: Notification.Name = Notification.Name("BUTTON_CAMERA_LONG_PRESS")
+//    static var notificationPress: Notification.Name = Notification.Name("NOTIFICATION_PRESS")
+}
+
+extension NSNotification.Name {
+    static var notificationPress = NSNotification.Name("NOTIFICATION_PRESS")
 }
 
 final class PhoneHealthManager {

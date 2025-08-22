@@ -95,6 +95,14 @@ final class RegisterView: UIView, RegisterViewProtocol {
         return label
     }()
 
+    lazy private var picture: UIButton = {
+        let imageView = UIButton(frame: .zero)
+//        imageView.contentMode = .scaleAspectFit
+        imageView.translatesAutoresizingMaskIntoConstraints = true
+        imageView.setImage(.permissionUserIc, for: .normal)
+        return imageView
+    }()
+
     lazy private var nameTitleLabel: UILabel = {
         let label = UILabel(frame: .zero)
         label.text = "TITLE_NAME".localized
@@ -337,6 +345,13 @@ final class RegisterView: UIView, RegisterViewProtocol {
             freeTrialLabel.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
             freeTrialLabel.bottomAnchor.constraint(equalTo: dataStackView.topAnchor, constant: -32),
         ])
+
+//        NSLayoutConstraint.activate([
+//            picture.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
+//            picture.bottomAnchor.constraint(equalTo: dataStackView.topAnchor, constant: -32),
+//            picture.heightAnchor.constraint(equalToConstant: 40),
+//            picture.widthAnchor.constraint(equalToConstant: 40),
+//        ])
 
         NSLayoutConstraint.activate([
             dataStackView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),

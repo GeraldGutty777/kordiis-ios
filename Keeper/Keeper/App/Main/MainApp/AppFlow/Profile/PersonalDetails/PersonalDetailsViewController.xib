@@ -10,12 +10,13 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PersonalDetailsViewController" customModule="Keeper" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PersonalDetailsViewController" customModule="Kordiis" customModuleProvider="target">
             <connections>
                 <outlet property="containerBottomView" destination="WJb-0S-TuR" id="069-Dd-Opi"/>
                 <outlet property="emailTF" destination="gwO-ZF-meG" id="MFE-e2-lDd"/>
                 <outlet property="lastnameTF" destination="Doi-Bo-gZ0" id="gCP-da-7ff"/>
                 <outlet property="nameTF" destination="3Gb-l4-ptm" id="GJD-P1-lpj"/>
+                <outlet property="picture" destination="v1I-5s-gbt" id="NUB-h2-sxB"/>
                 <outlet property="recContainerView" destination="5BW-mB-bha" id="tD3-ri-DhU"/>
                 <outlet property="recInsideView" destination="xbQ-6S-Ep0" id="7ly-Px-nx9"/>
                 <outlet property="sleepContainerView" destination="xFF-cF-T5J" id="KPB-LU-dje"/>
@@ -47,6 +48,13 @@
                                         <constraint firstAttribute="width" constant="120" id="ee9-5f-RAq"/>
                                     </constraints>
                                 </imageView>
+                                <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IaO-pe-Lz3">
+                                    <rect key="frame" x="159" y="347" width="75" height="35"/>
+                                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                    <connections>
+                                        <action selector="pickButtonAction:" destination="-1" eventType="touchUpInside" id="cGW-z8-fvz"/>
+                                    </connections>
+                                </button>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="meq-Fc-aRs">
                                     <rect key="frame" x="16" y="168" width="361" height="274"/>
                                     <subviews>
@@ -156,10 +164,10 @@
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Mav-CW-WaT">
-                                    <rect key="frame" x="16" y="458" width="361" height="120"/>
+                                    <rect key="frame" x="16" y="458" width="361" height="180"/>
                                     <subviews>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="R2j-Bx-izt">
-                                            <rect key="frame" x="0.0" y="0.0" width="361" height="55"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="361" height="53.333333333333336"/>
                                             <inset key="contentEdgeInsets" minX="20" minY="0.0" maxX="0.0" maxY="0.0"/>
                                             <inset key="titleEdgeInsets" minX="20" minY="0.0" maxX="0.0" maxY="0.0"/>
                                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
@@ -171,7 +179,7 @@
                                             </connections>
                                         </button>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Mrs-47-77U">
-                                            <rect key="frame" x="0.0" y="65" width="361" height="55"/>
+                                            <rect key="frame" x="0.0" y="63.333333333333371" width="361" height="53.333333333333343"/>
                                             <color key="backgroundColor" red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="0.084422831632653059" colorSpace="calibratedRGB"/>
                                             <inset key="contentEdgeInsets" minX="20" minY="0.0" maxX="0.0" maxY="0.0"/>
                                             <inset key="titleEdgeInsets" minX="20" minY="0.0" maxX="0.0" maxY="0.0"/>
@@ -188,17 +196,31 @@
                                                 <action selector="deleteAccountTapped" destination="-1" eventType="touchUpInside" id="rIN-6s-XTj"/>
                                             </connections>
                                         </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GZa-yV-ga2">
+                                            <rect key="frame" x="0.0" y="126.66666666666661" width="361" height="53.333333333333329"/>
+                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                            <state key="normal" title="Save user">
+                                                <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </state>
+                                            <connections>
+                                                <action selector="saveButtonAction:" destination="-1" eventType="touchUpInside" id="Yn0-Hm-Xw5"/>
+                                            </connections>
+                                        </button>
                                     </subviews>
                                     <constraints>
-                                        <constraint firstAttribute="height" constant="120" id="hIL-qR-chC"/>
+                                        <constraint firstAttribute="height" constant="180" id="hIL-qR-chC"/>
                                     </constraints>
                                 </stackView>
                             </subviews>
                             <constraints>
                                 <constraint firstItem="Mav-CW-WaT" firstAttribute="top" secondItem="meq-Fc-aRs" secondAttribute="bottom" constant="16" id="2AY-KO-Qu4"/>
+                                <constraint firstItem="IaO-pe-Lz3" firstAttribute="trailing" secondItem="v1I-5s-gbt" secondAttribute="trailing" id="4fc-ji-Foo"/>
                                 <constraint firstItem="v1I-5s-gbt" firstAttribute="centerX" secondItem="hFV-dv-q61" secondAttribute="centerX" id="74D-Zh-Qwn"/>
+                                <constraint firstItem="IaO-pe-Lz3" firstAttribute="bottom" secondItem="v1I-5s-gbt" secondAttribute="bottom" id="CRQ-4f-jnQ"/>
                                 <constraint firstItem="meq-Fc-aRs" firstAttribute="top" secondItem="v1I-5s-gbt" secondAttribute="bottom" constant="32" id="Hkw-WK-U54"/>
                                 <constraint firstItem="Mav-CW-WaT" firstAttribute="leading" secondItem="hFV-dv-q61" secondAttribute="leading" constant="16" id="NP6-GT-IXs"/>
+                                <constraint firstItem="IaO-pe-Lz3" firstAttribute="top" secondItem="v1I-5s-gbt" secondAttribute="top" id="Oc4-xc-mVA"/>
+                                <constraint firstItem="IaO-pe-Lz3" firstAttribute="leading" secondItem="v1I-5s-gbt" secondAttribute="leading" id="WgM-cp-Iaf"/>
                                 <constraint firstItem="v1I-5s-gbt" firstAttribute="top" secondItem="hFV-dv-q61" secondAttribute="top" constant="16" id="Z1o-n7-2MZ"/>
                                 <constraint firstAttribute="bottom" secondItem="Mav-CW-WaT" secondAttribute="bottom" constant="8" id="Zva-f4-85p"/>
                                 <constraint firstAttribute="trailing" secondItem="Mav-CW-WaT" secondAttribute="trailing" constant="16" id="aE4-Td-Hu6"/>
@@ -213,7 +235,7 @@
                                 <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5KM-7A-Hh1">
                                     <rect key="frame" x="190.33333333333337" y="12" width="186.66666666666663" height="32"/>
                                     <subviews>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="AVAILABLE_STORAGE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="POQ-kn-prb" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="AVAILABLE_STORAGE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="POQ-kn-prb" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                             <rect key="frame" x="8" y="7" width="170.66666666666666" height="18"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <color key="textColor" name="white80"/>
@@ -249,7 +271,7 @@
                                                 <constraint firstItem="xbQ-6S-Ep0" firstAttribute="leading" secondItem="5BW-mB-bha" secondAttribute="leading" constant="4" id="iT3-rd-aUu"/>
                                             </constraints>
                                         </view>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="SLEEP_RECORDING" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pvy-EV-Bga" customClass="LocalizedLabel" customModule="Keeper" customModuleProvider="target">
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="SLEEP_RECORDING" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pvy-EV-Bga" customClass="LocalizedLabel" customModule="Kordiis" customModuleProvider="target">
                                             <rect key="frame" x="32" y="5.9999999999999982" width="153.33333333333334" height="20.333333333333329"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <color key="textColor" name="white80"/>
@@ -327,7 +349,7 @@
             <color red="0.94901960784313721" green="0.95686274509803926" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemRedColor">
-            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

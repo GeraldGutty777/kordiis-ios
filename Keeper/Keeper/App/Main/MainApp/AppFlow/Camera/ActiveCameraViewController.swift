@@ -39,6 +39,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
     @IBOutlet weak var sleepSwitch: UISwitch!
 
+    private let locationManager = LocationManager()
     private let viewModel = CameraViewModel()
 
     private var circularWriter = CircularAssetWriter()
@@ -72,16 +73,27 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         checkFirstTime()
         viewModel.startSimulation()
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 7, execute: {
-//            self.viewModel.setTestValueInHealthKit()
-//            let vc = CameraEventViewController()
-            if User.current?.email == "nacho2@test.com" {
-                let vc = LiveEventViewController()
-                vc.modalPresentationStyle = .fullScreen
-                self.present(vc, animated: true)
-                self.cancelAll()
-            }
-        })
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 7, execute: {
+//            let vc =  NewLiveCallingViewController()
+//            vc.showCall = {
+//                self.viewModel.eventActive = false
+//                let vc = LiveEventViewController(roomName: User.current?.email, currentType: .smart)
+//                vc.delegate = self
+//                vc.modalPresentationStyle = .fullScreen
+//                self.present(vc, animated: true)
+//                self.cancelAll()
+//            }
+//            vc.modalPresentationStyle = .fullScreen
+//            self.present(vc, animated: true)
+//        })
+
+        Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in
+            guard let location = self.locationManager.location else { return }
+            APIClient
+                .Location
+                .UpdateLocation(latitude: location.latitude, longitude: location.longitude)
+                .dispatch { _ in }
+        }
     }
 
     private func checkFirstTime() {
@@ -248,7 +260,48 @@ extension ActiveCameraViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(showEventCheck), name: .showActiveEvent, object: nil)
 
         NotificationCenter.default.addObserver(self, selector: #selector(cancelAll), name: .cancelAll, object: nil)
+
+//        NotificationCenter.default.addObserver(self, selector: #selector(pushPressed), name: .notificationPress, object: nil)
+        
+        NotificationCenter.default.addObserver(forName: .notificationPress, object: nil, queue: .main) { notif in
+            guard let roomName = notif.userInfo?["room"] as? String else { return }
+            let vc =  NewLiveCallingViewController()
+            vc.showCall = {
+                self.viewModel.eventActive = false
+                let vc = LiveEventViewController(roomName: roomName, currentType: .smart)
+                vc.delegate = self
+                vc.modalPresentationStyle = .fullScreen
+                self.present(vc, animated: true)
+                self.cancelAll()
+            }
+            
+//            do {
+//                let jsonData = try JSONSerialization.data(withJSONObject: notif.userInfo, options: [])
+//                let decodedObject = try JSONDecoder().decode(KordiisNotification.self, from: jsonData)
+//                vc.notif = decoded
+//            }
+//            vc.notif = notif.userInfo
+            vc.name = notif.userInfo?["User_fullname"] as? String
+            vc.image = notif.userInfo?["User_profile_picture"] as? String
+            vc.modalPresentationStyle = .fullScreen
+            self.present(vc, animated: true)
+        }
     }
+
+//    @objc private func pushPressed(_ notification: Notification) {
+//        guard let roomName = notification.userInfo?["room"] as? String else { return }
+//        let vc =  NewLiveCallingViewController()
+//        vc.showCall = {
+//            self.viewModel.eventActive = false
+//            let vc = LiveEventViewController(roomName: roomName, currentType: .smart)
+//            vc.delegate = self
+//            vc.modalPresentationStyle = .fullScreen
+//            self.present(vc, animated: true)
+//            self.cancelAll()
+//        }
+//        vc.modalPresentationStyle = .fullScreen
+//        self.present(vc, animated: true)
+//    }
 
     @objc private func cancelAll() {
         viewModel.isRecording = false
@@ -382,8 +435,7 @@ extension ActiveCameraViewController {
 extension ActiveCameraViewController: StartingEventCheckViewControllerDelegate {
     func showEvent() {
         viewModel.eventActive = false
-//        let vc = CameraEventViewController()
-        let vc = LiveEventViewController()
+        let vc = LiveEventViewController(roomName: User.current?.email, currentType: .smart)
         vc.delegate = self
         vc.modalPresentationStyle = .fullScreen
         self.present(vc, animated: true)
@@ -412,6 +464,9 @@ extension ActiveCameraViewController: LiveEventViewControllerDelegate {
         stopTimer()
         let vc = VideoSavedViewController(urls: urlSaved)
         vc.modalPresentationStyle = .overFullScreen
+        vc.updateCurrentLive = {
+            self.resetPreview()
+        }
         self.present(vc, animated: true)
         urlSaved = []
     }

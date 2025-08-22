@@ -14,22 +14,29 @@ class VideoSavedViewController: BaseViewController {
     @IBOutlet weak var backgroundBottomView: UIView!
     
     private let urlSaved: [URL]
-    
+
+    var updateCurrentLive: (() -> Void)?
+
     init(urls: [URL]) {
         urlSaved = urls
         super.init(nibName: nil, bundle: nil)
     }
-    
+
     @MainActor required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
         backgroundBottomView.addLightBlurStyle()
-        
+
         getTokenApi()
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        updateCurrentLive?()
     }
 
     private func getTokenApi() {
@@ -62,7 +69,7 @@ class VideoSavedViewController: BaseViewController {
 //                        print("❌ Error al subir video:", error.localizedDescription)
 //                    }
 //                }
-                
+
                 // acoplar consecutivamente 2 videos
 
                 guard let urlFront = self.urlSaved.last else { return }

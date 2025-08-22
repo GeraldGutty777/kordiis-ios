@@ -573,4 +573,7 @@ final class CameraViewModel {
             }
         }
     }
+
+    func updateLocation() {
+    }
 }

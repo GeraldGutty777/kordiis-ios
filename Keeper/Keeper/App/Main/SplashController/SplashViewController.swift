@@ -17,6 +17,7 @@ class SplashViewController: BaseViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        APIClient.Authentication.RegisterDeviceToken(userID: User.current?.id).dispatch { _ in }
     }
 
     override func viewWillAppear(_ animated: Bool) {
