@@ -100,12 +100,14 @@ class LiveEventViewController: BaseViewController {
     private func prepareRooom() {
         let roomName: String = roomName
         let identity: String = User.current?.email ?? ""
-        APIClient.Live.GetToken(roomName: roomName, identity: identity, type: roomName == identity ? currentType : nil)
+        HUD.show()
+        APIClient.Live.GetToken(roomName: roomName, identity: identity, type: roomName == identity ? currentType : currentType)
             .dispatch { result in
+                HUD.dismiss()
                 switch result {
                 case .success(let success):
                     let token = success.token ?? ""
-                    let url = "https://infinixsoft-dev-w8bs6qch.livekit.cloud?access_token=\(token)&auto_subscribe=1&sdk=iOS&version=2.15.4&protocol=16"
+                    let url = "https://kordiis-gbvfz4zh.livekit.cloud?access_token=\(token)&auto_subscribe=1&sdk=iOS&version=2.15.4&protocol=16"
                     self.generateSecondRoom(url: url, token: token)
                 case .failure(let failure):
                     print(failure.localizedDescription)
@@ -284,14 +286,16 @@ class LiveEventViewController: BaseViewController {
     @IBAction func closeButtonAction(_ sender: Any) {
         if !isParticipant() {
             let identity: String = User.current?.email ?? ""
-            APIClient.Live.KickLive(roomName: roomName, identity: identity).dispatch { result in
+            HUD.show()
+            APIClient.Live.KickLive(roomName: roomName, identity: identity).dispatch { [weak self] result in
+                HUD.dismiss()
                 Task {
-                    await self.room.disconnect()
+                    await self?.room.disconnect()
                 }
-                self.dismiss(animated: true) {
-                    self.delegate?.resetPreview()
-                    self.cleanup()
-                    self.delegate?.showVideoSaved()
+                self?.dismiss(animated: true) {
+                    self?.delegate?.resetPreview()
+                    self?.cleanup()
+                    self?.delegate?.showVideoSaved()
                 }
             }
         } else {

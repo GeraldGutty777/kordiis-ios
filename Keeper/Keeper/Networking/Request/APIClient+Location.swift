@@ -20,6 +20,7 @@ extension APIClient.Location {
 
         var method: HTTPMethod { return .post }
         var path: String { "update_location" }
+        var log: Bool = false
 
         var parameters: [String : Any?]? {
             return [

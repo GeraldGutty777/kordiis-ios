@@ -7,7 +7,6 @@
 
 import Foundation
 import FirebaseMessaging
-import Alamofire
 import UIKit
 
 extension APIClient {
@@ -22,6 +21,7 @@ extension APIClient.Authentication {
         var lastName: String?
         var email: String?
         var password: String?
+        var picture: String?
 
         var method: HTTPMethod { return .post }
         var path: String { "register" }
@@ -32,6 +32,7 @@ extension APIClient.Authentication {
                 "last_name" : lastName,
                 "email" : email,
                 "password" : password,
+                "profile_picture" : picture,
             ]
         }
     }
@@ -56,25 +57,26 @@ extension APIClient.Authentication {
     struct EditProfile: APIRequest {
         typealias ResponseType = User
 
-        var fullName:       String?
-        var email:          String?
+        var id:             String?
+        var name:           String?
+        var lastname:       String?
         var phoneNumber:    String?
-        var profilePicture: String?
-        var bannerPicture:  String?
-        var gender:         String?
+        var picture:        String?
+        var terms:          Bool?
+        var policy:         Bool?
 
         var method: HTTPMethod { return .post }
         var path: String { "edit_user" }
 
         var parameters: [String : Any?]? {
             return [
-                "fullname"        : fullName,
-                "email"           : email,
-                "phone_number"    : phoneNumber,
-                "profile_picture" : profilePicture,
-                "banner_picture"  : bannerPicture,
-                "gender"          : gender
-                
+                "id"                : id,
+                "first_name"        : name,
+                "last_name"         : lastname,
+                "phone_number"      : phoneNumber,
+                "profile_picture"   : picture,
+                "terms"             : terms,
+                "policy"            : policy,
             ]
         }
     }
@@ -121,59 +123,35 @@ extension APIClient.Authentication {
         }
     }
 
-    static func EditUser(
-        userID: String? = nil,
-        name: String? = nil,
-        lastname: String? = nil,
-        picture: String? = nil,
-        completion: ((_ user: User?, _ error: Error?) -> Void)? ) {
+    struct ChangePassword: APIRequest {
+        typealias ResponseType = GenericResponse
 
-        let url = APIClient.BASE_URL + "edit_user"
-            let headers: HTTPHeaders = [ "Content-Type": "multipart/form-data",
-                                         "Authorization" : "\(User.current?.accessToken ?? "")" ]
+        var currentPassword: String?
+        var newPassword: String?
 
-        AF.upload(multipartFormData: { mfd in
+        var method: HTTPMethod { return .post }
+        var path: String { "edit_password" }
 
-            if let dataID = userID?.data(using: .utf8) {
-                mfd.append(dataID, withName: "id")
-            }
+        var parameters: [String : Any?]? {
+            return [
+                "current_password"  : currentPassword,
+                "new_password"      : newPassword,
+            ]
+        }
+    }
 
-            if let dataName = name?.data(using: .utf8) {
-                mfd.append(dataName, withName: "first_name")
-            }
-            
-            if let dataName = lastname?.data(using: .utf8) {
-                mfd.append(dataName, withName: "last_name")
-            }
+    struct DeleteAccount: APIRequest {
+        typealias ResponseType = GenericResponse
 
-            if let picture {
-                    if let imageData = Data(base64Encoded: picture, options: .ignoreUnknownCharacters),
-                       let image = UIImage(data: imageData),
-                       let jpegData = image.jpegData(compressionQuality: 1) {
-                        mfd.append(jpegData, withName: "photos", fileName: "image.jpg", mimeType: "image/jpeg")
-                    } else {
-                        print("Failed to process image")
-                    }
-            }
+        var email: String?
 
-        }, to: url, method: .post, headers: headers)
-        .responseData { (result) in
-            switch result.result {
-            case .success(let upload):
-                let decoder = JSONDecoder()
-                do {
-                    let user = try decoder.decode(User.self, from: upload)
-                    if user.id != nil {
-                        completion?(user, nil)
-                    } else {
-                        completion?(nil, nil)
-                    }
-                } catch {
-                    print("parsing error")
-                    completion?(nil, nil)
-                }
-            case .failure(_) : break
-            }
+        var method: HTTPMethod { return .delete }
+        var path: String { "forgot_password" }
+        
+        var parameters: [String : Any?]? {
+            return [
+                "email" : email,
+            ]
         }
     }
 }

@@ -32,6 +32,7 @@ final class CameraViewModel {
 
     var isRecording = false
     var isRecordingSingleVideo = false
+    var cameraWasActived = false
 
     var assetWriter: AssetWriter?
 
@@ -320,19 +321,19 @@ final class CameraViewModel {
         return true
     }
 
-    let cameraPermission = {
+    func cameraPermission() -> Bool {
         AVCaptureDevice.authorizationStatus(for: .video) == .authorized
-    }()
-    let audioPermission = {
+    }
+    func audioPermission() -> Bool {
         AVAudioSession.sharedInstance().recordPermission == .granted
-    }()
-    let contactPermission = {
+    }
+    func contactPermission() -> Bool {
         if #available(iOS 18.0, *) {
-            CNContactStore.authorizationStatus(for: .contacts) == .authorized || CNContactStore.authorizationStatus(for: .contacts) == .limited
+            return CNContactStore.authorizationStatus(for: .contacts) == .authorized || CNContactStore.authorizationStatus(for: .contacts) == .limited
         } else {
-            CNContactStore.authorizationStatus(for: .contacts) == .authorized
+            return CNContactStore.authorizationStatus(for: .contacts) == .authorized
         }
-    }()
+    }
     func healthPermission() -> Bool {
         if HKHealthStore.isHealthDataAvailable() {
             let permissionType = HKQuantityType.quantityType(forIdentifier: .heartRate)!
@@ -340,19 +341,19 @@ final class CameraViewModel {
             return status == .sharingAuthorized
         } else { return false }
     }
-    let libraryPermission = {
+    func libraryPermission() -> Bool {
         PHPhotoLibrary.authorizationStatus(for: .addOnly) == .authorized
-    }()
+    }
 
     func checkPermissions() -> Bool {
-        return cameraPermission && audioPermission && contactPermission && healthPermission() && libraryPermission
+        return cameraPermission() && audioPermission() && contactPermission() && healthPermission() && libraryPermission()
     }
 
     func searchAuthorize() {
         checkCameraPermission()
     }
 
-    private func checkCameraPermission() {
+    func checkCameraPermission() {
         let status = AVCaptureDevice.authorizationStatus(for: .video)
         switch status {
         case .authorized:
@@ -536,7 +537,7 @@ final class CameraViewModel {
 
             if let result = results?[0], let data = result as? HKQuantitySample, let unit = self?.unit {
                 let latestHR = data.quantity.doubleValue(for: unit)
-                print("Latest Hr: \(latestHR) BMP")
+//                print("Latest Hr: \(latestHR) BMP")
                 if latestHR > 140 {
                     self?.eventActive = true
 //                    self?.setValueInHealthKit()

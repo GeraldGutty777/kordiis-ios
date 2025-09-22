@@ -11,6 +11,7 @@ protocol RegisterViewDelegate: AnyObject {
     func createAccountTapped(firstname: String, lastname: String, email: String, password: String)
     func signUpGoogleTapped()
     func loginTapped()
+    func addPictureTapped()
 }
 
 protocol RegisterViewProtocol: AnyObject {
@@ -96,11 +97,12 @@ final class RegisterView: UIView, RegisterViewProtocol {
     }()
 
     lazy private var picture: UIButton = {
-        let imageView = UIButton(frame: .zero)
-//        imageView.contentMode = .scaleAspectFit
-        imageView.translatesAutoresizingMaskIntoConstraints = true
-        imageView.setImage(.permissionUserIc, for: .normal)
-        return imageView
+        let button = UIButton(frame: .zero)
+        button.setImage(.icOptionCamera, for: .normal)
+        button.layer.cornerRadius = 50
+        button.layer.borderWidth = 1
+        button.layer.borderColor = UIColor.white.cgColor
+        return button
     }()
 
     lazy private var nameTitleLabel: UILabel = {
@@ -265,11 +267,13 @@ final class RegisterView: UIView, RegisterViewProtocol {
         setupConstraints()
         setupStyles()
         setupActions()
+        setupObserver()
     }
 
     private func setupConstraints() {
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         containerView.translatesAutoresizingMaskIntoConstraints = false
+        picture.translatesAutoresizingMaskIntoConstraints = false
         dataStackView.translatesAutoresizingMaskIntoConstraints = false
         containerNameView.translatesAutoresizingMaskIntoConstraints = false
         containerLastNameView.translatesAutoresizingMaskIntoConstraints = false
@@ -295,7 +299,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
 
         self.addSubviews([backgroundImageView, scrollView])
         scrollView.addSubview(containerView)
-        containerView.addSubviews([appImageView, signUpTitleLabel, freeTrialLabel, dataStackView, createAccountButton, googleButton, accountLabel, accountButton])
+        containerView.addSubviews([appImageView, picture, signUpTitleLabel, freeTrialLabel, dataStackView, createAccountButton, googleButton, accountLabel, accountButton])
         dataStackView.addArrangeSubviews([containerDataNameView, containerDataLastNameView, containerDataEmailView, containerDataPasswordView])
         containerDataNameView.addSubviews([nameTitleLabel, containerNameView])
         containerDataLastNameView.addSubviews([lastnameTitleLabel, containerLastNameView])
@@ -343,15 +347,15 @@ final class RegisterView: UIView, RegisterViewProtocol {
 
         NSLayoutConstraint.activate([
             freeTrialLabel.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
-            freeTrialLabel.bottomAnchor.constraint(equalTo: dataStackView.topAnchor, constant: -32),
+            freeTrialLabel.bottomAnchor.constraint(equalTo: picture.topAnchor, constant: -16),
         ])
 
-//        NSLayoutConstraint.activate([
-//            picture.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
-//            picture.bottomAnchor.constraint(equalTo: dataStackView.topAnchor, constant: -32),
-//            picture.heightAnchor.constraint(equalToConstant: 40),
-//            picture.widthAnchor.constraint(equalToConstant: 40),
-//        ])
+        NSLayoutConstraint.activate([
+            picture.bottomAnchor.constraint(equalTo: dataStackView.topAnchor, constant: -16),
+            picture.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+            picture.heightAnchor.constraint(equalToConstant: 100),
+            picture.widthAnchor.constraint(equalToConstant:  100),
+        ])
 
         NSLayoutConstraint.activate([
             dataStackView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 16),
@@ -490,13 +494,18 @@ final class RegisterView: UIView, RegisterViewProtocol {
         containerPasswordView.layer.borderWidth = 1
         googleButton.layer.borderWidth = 1
     }
-    
+
     private func setupActions() {
         createAccountButton.addTarget(self, action: #selector(createAccountButtonPressed), for: .touchUpInside)
         googleButton.addTarget(self, action: #selector(signUpGoogleButtonPressed), for: .touchUpInside)
         accountButton.addTarget(self, action: #selector(accountLoginButtonPressed), for: .touchUpInside)
+        picture.addTarget(self, action: #selector(addPictureButtonPress), for: .touchUpInside)
     }
-    
+
+    private func setupObserver() {
+        
+    }
+
     @objc private func textFieldDidChange(_ textField: UITextField) {
         if textField == nameTextField || textField == lastnameTextField {
             presenter?.updateName(textField.text ?? "")
@@ -506,7 +515,7 @@ final class RegisterView: UIView, RegisterViewProtocol {
             presenter?.updatePassword(textField.text ?? "")
         }
     }
-    
+
     @objc private func createAccountButtonPressed() {
         guard let firstname = nameTextField.text,
                 let lastname = lastnameTextField.text,
@@ -514,13 +523,22 @@ final class RegisterView: UIView, RegisterViewProtocol {
                 let password = passwordTextField.text else { return }
         delegate?.createAccountTapped(firstname: firstname, lastname: lastname, email: email.lowercased(), password: password)
     }
-    
+
     @objc private func signUpGoogleButtonPressed() {
         delegate?.signUpGoogleTapped()
     }
-    
+
     @objc private func accountLoginButtonPressed() {
         delegate?.loginTapped()
     }
-    
+
+    @objc private func addPictureButtonPress() {
+        delegate?.addPictureTapped()
+    }
+
+    func setupImage(image: UIImage) {
+        picture.setImage(image, for: .normal)
+        picture.layer.cornerRadius = picture.bounds.height / 2
+        picture.clipsToBounds = true
+    }
 }

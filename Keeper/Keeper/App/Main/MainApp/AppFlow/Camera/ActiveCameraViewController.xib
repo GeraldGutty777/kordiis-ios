@@ -39,15 +39,15 @@
                     <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                 </imageView>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="HA2-wh-Q7z">
-                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                    <rect key="frame" x="16" y="0.0" width="343" height="667"/>
                     <subviews>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="EBL-dS-c4C" customClass="ViewPreview" customModule="Kordiis" customModuleProvider="target">
-                            <rect key="frame" x="0.0" y="0.0" width="375" height="333.5"/>
+                        <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="EBL-dS-c4C" customClass="ViewPreview" customModule="Kordiis" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="333.5"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </view>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kTI-Kw-vHR" customClass="ViewPreview" customModule="Kordiis" customModuleProvider="target">
-                            <rect key="frame" x="0.0" y="333.5" width="375" height="333.5"/>
+                        <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kTI-Kw-vHR" customClass="ViewPreview" customModule="Kordiis" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="333.5" width="343" height="333.5"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </view>
                     </subviews>
@@ -433,10 +433,10 @@
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="QmU-tV-aB3" secondAttribute="trailing" id="0JB-G1-muH"/>
-                <constraint firstItem="HA2-wh-Q7z" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="1ZA-Yw-kNi"/>
+                <constraint firstItem="HA2-wh-Q7z" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="1ZA-Yw-kNi"/>
                 <constraint firstItem="LQa-40-7UB" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="41Y-hM-5De"/>
                 <constraint firstItem="kr5-Xe-YBH" firstAttribute="centerX" secondItem="2B5-BE-yjQ" secondAttribute="centerX" id="8bY-7R-pil"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="HA2-wh-Q7z" secondAttribute="trailing" id="GO5-oK-04P"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="HA2-wh-Q7z" secondAttribute="trailing" constant="16" id="GO5-oK-04P"/>
                 <constraint firstItem="G6X-Z8-tMX" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="IeX-KE-ybh"/>
                 <constraint firstItem="2B5-BE-yjQ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="JEn-re-zNN"/>
                 <constraint firstItem="Cqe-HY-kaF" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="L8p-QJ-ovl"/>

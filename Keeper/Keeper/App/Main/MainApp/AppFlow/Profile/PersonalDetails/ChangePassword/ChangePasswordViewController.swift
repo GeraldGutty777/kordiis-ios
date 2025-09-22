@@ -14,7 +14,7 @@ class ChangePasswordViewController: BaseViewController {
     @IBOutlet weak var repeatPassword: UITextField!
     @IBOutlet weak var saveChanges: UIButton!
     @IBOutlet weak var cancelButton: UIButton!
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -25,10 +25,26 @@ class ChangePasswordViewController: BaseViewController {
         cancelButton.configureBorderButton()
     }
 
+    @IBAction func saveButtonAction(_ sender: Any) {
+        guard let pass = currentPassword.text, let new = newPassword.text, let repeatPass = repeatPassword.text, !pass.isEmpty, !new.isEmpty, !repeatPass.isEmpty, new == repeatPass else { return }
+        APIClient
+            .Authentication
+            .ChangePassword(currentPassword: pass, newPassword: new)
+            .dispatch { [weak self] result in
+                switch result {
+                case .success(_):
+                    self?.showAlert(message: "New password saved") {
+                        self?.navigationController?.popViewController(animated: true)
+                    }
+                case .failure(let failure):
+                    self?.showError(failure: failure)
+                }
+            }
+    }
+
     @IBAction private func dismissTapped() {
         self.navigationController?.popViewController(animated: true)
     }
-
 }
 
 extension UIButton {

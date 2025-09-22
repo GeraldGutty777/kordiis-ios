@@ -28,6 +28,7 @@
 		CEAAD5082DE501230069FBBE /* CircularRecoirder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAAD5072DE5011F0069FBBE /* CircularRecoirder.swift */; };
 		CEAC3AA32E27D9D40087802C /* CameraEventViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEAC3AA22E27D9D40087802C /* CameraEventViewController.xib */; };
 		CEAC3AA42E27D9D40087802C /* CameraEventViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAC3AA12E27D9D40087802C /* CameraEventViewController.swift */; };
+		CEAD26F52E69BAAE00CB99C2 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAD26F42E69BAA300CB99C2 /* UIImage+Extension.swift */; };
 		CEADB2AE2E1D61B700031286 /* StartingEventCheckViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */; };
 		CEADB2AF2E1D61B700031286 /* StartingEventCheckViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */; };
 		CEAEA2512E43E64700C8BC35 /* LiveEventCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAEA2502E43E63900C8BC35 /* LiveEventCollectionViewCell.swift */; };
@@ -178,6 +179,7 @@
 		CEAAD5072DE5011F0069FBBE /* CircularRecoirder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularRecoirder.swift; sourceTree = "<group>"; };
 		CEAC3AA12E27D9D40087802C /* CameraEventViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraEventViewController.swift; sourceTree = "<group>"; };
 		CEAC3AA22E27D9D40087802C /* CameraEventViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CameraEventViewController.xib; sourceTree = "<group>"; };
+		CEAD26F42E69BAA300CB99C2 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		CEADB2AC2E1D61B700031286 /* StartingEventCheckViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartingEventCheckViewController.swift; sourceTree = "<group>"; };
 		CEADB2AD2E1D61B700031286 /* StartingEventCheckViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StartingEventCheckViewController.xib; sourceTree = "<group>"; };
 		CEAEA2502E43E63900C8BC35 /* LiveEventCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEventCollectionViewCell.swift; sourceTree = "<group>"; };
@@ -661,6 +663,7 @@
 		E0404B132D452E0F00FE35D2 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				CEAD26F42E69BAA300CB99C2 /* UIImage+Extension.swift */,
 				CEB105262E576E4D00186A92 /* PhotoFileSelectionActionSheet.swift */,
 				CEB1051C2E575CFD00186A92 /* UIImageView+Extension.swift */,
 				CEBF4C382E54CA4B00A89687 /* UIViewController+Extension.swift */,
@@ -1175,6 +1178,7 @@
 				CEA84E782DF9DE6D0082337B /* DequeuableRegistrableCell.swift in Sources */,
 				CEFB59C42E28293F00136A83 /* APIClient+User.swift in Sources */,
 				CEADB2AE2E1D61B700031286 /* StartingEventCheckViewController.swift in Sources */,
+				CEAD26F52E69BAAE00CB99C2 /* UIImage+Extension.swift in Sources */,
 				E0404B5E2D4D8AE900FE35D2 /* LoginView.swift in Sources */,
 				CECE31992E253E6800910272 /* HealthInformation.swift in Sources */,
 				CEB1051D2E575D0700186A92 /* UIImageView+Extension.swift in Sources */,
@@ -1212,7 +1216,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Keeper/Keeper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = EUARY92ECY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1255,7 +1259,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Keeper/Keeper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = EUARY92ECY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

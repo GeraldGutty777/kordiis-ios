@@ -258,10 +258,11 @@ class ViewPreview: UIView {
             fatalError("Expected `AVCaptureVideoPreviewLayer` type for layer. Check PreviewView.layerClass implementation.")
         }
         
-        layer.videoGravity = .resize
+        layer.videoGravity = .resizeAspectFill
+
         return layer
     }
-    
+
     override class var layerClass: AnyClass {
         return AVCaptureVideoPreviewLayer.self
     }

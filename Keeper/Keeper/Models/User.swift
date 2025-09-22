@@ -40,36 +40,24 @@ struct User: Codable, UserDefaultsMappeable {
         case policy
         case subscribed
     }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decodeIfPresent(String.self, forKey: .id)
+        self.accessToken = try container.decodeIfPresent(String.self, forKey: .accessToken)
+        self.email = try container.decodeIfPresent(String.self, forKey: .email)
+        self.firstName = try container.decodeIfPresent(String.self, forKey: .firstName)
+        self.lastName = try container.decodeIfPresent(String.self, forKey: .lastName)
+        self.googleID = try container.decodeIfPresent(String.self, forKey: .googleID)
+        self.latitude = try container.decodeIfPresent(Float.self, forKey: .latitude)
+        self.longitude = try container.decodeIfPresent(Float.self, forKey: .longitude)
+        self.picture = try container.decodeIfPresent(String.self, forKey: .picture)
+        self.terms = try container.decodeIfPresent(Bool.self, forKey: .terms)
+        self.policy = try container.decodeIfPresent(Bool.self, forKey: .policy)
+        self.subscribed = try container.decodeIfPresent(Bool.self, forKey: .subscribed)
+    }
 }
 
-//"User": {
-//      "properties": {
-//        "password": {
-//          "type": "string",
-//          "format": "password",
-//          "example": "examplePassword"
-//        },
-//        "device_type": {
-//          "type": "string",
-//          "example": "android"
-//        },
-//        "device_token": {
-//          "type": "string",
-//          "format": "uuid",
-//          "example": "d290f1ee-6c54-4b01-90e6-d701748f0851"
-//        },
-//        "created_datetime": {
-//          "type": "string",
-//          "format": "int32",
-//          "example": "2016-08-29T09:12:33.001Z"
-//        },
-//        "updated_datetime": {
-//          "type": "string",
-//          "format": "int32",
-//          "example": "2016-08-29T09:12:33.001Z"
-//        },
-//      }
-//    },
 
 extension User {
     func clear() {

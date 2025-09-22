@@ -28,12 +28,19 @@ class ProfileViewController: BaseViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configureView()
+        configureUser()
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         (tabBarController as? CustomTabBarController)?.customTabBar.isHidden = false
         (tabBarController as? CustomTabBarController)?.customTabBar.isUserInteractionEnabled = true
+    }
+
+    private func configureUser() {
+        profileNameLabel.text = User.current?.accountName
+        guard let image = User.current?.picture, let url = URL(string: image) else { return }
+        profileImageView.setImageFromURL(url)
     }
 
     private func configureView() {
@@ -74,6 +81,9 @@ class ProfileViewController: BaseViewController {
 
     @IBAction private func personalDetailsTapped() {
         let vc = PersonalDetailsViewController()
+        vc.userUpdated = {
+            self.configureUser()
+        }
         navigationController?.pushViewController(vc, animated: true)
     }
 

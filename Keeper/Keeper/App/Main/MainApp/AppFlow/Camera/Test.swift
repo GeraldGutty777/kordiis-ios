@@ -272,9 +272,9 @@ public class CircularAssetWriter {
     public func removeItem(path: URL) {
         do {
             try FileManager.default.removeItem(at: path)
-            print("🗑️ Archivo eliminado correctamente")
+//            print("🗑️ Archivo eliminado correctamente")
         } catch {
-            print("❌ Error al eliminar archivo: \(error)")
+//            print("❌ Error al eliminar archivo: \(error)")
         }
     }
 }

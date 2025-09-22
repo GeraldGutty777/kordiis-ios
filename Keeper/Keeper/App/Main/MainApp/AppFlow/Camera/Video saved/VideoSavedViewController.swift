@@ -100,8 +100,8 @@ class VideoSavedViewController: BaseViewController {
 
         let body: [String: Any] = [
             "snippet": [
-                "title": "My Large Video 3",
-                "description": "This is a large video file",
+                "title": "My Large Video 4",
+                "description": "This is a large video file 4",
                 "categoryId": "22"
             ],
             "status": [
@@ -116,7 +116,7 @@ class VideoSavedViewController: BaseViewController {
             return
         }
 
-        let task = URLSession.shared.dataTask(with: request) { _, response, error in
+        let task = URLSession.shared.dataTask(with: request) { data, response, error in
             if let error = error {
                 completion(.failure(error))
                 return

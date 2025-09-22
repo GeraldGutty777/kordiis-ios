@@ -314,7 +314,7 @@ class CustomTabBarController: UITabBarController, CustomTabBarDelegate {
 
         let profileVC = UINavigationController(rootViewController: SettingsViewController())
         let someOtherVC = UINavigationController(rootViewController: ActiveCameraViewController())
-        let menuVC = UINavigationController(rootViewController: ProfileViewController())
+        let menuVC = ProfileViewController()
 
         self.viewControllers = [someOtherVC, profileVC, menuVC]
 
@@ -334,9 +334,11 @@ class CustomTabBarController: UITabBarController, CustomTabBarDelegate {
 
     func didTapCenterButton() {
         if centerButtonTapped {
+            centerButtonTapped = false
             NotificationCenter.default.post(name: .buttonCameraFinish, object: nil)
             self.customTabBar.centerButton.setImage(.playIc, for: .normal)
         } else {
+            centerButtonTapped = true
             NotificationCenter.default.post(name: .buttonCameraPress, object: nil)
             self.customTabBar.centerButton.setImage(.stopIc, for: .normal)
         }

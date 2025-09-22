@@ -296,13 +296,13 @@ extension CameraBufferManager: AVCaptureVideoDataOutputSampleBufferDelegate {
                 let settings: [String: Any]
                 if camera == .back {
                     settings = [AVVideoCodecKey: AVVideoCodecType.h264,
-                               AVVideoWidthKey: 1920,
+                               AVVideoWidthKey: 1080,
                                AVVideoHeightKey: 1080]
                     self.backAssetWriter = writer
                     self.backLastClipStartTime = Date()
                 } else {
                     settings = [AVVideoCodecKey: AVVideoCodecType.h264,
-                               AVVideoWidthKey: 1280,
+                               AVVideoWidthKey: 720,
                                AVVideoHeightKey: 720]
                     self.frontAssetWriter = writer
                     self.frontLastClipStartTime = Date()
@@ -356,9 +356,9 @@ extension CameraBufferManager: AVCaptureVideoDataOutputSampleBufferDelegate {
         input?.markAsFinished()
         currentWriter.finishWriting { [weak self] in
             if currentWriter.status == .completed {
-                print("Clip finalizado correctamente para cámara: \(camera == .back ? "Trasera" : "Frontal")")
+//                print("Clip finalizado correctamente para cámara: \(camera == .back ? "Trasera" : "Frontal")")
             } else {
-                print("Error finalizando clip: \(currentWriter.error?.localizedDescription ?? "Desconocido")")
+//                print("Error finalizando clip: \(currentWriter.error?.localizedDescription ?? "Desconocido")")
                 try? FileManager.default.removeItem(at: currentWriter.outputURL)
             }
 

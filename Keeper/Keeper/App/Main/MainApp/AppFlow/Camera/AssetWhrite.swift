@@ -267,10 +267,10 @@ class AssetWriter {
                 PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: fileURL)
             }) { success, error in
                 if let error = error {
-                    print("❌ Error al guardar en galería: \(error.localizedDescription)")
+//                    print("❌ Error al guardar en galería: \(error.localizedDescription)")
                     completion(false)
                 } else {
-                    print("✅ Guardado correctamente en galería")
+//                    print("✅ Guardado correctamente en galería")
                     completion(true)
                 }
             }

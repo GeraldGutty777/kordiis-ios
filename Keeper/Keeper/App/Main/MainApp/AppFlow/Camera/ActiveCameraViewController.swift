@@ -48,7 +48,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
     private var timer: Timer?
     private var counter: Int = 0
-    
+
     private var urlSaved: [URL] = []
 
     override func viewDidLoad() {
@@ -56,7 +56,7 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
 
         timerLabel.layer.cornerRadius = 8
         timerLabel.layer.masksToBounds = true
-        configurePermissions()
+//        configurePermissions()
         setupCustomView()
         addNotifer()
 
@@ -73,20 +73,6 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         checkFirstTime()
         viewModel.startSimulation()
 
-//        DispatchQueue.main.asyncAfter(deadline: .now() + 7, execute: {
-//            let vc =  NewLiveCallingViewController()
-//            vc.showCall = {
-//                self.viewModel.eventActive = false
-//                let vc = LiveEventViewController(roomName: User.current?.email, currentType: .smart)
-//                vc.delegate = self
-//                vc.modalPresentationStyle = .fullScreen
-//                self.present(vc, animated: true)
-//                self.cancelAll()
-//            }
-//            vc.modalPresentationStyle = .fullScreen
-//            self.present(vc, animated: true)
-//        })
-
         Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in
             guard let location = self.locationManager.location else { return }
             APIClient
@@ -96,12 +82,27 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
         }
     }
 
+    private func showRoom(roomName: String, currentType: TokenType) {
+        DispatchQueue.main.async {
+            self.viewModel.eventActive = false
+            let vc = LiveEventViewController(roomName: roomName, currentType: currentType)
+            vc.delegate = self
+            vc.modalPresentationStyle = .fullScreen
+            self.present(vc, animated: true)
+            self.cancelAll()
+        }
+    }
+
     private func checkFirstTime() {
         if AuthenticationManager.shared.isFirstTimeUsed() {
             self.sleepModeNoteView.isHidden = false
         } else {
-            if viewModel.checkPermissions() {
+            if viewModel.checkPermissions() && !viewModel.cameraWasActived {
+                viewModel.cameraWasActived = true
+                setupCustomView()
                 activeCamera()
+            } else {
+                print("Hola, aca falla")
             }
         }
     }
@@ -131,7 +132,6 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
                 } else if let error = error {
                     print("Error saving video: \(error)")
                 }
-//                self?.buttonCameraPress()
             }
         }
     }
@@ -155,11 +155,11 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
     }
 
     private func configurePermissions() {
-        if viewModel.cameraPermission && viewModel.audioPermission {
+        if viewModel.cameraPermission() && viewModel.audioPermission() {
             cameraPermissionImage.image = .successIc
         }
 
-        if viewModel.contactPermission {
+        if viewModel.contactPermission() {
             contactPermissionImage.image = .successIc
         }
 
@@ -167,8 +167,15 @@ class ActiveCameraViewController: BaseViewController, RPPreviewViewControllerDel
             monitorPermissionImage.image = .successIc
         }
 
-        if viewModel.libraryPermission {
+        if viewModel.libraryPermission() {
             storagePermissionImage.image = .successIc
+        }
+
+        if viewModel.checkPermissions() && !viewModel.cameraWasActived {
+            viewModel.cameraWasActived = true
+            permissionView.isHidden = true
+            setupCustomView()
+            activeCamera()
         }
     }
 
@@ -267,14 +274,9 @@ extension ActiveCameraViewController {
             guard let roomName = notif.userInfo?["room"] as? String else { return }
             let vc =  NewLiveCallingViewController()
             vc.showCall = {
-                self.viewModel.eventActive = false
-                let vc = LiveEventViewController(roomName: roomName, currentType: .smart)
-                vc.delegate = self
-                vc.modalPresentationStyle = .fullScreen
-                self.present(vc, animated: true)
-                self.cancelAll()
+                self.showRoom(roomName: roomName, currentType: .smart)
             }
-            
+
 //            do {
 //                let jsonData = try JSONSerialization.data(withJSONObject: notif.userInfo, options: [])
 //                let decodedObject = try JSONDecoder().decode(KordiisNotification.self, from: jsonData)
@@ -288,21 +290,6 @@ extension ActiveCameraViewController {
         }
     }
 
-//    @objc private func pushPressed(_ notification: Notification) {
-//        guard let roomName = notification.userInfo?["room"] as? String else { return }
-//        let vc =  NewLiveCallingViewController()
-//        vc.showCall = {
-//            self.viewModel.eventActive = false
-//            let vc = LiveEventViewController(roomName: roomName, currentType: .smart)
-//            vc.delegate = self
-//            vc.modalPresentationStyle = .fullScreen
-//            self.present(vc, animated: true)
-//            self.cancelAll()
-//        }
-//        vc.modalPresentationStyle = .fullScreen
-//        self.present(vc, animated: true)
-//    }
-
     @objc private func cancelAll() {
         viewModel.isRecording = false
         stopTimer()
@@ -311,9 +298,20 @@ extension ActiveCameraViewController {
     }
 
     @objc private func activeCameraLongPress() {
-        let vc = SubscriptionViewController()
-        vc.modalPresentationStyle = .fullScreen
-        self.navigationController?.present(vc, animated: true)
+        cameraManager.saveLast30Seconds { [weak self] urls, error in
+            if let urls = urls {
+                print("Saved last 60 seconds to: \(urls)")
+                guard let self else { return }
+                for url in urls {
+                    UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
+                }
+                self.urlSaved = urls
+
+                self.showRoom(roomName: User.current?.email ?? "", currentType: .live)
+            } else if let error = error {
+                print("Error saving video: \(error)")
+            }
+        }
     }
 
     @objc private func buttonCameraPress() {
@@ -324,6 +322,7 @@ extension ActiveCameraViewController {
                     for url in urls {
                         UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
                     }
+                    self?.timerLabel.isHidden = false
                     self?.cameraManager = CameraBufferManager(duration: 300)
                     self?.startRecordingAction()
                     self?.viewModel.isRecordingSingleVideo = false
@@ -332,6 +331,8 @@ extension ActiveCameraViewController {
                 }
             }
         } else {
+            timerLabel.text = "00:00:00"
+            timerLabel.isHidden = false
             viewModel.isRecordingSingleVideo = true
             stopTimer()
             cameraManager = CameraBufferManager(duration: 300)
@@ -347,15 +348,18 @@ extension ActiveCameraViewController {
                 for url in urls {
                     UISaveVideoAtPathToSavedPhotosAlbum(url.path, nil, nil, nil)
                 }
+                self?.stopTimer()
                 self?.cameraManager = CameraBufferManager(duration: 30)
                 self?.setupCustomView()
-                self?.stopTimer()
+                self?.startRecordingAction()
                 self?.timerLabel.isHidden = true
                 self?.viewModel.isRecording = false
                 self?.urlSaved = urls
                 let vc = VideoSavedViewController(urls: urls)
                 vc.modalPresentationStyle = .overFullScreen
-                self?.present(vc, animated: true)
+                DispatchQueue.main.async {
+                    self?.present(vc, animated: true)
+                }
             } else if let error = error {
                 print("Error saving video: \(error)")
             }
@@ -384,7 +388,7 @@ extension ActiveCameraViewController {
     private func startRecordingAction() {
         handleSingleTap()
         startTimer()
-        timerLabel.isHidden = false
+//        timerLabel.isHidden = false
         permissionView.isHidden = true
         contentStackView.isHidden = false
     }
@@ -434,12 +438,7 @@ extension ActiveCameraViewController {
 
 extension ActiveCameraViewController: StartingEventCheckViewControllerDelegate {
     func showEvent() {
-        viewModel.eventActive = false
-        let vc = LiveEventViewController(roomName: User.current?.email, currentType: .smart)
-        vc.delegate = self
-        vc.modalPresentationStyle = .fullScreen
-        self.present(vc, animated: true)
-        self.cancelAll()
+        showRoom(roomName: User.current?.email ?? "", currentType: .smart)
     }
 
     func cancelVideo() {

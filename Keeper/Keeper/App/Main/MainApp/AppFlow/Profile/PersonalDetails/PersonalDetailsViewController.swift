@@ -23,10 +23,24 @@ class PersonalDetailsViewController: BaseViewController {
     @IBOutlet private weak var lastnameTF: UITextField!
     @IBOutlet private weak var emailTF: UITextField!
 
+    var userUpdated: (() -> Void)?
+
     private var pictureSelected: String?
 
     override func viewDidLoad() {
         super.viewDidLoad()
+
+        configureViews()
+        configureUser()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        (tabBarController as? CustomTabBarController)?.customTabBar.isHidden = true
+        (tabBarController as? CustomTabBarController)?.customTabBar.isUserInteractionEnabled = false
+    }
+
+    private func configureViews() {
         backButtonTitle = "Personal details"
 
         recContainerView.layer.cornerRadius = recContainerView.frame.width / 2
@@ -37,6 +51,7 @@ class PersonalDetailsViewController: BaseViewController {
         recContainerView.layer.borderWidth = 2
         recContainerView.layer.borderColor = UIColor.red90.cgColor
         containerBottomView.layer.cornerRadius = 8
+        picture.layer.cornerRadius = picture.bounds.height / 2
 
         sleepRecLabel.font = UIFont(fontName: .UrbanistSemiBold, size: 14)
         storageLabel.font = UIFont(fontName: .UrbanistSemiBold, size: 12)
@@ -45,26 +60,26 @@ class PersonalDetailsViewController: BaseViewController {
         nameTF.configureGrayBorder()
         lastnameTF.configureGrayBorder()
         emailTF.configureGrayBorder()
-        guard let image = User.current?.picture, let url = URL(string: image) else { return }
+        emailTF.isUserInteractionEnabled = false
+    }
+
+    private func configureUser() {
+        guard let user = User.current else { return }
+        nameTF.text = user.firstName ?? ""
+        lastnameTF.text = user.lastName ?? ""
+        emailTF.text = user.email ?? ""
+        guard let image = user.picture, let url = URL(string: image) else {
+            picture.image = .usersIc
+            return
+        }
         picture.setImageFromURL(url)
-    }
-
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        (tabBarController as? CustomTabBarController)?.customTabBar.isHidden = true
-        (tabBarController as? CustomTabBarController)?.customTabBar.isUserInteractionEnabled = false
-    }
-
-    func convertImageToBase64String(image: UIImage) -> String? {
-        guard let imageData = image.jpegData(compressionQuality: 0.8) else { return nil }
-        return imageData.base64EncodedString()
     }
 
     @IBAction func pickButtonAction(_ sender: Any) {
         PhotoFileSelectionActionSheet.show(on: self, onImageSelected: { [weak self] image in
             guard let self = self, let image = image else { return }
 
-            if let base64Image = self.convertImageToBase64String(image: image) {
+            if let base64Image = image.convertImageToBase64String() {
                 self.pictureSelected = base64Image
             }
 
@@ -85,15 +100,23 @@ class PersonalDetailsViewController: BaseViewController {
     }
 
     @IBAction func saveButtonAction(_ sender: Any) {
-        guard let pictureSelected, let userID = User.current?.id else { return }
+        guard let userID = User.current?.id, let name = nameTF.text, !name.isEmpty, let lastname = lastnameTF.text, !lastname.isEmpty else { return }
         HUD.show()
-        APIClient.Authentication.EditUser(userID: userID, picture: pictureSelected) { [weak self] user, error in
-            HUD.dismiss()
-            guard let user else { return }
-            user.save()
-            self?.pictureSelected = nil
-            self?.navigationController?.popViewController(animated: true)
-        }
+        APIClient
+            .Authentication
+            .EditProfile(id: userID, name: name, lastname: lastname, picture: pictureSelected)
+            .dispatch(completion: { [weak self] result in
+                HUD.dismiss()
+                switch result {
+                case .success(let user):
+                    user.save()
+                    self?.pictureSelected = nil
+                    self?.userUpdated?()
+                    self?.navigationController?.popViewController(animated: true)
+                case .failure(let failure):
+                    print(failure)
+                }
+            })
     }
 }
 
