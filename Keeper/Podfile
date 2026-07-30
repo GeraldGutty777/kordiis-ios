@@ -6,7 +6,7 @@ def shared_pods
   pod 'DJIWidget', '~> 1.6.7'
 end
 
-target 'Keeper' do
+target 'Kordiis' do
   # Comment the next line if you don't want to use dynamic frameworks
   use_frameworks!
 

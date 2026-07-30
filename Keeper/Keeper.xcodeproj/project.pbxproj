@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1785F4EDE1E3A41E3008207F /* Pods_Kordiis.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E0AA4A60CB2526DA0D990E55 /* Pods_Kordiis.framework */; };
 		CE33A63A2DF77C7400BEB482 /* DJIWidget.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE33A6392DF77C7400BEB482 /* DJIWidget.framework */; };
-		CE33A63B2DF77CAA00BEB482 /* Pods_Keeper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63DE27EE69815C9A8AAA6659 /* Pods_Keeper.framework */; };
 		CEA531CB2E5609B900B4D735 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = CEA531CA2E5609B900B4D735 /* GoogleService-Info.plist */; };
 		CEA632BA2E3A6EA800A42D37 /* LiveKitComponents in Frameworks */ = {isa = PBXBuildFile; productRef = CEA632B92E3A6EA800A42D37 /* LiveKitComponents */; };
 		CEA632BD2E3A6EC500A42D37 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = CEA632BC2E3A6EC500A42D37 /* LiveKit */; };
@@ -159,8 +159,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		025E38246F244EF5CB89A011 /* Pods-Kordiis.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Kordiis.release.xcconfig"; path = "Target Support Files/Pods-Kordiis/Pods-Kordiis.release.xcconfig"; sourceTree = "<group>"; };
+		3478552BAD3936D4383F51FD /* Pods-Kordiis.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Kordiis.debug.xcconfig"; path = "Target Support Files/Pods-Kordiis/Pods-Kordiis.debug.xcconfig"; sourceTree = "<group>"; };
 		48F98C68C8EE1BCC7A747B34 /* Pods-Keeper.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Keeper.debug.xcconfig"; path = "Target Support Files/Pods-Keeper/Pods-Keeper.debug.xcconfig"; sourceTree = "<group>"; };
-		63DE27EE69815C9A8AAA6659 /* Pods_Keeper.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Keeper.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE33A6392DF77C7400BEB482 /* DJIWidget.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = DJIWidget.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CEA531CA2E5609B900B4D735 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		CEA632BE2E3A733D00A42D37 /* APIClient+Live.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "APIClient+Live.swift"; sourceTree = "<group>"; };
@@ -283,6 +284,7 @@
 		E091BE8A2D94CA4100941DC7 /* RecordingsTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecordingsTableViewCell.xib; sourceTree = "<group>"; };
 		E091BE8E2D95CD4C00941DC7 /* RecordingDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingDetailViewController.swift; sourceTree = "<group>"; };
 		E091BE8F2D95CD4C00941DC7 /* RecordingDetailViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecordingDetailViewController.xib; sourceTree = "<group>"; };
+		E0AA4A60CB2526DA0D990E55 /* Pods_Kordiis.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Kordiis.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E0ABAA1D2DBA6583009A81A0 /* DeleteContactAlertViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteContactAlertViewController.swift; sourceTree = "<group>"; };
 		E0ABAA1E2DBA6583009A81A0 /* DeleteContactAlertViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeleteContactAlertViewController.xib; sourceTree = "<group>"; };
 		E0ABAA222DBA6707009A81A0 /* PersonalDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalDetailsViewController.swift; sourceTree = "<group>"; };
@@ -316,12 +318,12 @@
 			files = (
 				CEBF4C3C2E54CD6D00A89687 /* FirebaseMessaging in Frameworks */,
 				CEB105232E576B7000186A92 /* Alamofire in Frameworks */,
-				CE33A63B2DF77CAA00BEB482 /* Pods_Keeper.framework in Frameworks */,
 				CEB105202E575D5900186A92 /* Kingfisher in Frameworks */,
 				CE33A63A2DF77C7400BEB482 /* DJIWidget.framework in Frameworks */,
 				E0404B672D4E964700FE35D2 /* IQKeyboardManagerSwift in Frameworks */,
 				CEA632BA2E3A6EA800A42D37 /* LiveKitComponents in Frameworks */,
 				CEA632BD2E3A6EC500A42D37 /* LiveKit in Frameworks */,
+				1785F4EDE1E3A41E3008207F /* Pods_Kordiis.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -333,6 +335,8 @@
 			children = (
 				48F98C68C8EE1BCC7A747B34 /* Pods-Keeper.debug.xcconfig */,
 				EC70DABB5A57E374CE24E529 /* Pods-Keeper.release.xcconfig */,
+				3478552BAD3936D4383F51FD /* Pods-Kordiis.debug.xcconfig */,
+				025E38246F244EF5CB89A011 /* Pods-Kordiis.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -544,7 +548,7 @@
 			isa = PBXGroup;
 			children = (
 				CE33A6392DF77C7400BEB482 /* DJIWidget.framework */,
-				63DE27EE69815C9A8AAA6659 /* Pods_Keeper.framework */,
+				E0AA4A60CB2526DA0D990E55 /* Pods_Kordiis.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1072,7 +1076,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Keeper-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-Kordiis-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1085,15 +1089,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Keeper/Pods-Keeper-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Kordiis/Pods-Kordiis-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Keeper/Pods-Keeper-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Kordiis/Pods-Kordiis-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Keeper/Pods-Keeper-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Kordiis/Pods-Kordiis-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1210,7 +1214,7 @@
 /* Begin XCBuildConfiguration section */
 		E0404AE22D45218800FE35D2 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 48F98C68C8EE1BCC7A747B34 /* Pods-Keeper.debug.xcconfig */;
+			baseConfigurationReference = 3478552BAD3936D4383F51FD /* Pods-Kordiis.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1253,7 +1257,7 @@
 		};
 		E0404AE32D45218800FE35D2 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EC70DABB5A57E374CE24E529 /* Pods-Keeper.release.xcconfig */;
+			baseConfigurationReference = 025E38246F244EF5CB89A011 /* Pods-Kordiis.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
